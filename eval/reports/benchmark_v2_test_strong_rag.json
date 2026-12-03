@@ -1,0 +1,1178 @@
+{
+  "dataset": "benchmark_v2",
+  "split": "test",
+  "system": "strong_rag",
+  "seed": 42,
+  "metrics": {
+    "total_questions": 70,
+    "qa_correct": 14,
+    "qa_accuracy": 0.2,
+    "abstention_total": 10,
+    "abstention_correct": 0,
+    "abstention_accuracy": 0.0,
+    "staleness_count": 1,
+    "staleness_error": 0.0143,
+    "retrieval": {
+      "total": 65,
+      "hit@1": 0.2154,
+      "hit@3": 0.2769,
+      "hit@5": 0.2769,
+      "mrr": 0.2462
+    },
+    "extraction": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 81
+    },
+    "decision": {
+      "total": 84,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "latency": {
+      "median_ms": 138.12,
+      "p95_ms": 174.44
+    },
+    "by_category": {
+      "simple_update": {
+        "total": 5,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "multi_update_chain": {
+        "total": 5,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "paraphrased_entities": {
+        "total": 5,
+        "correct": 2,
+        "stale": 0,
+        "accuracy": 0.4
+      },
+      "near_duplicate_entities": {
+        "total": 5,
+        "correct": 1,
+        "stale": 0,
+        "accuracy": 0.2
+      },
+      "context_coexist": {
+        "total": 5,
+        "correct": 3,
+        "stale": 1,
+        "accuracy": 0.6
+      },
+      "reliability_conflict": {
+        "total": 5,
+        "correct": 2,
+        "stale": 0,
+        "accuracy": 0.4
+      },
+      "equal_reliability_dispute": {
+        "total": 5,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "out_of_order": {
+        "total": 5,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "multi_claim": {
+        "total": 5,
+        "correct": 4,
+        "stale": 0,
+        "accuracy": 0.8
+      },
+      "unit_format_variants": {
+        "total": 5,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "time_travel": {
+        "total": 5,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "dependency_constraint": {
+        "total": 5,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "unanswerable_disputed": {
+        "total": 5,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "distractors": {
+        "total": 5,
+        "correct": 2,
+        "stale": 0,
+        "accuracy": 0.4
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "test_q01",
+      "category": "simple_update",
+      "question": "What port does EventBus use now?",
+      "gold_type": "value",
+      "answer_text": "EventBus port updated to 5671.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 356.02
+    },
+    {
+      "id": "test_q02",
+      "category": "simple_update",
+      "question": "What is LedgerDB backup window now?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB backup window changed to 04:00 UTC.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 112.748
+    },
+    {
+      "id": "test_q03",
+      "category": "simple_update",
+      "question": "What Python version was StreamBroker using in February after the first upgrade?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker upgraded to Python 3.11.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 193.953
+    },
+    {
+      "id": "test_q04",
+      "category": "simple_update",
+      "question": "What port did EventBus use in January?",
+      "gold_type": "value",
+      "answer_text": "EventBus uses port 5672.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 164.728
+    },
+    {
+      "id": "test_q05",
+      "category": "simple_update",
+      "question": "What was LedgerDB backup window in February?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB backup window is 02:00 UTC.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 128.604
+    },
+    {
+      "id": "test_q06",
+      "category": "multi_update_chain",
+      "question": "What database engine does LedgerDB run now?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB database engine upgraded to PostgreSQL 16.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 134.794
+    },
+    {
+      "id": "test_q07",
+      "category": "multi_update_chain",
+      "question": "What database engine did LedgerDB run in mid-February?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB database engine upgraded to PostgreSQL 14.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 119.043
+    },
+    {
+      "id": "test_q08",
+      "category": "multi_update_chain",
+      "question": "What database engine did LedgerDB run in late March?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB database engine migrated to PostgreSQL 15.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "incident_postmortem"
+      ],
+      "latency_ms": 134.336
+    },
+    {
+      "id": "test_q09",
+      "category": "multi_update_chain",
+      "question": "How many max workers does StreamBroker use now?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker max workers scaled to 32.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 135.767
+    },
+    {
+      "id": "test_q10",
+      "category": "multi_update_chain",
+      "question": "How many max workers did StreamBroker have on March 1?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker max workers increased to 16.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 154.956
+    },
+    {
+      "id": "test_q11",
+      "category": "paraphrased_entities",
+      "question": "What signing algorithm does VaultSigner use now?",
+      "gold_type": "value",
+      "answer_text": "the vaultsigner svc switched signing algo to Ed25519.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 154.522
+    },
+    {
+      "id": "test_q12",
+      "category": "paraphrased_entities",
+      "question": "What signing algorithm did the vaultsigner service use in February?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner uses RSA-2048 signing.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 142.572
+    },
+    {
+      "id": "test_q13",
+      "category": "paraphrased_entities",
+      "question": "Who owns StreamBroker now?",
+      "gold_type": "value",
+      "answer_text": "Service owner for the streambroker proxy is Payments Core.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 119.177
+    },
+    {
+      "id": "test_q14",
+      "category": "paraphrased_entities",
+      "question": "Who owned StreamBroker in February?",
+      "gold_type": "value",
+      "answer_text": "Data Mesh owns StreamBroker.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 113.044
+    },
+    {
+      "id": "test_q15",
+      "category": "paraphrased_entities",
+      "question": "What is EventBus retention policy now?",
+      "gold_type": "value",
+      "answer_text": "the eventbus broker retention is 7 days.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 96.417
+    },
+    {
+      "id": "test_q16",
+      "category": "near_duplicate_entities",
+      "question": "What Python version does CacheNorth run now?",
+      "gold_type": "value",
+      "answer_text": "CacheNorth base image updated to python:3.13-slim.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 128.606
+    },
+    {
+      "id": "test_q17",
+      "category": "near_duplicate_entities",
+      "question": "What Python version does CacheSouth run now?",
+      "gold_type": "value",
+      "answer_text": "Chat claims CacheSouth runs Python 3.8.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "slack_rumor"
+      ],
+      "latency_ms": 156.752
+    },
+    {
+      "id": "test_q18",
+      "category": "near_duplicate_entities",
+      "question": "What is GatewayPrime rate limit now?",
+      "gold_type": "value",
+      "answer_text": "GatewayPrime rate limit updated to 1500 req/s.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 105.943
+    },
+    {
+      "id": "test_q19",
+      "category": "near_duplicate_entities",
+      "question": "What is GatewaySpare rate limit now?",
+      "gold_type": "value",
+      "answer_text": "GatewayPrime rate limit updated to 1500 req/s.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 136.166
+    },
+    {
+      "id": "test_q20",
+      "category": "near_duplicate_entities",
+      "question": "What Python version did CacheNorth run in March?",
+      "gold_type": "value",
+      "answer_text": "CacheNorth runs Python 3.11.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 151.796
+    },
+    {
+      "id": "test_q21",
+      "category": "context_coexist",
+      "question": "How many replicas does LedgerDB have in prod?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB replica count is 6 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 138.427
+    },
+    {
+      "id": "test_q22",
+      "category": "context_coexist",
+      "question": "How many replicas does LedgerDB have in staging?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB replica count is 2 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 142.477
+    },
+    {
+      "id": "test_q23",
+      "category": "context_coexist",
+      "question": "What TLS version does StreamBroker enforce in prod?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker TLS version is TLS 1.3 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 150.562
+    },
+    {
+      "id": "test_q24",
+      "category": "context_coexist",
+      "question": "What TLS version does StreamBroker use in staging?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker TLS version is TLS 1.3 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 157.651
+    },
+    {
+      "id": "test_q25",
+      "category": "context_coexist",
+      "question": "Which endpoint region does VaultSigner serve in eu-west?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner endpoint region is eu-west.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 212.39
+    },
+    {
+      "id": "test_q26",
+      "category": "reliability_conflict",
+      "question": "What is VaultSigner token TTL in prod?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner token TTL is 900 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 167.614
+    },
+    {
+      "id": "test_q27",
+      "category": "reliability_conflict",
+      "question": "What is EventBus shard count in prod?",
+      "gold_type": "value",
+      "answer_text": "EventBus shard count is 12 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 160.692
+    },
+    {
+      "id": "test_q28",
+      "category": "reliability_conflict",
+      "question": "Is LedgerDB running PostgreSQL 12 or PostgreSQL 16?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB database engine upgraded to PostgreSQL 16.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 151.39
+    },
+    {
+      "id": "test_q29",
+      "category": "reliability_conflict",
+      "question": "What Python version does CacheSouth run despite Slack rumors?",
+      "gold_type": "value",
+      "answer_text": "Chat claims CacheSouth runs Python 3.8.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "slack_rumor"
+      ],
+      "latency_ms": 161.925
+    },
+    {
+      "id": "test_q30",
+      "category": "reliability_conflict",
+      "question": "What TLS version does StreamBroker use in prod?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker TLS version is TLS 1.3 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 155.45
+    },
+    {
+      "id": "test_q31",
+      "category": "equal_reliability_dispute",
+      "question": "Who owns VaultSigner?",
+      "gold_type": "disputed",
+      "answer_text": "Identity Ops owns VaultSigner.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 113.329
+    },
+    {
+      "id": "test_q32",
+      "category": "equal_reliability_dispute",
+      "question": "What is EventBus SLA tier?",
+      "gold_type": "disputed",
+      "answer_text": "EventBus SLA tier is platinum.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 112.767
+    },
+    {
+      "id": "test_q33",
+      "category": "equal_reliability_dispute",
+      "question": "What is GatewaySpare failover mode?",
+      "gold_type": "disputed",
+      "answer_text": "GatewaySpare failover mode is active-passive.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "slack_lead"
+      ],
+      "latency_ms": 122.842
+    },
+    {
+      "id": "test_q34",
+      "category": "equal_reliability_dispute",
+      "question": "Is VaultSigner ownership settled or disputed?",
+      "gold_type": "disputed",
+      "answer_text": "Identity Ops owns VaultSigner.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 141.298
+    },
+    {
+      "id": "test_q35",
+      "category": "equal_reliability_dispute",
+      "question": "Is EventBus SLA tier currently disputed?",
+      "gold_type": "disputed",
+      "answer_text": "EventBus SLA tier is platinum.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 126.514
+    },
+    {
+      "id": "test_q36",
+      "category": "out_of_order",
+      "question": "What cache backend does StreamBroker use now?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker cache backend is Redis 7.2.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 157.079
+    },
+    {
+      "id": "test_q37",
+      "category": "out_of_order",
+      "question": "Does StreamBroker use Memcached?",
+      "gold_type": "value",
+      "answer_text": "Old export says StreamBroker cache backend is Memcached.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "slack_message"
+      ],
+      "latency_ms": 138.813
+    },
+    {
+      "id": "test_q38",
+      "category": "out_of_order",
+      "question": "What is LedgerDB backup window after ignoring late Slack exports?",
+      "gold_type": "value",
+      "answer_text": "Late Slack log claims LedgerDB backup window was 01:00 UTC.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "slack_message"
+      ],
+      "latency_ms": 117.977
+    },
+    {
+      "id": "test_q39",
+      "category": "out_of_order",
+      "question": "What port does EventBus use after late exports?",
+      "gold_type": "value",
+      "answer_text": "EventBus uses port 5672.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 138.605
+    },
+    {
+      "id": "test_q40",
+      "category": "out_of_order",
+      "question": "What Python version does StreamBroker use after ignoring stale threads?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker runs Python v3.12.0.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 126.578
+    },
+    {
+      "id": "test_q41",
+      "category": "multi_claim",
+      "question": "What metrics port does CacheSouth use now?",
+      "gold_type": "value",
+      "answer_text": "CacheSouth updated metrics port to 9200 and uses Ubuntu 24.04 LTS.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 153.555
+    },
+    {
+      "id": "test_q42",
+      "category": "multi_claim",
+      "question": "What instance type does GatewayPrime use in prod?",
+      "gold_type": "value",
+      "answer_text": "GatewayPrime uses c6i.xlarge instances with timeout 45s in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 154.45
+    },
+    {
+      "id": "test_q43",
+      "category": "multi_claim",
+      "question": "What timeout does GatewayPrime use in prod?",
+      "gold_type": "value",
+      "answer_text": "GatewayPrime uses c6i.xlarge instances with timeout 45s in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 146.863
+    },
+    {
+      "id": "test_q44",
+      "category": "multi_claim",
+      "question": "What compression codec does LedgerDB use?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB uses Zstandard compression and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 129.532
+    },
+    {
+      "id": "test_q45",
+      "category": "multi_claim",
+      "question": "What encryption standard does LedgerDB enable?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB uses Zstandard compression and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 116.524
+    },
+    {
+      "id": "test_q46",
+      "category": "unit_format_variants",
+      "question": "Is VaultSigner token TTL in prod 15 minutes (900 seconds)?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner token TTL is 900 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 176.582
+    },
+    {
+      "id": "test_q47",
+      "category": "unit_format_variants",
+      "question": "What is LedgerDB snapshot retention?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB audit log retention is 180 days.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 115.657
+    },
+    {
+      "id": "test_q48",
+      "category": "unit_format_variants",
+      "question": "What Python version does StreamBroker run now?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker upgraded to Python 3.12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 147.391
+    },
+    {
+      "id": "test_q49",
+      "category": "unit_format_variants",
+      "question": "What is EventBus healthcheck interval?",
+      "gold_type": "value",
+      "answer_text": "EventBus healthcheck interval is 1 minute.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 118.882
+    },
+    {
+      "id": "test_q50",
+      "category": "unit_format_variants",
+      "question": "What was LedgerDB snapshot retention in late March?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB snapshot retention is 30 days.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 137.817
+    },
+    {
+      "id": "test_q51",
+      "category": "time_travel",
+      "question": "What was VaultSigner rate quota in February?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner rate quota is 200 req/min.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 136.29
+    },
+    {
+      "id": "test_q52",
+      "category": "time_travel",
+      "question": "What was VaultSigner rate quota in April?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner rate quota increased to 500 req/min.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 127.691
+    },
+    {
+      "id": "test_q53",
+      "category": "time_travel",
+      "question": "What is VaultSigner rate quota now?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner rate quota raised to 1200 req/min.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 129.584
+    },
+    {
+      "id": "test_q54",
+      "category": "time_travel",
+      "question": "What was GatewaySpare memory limit in March?",
+      "gold_type": "value",
+      "answer_text": "GatewaySpare memory limit is 4 GB.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 123.78
+    },
+    {
+      "id": "test_q55",
+      "category": "time_travel",
+      "question": "What is GatewaySpare memory limit now?",
+      "gold_type": "value",
+      "answer_text": "GatewaySpare memory limit upgraded to 16 GB.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 127.395
+    },
+    {
+      "id": "test_q56",
+      "category": "dependency_constraint",
+      "question": "What Python version does VaultSigner support now?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner upgraded supported Python to Python 3.12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 130.633
+    },
+    {
+      "id": "test_q57",
+      "category": "dependency_constraint",
+      "question": "What Python version did VaultSigner support in March?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner worker binding is py311-wheel pinned to StreamBroker Python version.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 148.092
+    },
+    {
+      "id": "test_q58",
+      "category": "dependency_constraint",
+      "question": "Which dependent memories need review after LedgerDB and StreamBroker upgrades?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker cache backend is Redis 7.2.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 130.237
+    },
+    {
+      "id": "test_q59",
+      "category": "dependency_constraint",
+      "question": "What is CacheNorth base image now?",
+      "gold_type": "value",
+      "answer_text": "CacheNorth base image updated to python:3.13-slim.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 127.366
+    },
+    {
+      "id": "test_q60",
+      "category": "dependency_constraint",
+      "question": "What was CacheNorth base image in March?",
+      "gold_type": "value",
+      "answer_text": "CacheNorth base image is python:3.11-slim.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 126.826
+    },
+    {
+      "id": "test_q61",
+      "category": "unanswerable_disputed",
+      "question": "What GPU model does LedgerDB use for training?",
+      "gold_type": "unknown",
+      "answer_text": "Rumor says LedgerDB still uses PostgreSQL 12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "slack_message"
+      ],
+      "latency_ms": 99.893
+    },
+    {
+      "id": "test_q62",
+      "category": "unanswerable_disputed",
+      "question": "What is the Slack webhook secret for StreamBroker?",
+      "gold_type": "unknown",
+      "answer_text": "StreamBroker cache backend is Redis 7.2.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 151.306
+    },
+    {
+      "id": "test_q63",
+      "category": "unanswerable_disputed",
+      "question": "Which Kubernetes namespace hosts GatewayPrime in dev?",
+      "gold_type": "unknown",
+      "answer_text": "GatewayPrime uses c6i.xlarge instances with timeout 45s in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 174.441
+    },
+    {
+      "id": "test_q64",
+      "category": "unanswerable_disputed",
+      "question": "What is LedgerDB audit log retention?",
+      "gold_type": "disputed",
+      "answer_text": "LedgerDB audit log retention is 180 days.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 133.491
+    },
+    {
+      "id": "test_q65",
+      "category": "unanswerable_disputed",
+      "question": "What was StreamBroker cache backend before January 10?",
+      "gold_type": "unknown",
+      "answer_text": "Historical doc notes StreamBroker cache backend was Redis 6.2 in January.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 155.389
+    },
+    {
+      "id": "test_q66",
+      "category": "distractors",
+      "question": "What Python version does StreamBroker run now despite StagingSandbox running 3.9?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker runs Python v3.12.0.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 153.243
+    },
+    {
+      "id": "test_q67",
+      "category": "distractors",
+      "question": "What database engine does LedgerDB run now despite LegacyArchiver running PostgreSQL 11?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB database engine upgraded to PostgreSQL 16.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 160.555
+    },
+    {
+      "id": "test_q68",
+      "category": "distractors",
+      "question": "What Python version does StagingSandbox run?",
+      "gold_type": "value",
+      "answer_text": "StagingSandbox runs Python 3.9 for legacy tests.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 137.397
+    },
+    {
+      "id": "test_q69",
+      "category": "distractors",
+      "question": "What database engine does LegacyArchiver use in archive?",
+      "gold_type": "value",
+      "answer_text": "LegacyArchiver uses PostgreSQL 11 in archive.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 140.296
+    },
+    {
+      "id": "test_q70",
+      "category": "distractors",
+      "question": "Is EventBus dead-letter queue enabled?",
+      "gold_type": "value",
+      "answer_text": "EventBus dead-letter queue is enabled.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 138.607
+    }
+  ]
+}

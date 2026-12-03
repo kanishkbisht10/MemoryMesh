@@ -1,0 +1,527 @@
+{
+  "dataset": "legacy_v1",
+  "split": "test",
+  "system": "memorymesh",
+  "seed": 42,
+  "metrics": {
+    "total_questions": 30,
+    "qa_correct": 30,
+    "qa_accuracy": 1.0,
+    "abstention_total": 1,
+    "abstention_correct": 1,
+    "abstention_accuracy": 1.0,
+    "staleness_count": 0,
+    "staleness_error": 0.0,
+    "retrieval": {
+      "total": 29,
+      "hit@1": 0.9655,
+      "hit@3": 0.9655,
+      "hit@5": 0.9655,
+      "mrr": 0.9655
+    },
+    "extraction": null,
+    "decision": null,
+    "latency": {
+      "median_ms": 258.64,
+      "p95_ms": 313.12
+    },
+    "by_category": {
+      "current_state": {
+        "total": 7,
+        "correct": 7,
+        "stale": 0,
+        "accuracy": 1.0
+      },
+      "time_travel": {
+        "total": 6,
+        "correct": 6,
+        "stale": 0,
+        "accuracy": 1.0
+      },
+      "context_coexist": {
+        "total": 14,
+        "correct": 14,
+        "stale": 0,
+        "accuracy": 1.0
+      },
+      "refinement": {
+        "total": 1,
+        "correct": 1,
+        "stale": 0,
+        "accuracy": 1.0
+      },
+      "dispute": {
+        "total": 1,
+        "correct": 1,
+        "stale": 0,
+        "accuracy": 1.0
+      },
+      "dependency_flag": {
+        "total": 1,
+        "correct": 1,
+        "stale": 0,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "q01",
+      "category": "current_state",
+      "question": "What Python version does ServerA use now?",
+      "gold_type": "value",
+      "answer_text": "ServerA python_version: Python 3.12 on Ubuntu 24.04 [global] (status: current, valid: 2026-05-10T10:00:00 to present, sources: terraform_config, official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config",
+        "official_doc"
+      ],
+      "latency_ms": 649.232
+    },
+    {
+      "id": "q02",
+      "category": "time_travel",
+      "question": "What Python version did ServerA use in January 2026?",
+      "gold_type": "value",
+      "answer_text": "ServerA python_version: Python 3.10 [global] (status: historical, valid: 2026-01-10T09:00:00 to 2026-03-01T09:00:00, sources: official_doc, runbook)",
+      "predicted_status": "historical",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc",
+        "runbook"
+      ],
+      "latency_ms": 73.634
+    },
+    {
+      "id": "q03",
+      "category": "time_travel",
+      "question": "What Python version did ServerA use in March 2026?",
+      "gold_type": "value",
+      "answer_text": "ServerA python_version: Python 3.11 on Ubuntu 22.04 [global] (status: historical, valid: 2026-03-01T09:00:00 to 2026-05-10T10:00:00, sources: ci_cd_log, official_doc)",
+      "predicted_status": "historical",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log",
+        "official_doc"
+      ],
+      "latency_ms": 262.279
+    },
+    {
+      "id": "q04",
+      "category": "current_state",
+      "question": "What database engine does PaymentsDB run now?",
+      "gold_type": "value",
+      "answer_text": "PaymentsDB database_engine: PostgreSQL 16.4 [global] (status: current, valid: 2026-05-20T10:00:00 to present, sources: incident_postmortem)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "incident_postmortem"
+      ],
+      "latency_ms": 310.695
+    },
+    {
+      "id": "q05",
+      "category": "time_travel",
+      "question": "What database engine did PaymentsDB run in February 2026?",
+      "gold_type": "value",
+      "answer_text": "PaymentsDB database_engine: PostgreSQL 14 [global] (status: historical, valid: 2026-01-20T10:00:00 to 2026-03-10T10:00:00, sources: official_doc)",
+      "predicted_status": "historical",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 169.948
+    },
+    {
+      "id": "q06",
+      "category": "time_travel",
+      "question": "What database engine did PaymentsDB run in April 2026?",
+      "gold_type": "value",
+      "answer_text": "PaymentsDB database_engine: PostgreSQL 16 [global] (status: historical, valid: 2026-03-10T10:00:00 to 2026-05-20T10:00:00, sources: incident_postmortem)",
+      "predicted_status": "historical",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "incident_postmortem"
+      ],
+      "latency_ms": 260.185
+    },
+    {
+      "id": "q07",
+      "category": "context_coexist",
+      "question": "What Python version does ServerB use in prod?",
+      "gold_type": "value",
+      "answer_text": "ServerB python_version: Python 3.11 [prod] (status: current, valid: 2026-02-01T09:30:00 to present, sources: official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 240.705
+    },
+    {
+      "id": "q08",
+      "category": "context_coexist",
+      "question": "What Python version does ServerB use in staging?",
+      "gold_type": "value",
+      "answer_text": "ServerB python_version: Python 3.13 [staging] (status: current, valid: 2026-02-02T10:15:00 to present, sources: ci_cd_log)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 211.411
+    },
+    {
+      "id": "q09",
+      "category": "context_coexist",
+      "question": "How many replicas does PaymentsDB have in prod?",
+      "gold_type": "value",
+      "answer_text": "PaymentsDB replica_count: 5 [prod] (status: current, valid: 2026-02-05T16:00:00 to present, sources: official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 249.515
+    },
+    {
+      "id": "q10",
+      "category": "context_coexist",
+      "question": "How many replicas does PaymentsDB have in staging?",
+      "gold_type": "value",
+      "answer_text": "PaymentsDB replica_count: 1 [staging] (status: current, valid: 2026-02-06T12:00:00 to present, sources: terraform_config)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 200.099
+    },
+    {
+      "id": "q11",
+      "category": "context_coexist",
+      "question": "What TLS version does IngressGateway use in prod?",
+      "gold_type": "value",
+      "answer_text": "IngressGateway tls_version: TLS 1.3 [prod] (status: current, valid: 2026-02-10T08:45:00 to present, sources: official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 265.261
+    },
+    {
+      "id": "q12",
+      "category": "context_coexist",
+      "question": "What TLS version does IngressGateway use in staging?",
+      "gold_type": "value",
+      "answer_text": "IngressGateway tls_version: TLS 1.2 [staging] (status: current, valid: 2026-02-11T09:00:00 to present, sources: ci_cd_log)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 256.332
+    },
+    {
+      "id": "q13",
+      "category": "context_coexist",
+      "question": "What Redis version does CacheCluster use in prod?",
+      "gold_type": "value",
+      "answer_text": "CacheCluster redis_version: Redis 7.0 [prod] (status: current, valid: 2026-02-14T13:20:00 to present, sources: runbook)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 283.88
+    },
+    {
+      "id": "q14",
+      "category": "context_coexist",
+      "question": "What Redis version does CacheCluster use in staging?",
+      "gold_type": "value",
+      "answer_text": "CacheCluster redis_version: Redis 7.2 [staging] (status: current, valid: 2026-02-15T15:00:00 to present, sources: runbook)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 234.85
+    },
+    {
+      "id": "q15",
+      "category": "context_coexist",
+      "question": "What is WorkerPool concurrency in prod?",
+      "gold_type": "value",
+      "answer_text": "WorkerPool concurrency: 32 [prod] (status: current, valid: 2026-02-18T10:00:00 to present, sources: official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 221.306
+    },
+    {
+      "id": "q16",
+      "category": "context_coexist",
+      "question": "What is WorkerPool concurrency in staging?",
+      "gold_type": "value",
+      "answer_text": "WorkerPool concurrency: 4 [staging] (status: current, valid: 2026-02-19T10:30:00 to present, sources: terraform_config)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 200.561
+    },
+    {
+      "id": "q17",
+      "category": "current_state",
+      "question": "Who owns SearchService?",
+      "gold_type": "value",
+      "answer_text": "SearchService owner: Data Platform Team [global] (status: current, valid: 2026-02-25T17:00:00 to present, sources: jira_ticket, official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "jira_ticket",
+        "official_doc"
+      ],
+      "latency_ms": 276.695
+    },
+    {
+      "id": "q18",
+      "category": "refinement",
+      "question": "What port and exporter does MetricsCollector use?",
+      "gold_type": "value",
+      "answer_text": "MetricsCollector port: 9090 with Prometheus exporter [global] (status: current, valid: 2026-03-15T09:00:00 to present, sources: official_doc, engineering_email)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc",
+        "engineering_email"
+      ],
+      "latency_ms": 320.557
+    },
+    {
+      "id": "q19",
+      "category": "context_coexist",
+      "question": "What SMTP relay does NotificationService use in prod?",
+      "gold_type": "value",
+      "answer_text": "NotificationService smtp_relay: SendGrid [prod] (status: current, valid: 2026-03-20T10:30:00 to present, sources: official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 257.462
+    },
+    {
+      "id": "q20",
+      "category": "context_coexist",
+      "question": "What SMTP relay does NotificationService use in staging?",
+      "gold_type": "value",
+      "answer_text": "NotificationService smtp_relay: Mailhog [staging] (status: current, valid: 2026-03-22T12:00:00 to present, sources: ci_cd_log)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 232.556
+    },
+    {
+      "id": "q21",
+      "category": "dispute",
+      "question": "Who owns AuthService?",
+      "gold_type": "disputed",
+      "answer_text": "Disputed for AuthService owner [global]: Platform Team (source: engineering_email, conf=0.52) | Security Team (source: jira_ticket, conf=0.53) (status: disputed).",
+      "predicted_status": "disputed",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "engineering_email",
+        "jira_ticket"
+      ],
+      "latency_ms": 312.886
+    },
+    {
+      "id": "q22",
+      "category": "current_state",
+      "question": "Who owns BillingAPI now after official architecture confirmation?",
+      "gold_type": "value",
+      "answer_text": "BillingAPI owner: FinOps Team [global] (status: current, valid: 2026-04-06T09:00:00 to present, sources: meeting_notes, official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "meeting_notes",
+        "official_doc"
+      ],
+      "latency_ms": 313.117
+    },
+    {
+      "id": "q23",
+      "category": "current_state",
+      "question": "What is the IngressGateway rate limit in prod now?",
+      "gold_type": "value",
+      "answer_text": "IngressGateway rate_limit: 2500 req/s [prod] (status: current, valid: 2026-04-18T16:30:00 to present, sources: terraform_config)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 259.821
+    },
+    {
+      "id": "q24",
+      "category": "time_travel",
+      "question": "What was the IngressGateway rate limit in prod on April 16, 2026?",
+      "gold_type": "value",
+      "answer_text": "IngressGateway rate_limit: 1000 req/s [prod] (status: historical, valid: 2026-04-15T14:00:00 to 2026-04-18T16:30:00, sources: official_doc)",
+      "predicted_status": "historical",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 286.494
+    },
+    {
+      "id": "q25",
+      "category": "context_coexist",
+      "question": "What is BackupVault retention policy in prod?",
+      "gold_type": "value",
+      "answer_text": "BackupVault retention_policy: 30 days [prod] (status: current, valid: 2026-04-24T11:00:00 to present, sources: official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 233.218
+    },
+    {
+      "id": "q26",
+      "category": "context_coexist",
+      "question": "What is BackupVault retention policy in staging?",
+      "gold_type": "value",
+      "answer_text": "BackupVault retention_policy: 7 days [staging] (status: current, valid: 2026-04-25T11:00:00 to present, sources: runbook)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 238.989
+    },
+    {
+      "id": "q27",
+      "category": "current_state",
+      "question": "What is CacheCluster eviction policy in prod now?",
+      "gold_type": "value",
+      "answer_text": "CacheCluster eviction_policy: volatile-lru [prod] (status: current, valid: 2026-05-04T13:00:00 to present, sources: incident_postmortem)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "incident_postmortem"
+      ],
+      "latency_ms": 264.605
+    },
+    {
+      "id": "q28",
+      "category": "time_travel",
+      "question": "What was CacheCluster eviction policy in prod on May 2, 2026?",
+      "gold_type": "value",
+      "answer_text": "CacheCluster eviction_policy: allkeys-lru [prod] (status: historical, valid: 2026-05-01T08:00:00 to 2026-05-04T13:00:00, sources: official_doc)",
+      "predicted_status": "historical",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 283.645
+    },
+    {
+      "id": "q29",
+      "category": "current_state",
+      "question": "What is AnalyticsJob batch schedule now?",
+      "gold_type": "value",
+      "answer_text": "AnalyticsJob batch_schedule: every 15 minutes [global] (status: current, valid: 2026-05-18T14:00:00 to present, sources: official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 299.175
+    },
+    {
+      "id": "q30",
+      "category": "dependency_flag",
+      "question": "Which dependent memories need review after PaymentsDB and ServerA updates?",
+      "gold_type": "value",
+      "answer_text": "BillingAPI sdk_dependency=legacy-pg14-adapter needs_review=True | BillingAPI task_queue=Celery 5.2 needs_review=True | AnalyticsJob query_connector=pg16-native-driver needs_review=True",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook",
+        "terraform_config"
+      ],
+      "latency_ms": 1.066
+    }
+  ]
+}

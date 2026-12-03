@@ -1,0 +1,665 @@
+{
+  "instances": 16,
+  "reports": [
+    {
+      "system": "memorymesh",
+      "dataset": "longmemeval_public_subset",
+      "total_questions": 16,
+      "qa_correct": 0,
+      "qa_accuracy": 0.0,
+      "abstention_rate": 0.9375,
+      "by_category": {
+        "knowledge-update": {
+          "total": 8,
+          "correct": 0,
+          "abstained": 8,
+          "accuracy": 0.0
+        },
+        "temporal-reasoning": {
+          "total": 8,
+          "correct": 0,
+          "abstained": 7,
+          "accuracy": 0.0
+        }
+      },
+      "latency": {
+        "median_ms": 0.08,
+        "p95_ms": 0.15
+      },
+      "rows": [
+        {
+          "id": "2133c1b5",
+          "category": "knowledge-update",
+          "question": "How long have I been living in my current apartment in Harajuku?",
+          "gold_answer": "3 months",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.148
+        },
+        {
+          "id": "07741c44",
+          "category": "knowledge-update",
+          "question": "Where do I initially keep my old sneakers?",
+          "gold_answer": "under my bed",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.091
+        },
+        {
+          "id": "6aeb4375",
+          "category": "knowledge-update",
+          "question": "How many Korean restaurants have I tried in my city?",
+          "gold_answer": "four",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.082
+        },
+        {
+          "id": "618f13b2",
+          "category": "knowledge-update",
+          "question": "How many times have I worn my new black Converse Chuck Taylor All Star sneakers?",
+          "gold_answer": "six",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.109
+        },
+        {
+          "id": "5c40ec5b",
+          "category": "knowledge-update",
+          "question": "How many times have I met up with Alex from Germany?",
+          "gold_answer": "We've met up twice.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.084
+        },
+        {
+          "id": "26bdc477",
+          "category": "knowledge-update",
+          "question": "How many trips have I taken my Canon EOS 80D camera on?",
+          "gold_answer": "five",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.052
+        },
+        {
+          "id": "1cea1afa",
+          "category": "knowledge-update",
+          "question": "How many Instagram followers do I currently have?",
+          "gold_answer": "600",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.058
+        },
+        {
+          "id": "184da446",
+          "category": "knowledge-update",
+          "question": "How many pages of 'A Short History of Nearly Everything' have I read so far?",
+          "gold_answer": "220",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.096
+        },
+        {
+          "id": "gpt4_61e13b3c",
+          "category": "temporal-reasoning",
+          "question": "How many weeks passed between the time I sold homemade baked goods at the Farmers' Market for the last time and the time I participated in the Spring Fling Market?",
+          "gold_answer": "3 weeks",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.079
+        },
+        {
+          "id": "gpt4_2487a7cb",
+          "category": "temporal-reasoning",
+          "question": "Which event did I attend first, the 'Effective Time Management' workshop or the 'Data Analysis using Python' webinar?",
+          "gold_answer": "'Data Analysis using Python' webinar",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.09
+        },
+        {
+          "id": "0db4c65d",
+          "category": "temporal-reasoning",
+          "question": "How many days had passed since I finished reading 'The Seven Husbands of Evelyn Hugo' when I attended the book reading event at the local library, where the author of 'The Silent Patient' is discussing her latest thriller novel?",
+          "gold_answer": "18 days. 19 days (including the last day) is also acceptable.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.049
+        },
+        {
+          "id": "0bc8ad93",
+          "category": "temporal-reasoning",
+          "question": "I mentioned visiting a museum two months ago. Did I visit with a friend or not?",
+          "gold_answer": "No, you did not visit with a friend.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.079
+        },
+        {
+          "id": "4dfccbf8",
+          "category": "temporal-reasoning",
+          "question": "What did I do with Rachel on the Wednesday two months ago?",
+          "gold_answer": "I started taking ukulele lessons with Rachel.",
+          "predicted": "My budget_for_the_new_keyboard: around $1,000. I mostly play classical and jazz, so I'm looking for a keyboard with a good piano sound. I've been thinking about a keyboard with weighted keys, but I'm not sure if it's necessary [global] (status: current, valid: 2023-02-25T15:30:00 to present, sources: user_chat)",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 13544.662
+        },
+        {
+          "id": "b29f3365",
+          "category": "temporal-reasoning",
+          "question": "How long had I been taking guitar lessons when I bought the new guitar amp?",
+          "gold_answer": "Four weeks",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.074
+        },
+        {
+          "id": "b46e15ee",
+          "category": "temporal-reasoning",
+          "question": "What charity event did I participate in a month ago?",
+          "gold_answer": "the 'Walk for Hunger' charity event",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.075
+        },
+        {
+          "id": "gpt4_483dd43c",
+          "category": "temporal-reasoning",
+          "question": "Which show did I start watching first, 'The Crown' or 'Game of Thrones'?",
+          "gold_answer": "'Game of Thrones'",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.071
+        }
+      ]
+    },
+    {
+      "system": "strong_rag",
+      "dataset": "longmemeval_public_subset",
+      "total_questions": 16,
+      "qa_correct": 5,
+      "qa_accuracy": 0.3125,
+      "abstention_rate": 0.0,
+      "by_category": {
+        "knowledge-update": {
+          "total": 8,
+          "correct": 5,
+          "abstained": 0,
+          "accuracy": 0.625
+        },
+        "temporal-reasoning": {
+          "total": 8,
+          "correct": 0,
+          "abstained": 0,
+          "accuracy": 0.0
+        }
+      },
+      "latency": {
+        "median_ms": 271.32,
+        "p95_ms": 489.37
+      },
+      "rows": [
+        {
+          "id": "2133c1b5",
+          "category": "knowledge-update",
+          "question": "How long have I been living in my current apartment in Harajuku?",
+          "gold_answer": "3 months",
+          "predicted": "I'll definitely check out Minato Mirai 21 and the Red Brick Warehouse. I've heard great things about the harbor views. By the way, I've been living in Harajuku for 3 months now, and I'm still discovering new hidden gems in the neighborhood.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 489.367
+        },
+        {
+          "id": "07741c44",
+          "category": "knowledge-update",
+          "question": "Where do I initially keep my old sneakers?",
+          "gold_answer": "under my bed",
+          "predicted": "I'm thinking of getting a new pair of sandals with better quality straps. Can you recommend some good brands or stores that offer durable sandals? By the way, I need to organize my closet this weekend, and I'm looking forward to storing my old sneakers in a shoe rack, they're currently taking up space.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 180.813
+        },
+        {
+          "id": "6aeb4375",
+          "category": "knowledge-update",
+          "question": "How many Korean restaurants have I tried in my city?",
+          "gold_answer": "four",
+          "predicted": "I think I'll go with kimchi and bokkeumbap. By the way, have you tried any good Korean restaurants in my city lately? I've tried four different ones so far, and I'm always looking for new recommendations.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 195.974
+        },
+        {
+          "id": "618f13b2",
+          "category": "knowledge-update",
+          "question": "How many times have I worn my new black Converse Chuck Taylor All Star sneakers?",
+          "gold_answer": "six",
+          "predicted": "I'm glad I could help with the cleaning tips. I think I'll also sort my shoes by type and color, it'll make it easier to find what I need. And, I'm happy to report that I've worn my new black Converse Chuck Taylor All Star sneakers four times already, including to my friend's birthday party last Saturday. They're so comfortable and I love how they go with my jeans and dresses.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 223.978
+        },
+        {
+          "id": "5c40ec5b",
+          "category": "knowledge-update",
+          "question": "How many times have I met up with Alex from Germany?",
+          "gold_answer": "We've met up twice.",
+          "predicted": "I'm also planning to meet up with my friend Alex from Germany while I'm in Berlin, we've met up twice before and it'll be great to catch up with him again. Do you know any good cafes or bars in Kreuzberg where we could grab a drink and chat?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 163.24
+        },
+        {
+          "id": "26bdc477",
+          "category": "knowledge-update",
+          "question": "How many trips have I taken my Canon EOS 80D camera on?",
+          "gold_answer": "five",
+          "predicted": "I'm planning a trip to Zion National Park and want to capture some great landscape shots. Can you recommend any tips for shooting in bright sunlight and high contrast environments? By the way, I've had my Canon EOS 80D with me on five trips now, and it's been a beast!",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 158.265
+        },
+        {
+          "id": "1cea1afa",
+          "category": "knowledge-update",
+          "question": "How many Instagram followers do I currently have?",
+          "gold_answer": "600",
+          "predicted": "I'm trying to increase my social media presence. Can you help me come up with some ideas for more engaging promotional content on Instagram? By the way, I just checked and I'm now at 600 followers, which is a nice milestone!",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 294.99
+        },
+        {
+          "id": "184da446",
+          "category": "knowledge-update",
+          "question": "How many pages of 'A Short History of Nearly Everything' have I read so far?",
+          "gold_answer": "220",
+          "predicted": "I'm interested in learning more about renewable energy, can you recommend some online resources or documentaries that I can check out? By the way, I just finished reading about the discovery of DNA structure in \"A Short History of Nearly Everything\" - I'm now on page 220, and it's amazing how much I've learned so far!",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 487.917
+        },
+        {
+          "id": "gpt4_61e13b3c",
+          "category": "temporal-reasoning",
+          "question": "How many weeks passed between the time I sold homemade baked goods at the Farmers' Market for the last time and the time I participated in the Spring Fling Market?",
+          "gold_answer": "3 weeks",
+          "predicted": "I'm looking for some advice on how to price my baked goods for an upcoming event. By the way, today I sold homemade baked goods like muffins, scones, and cookies at the Farmers' Market, and I'm thinking of increasing my prices slightly for the next event.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 313.544
+        },
+        {
+          "id": "gpt4_2487a7cb",
+          "category": "temporal-reasoning",
+          "question": "Which event did I attend first, the 'Effective Time Management' workshop or the 'Data Analysis using Python' webinar?",
+          "gold_answer": "'Data Analysis using Python' webinar",
+          "predicted": "I've been thinking about my goals and priorities lately, and I realized that I want to focus more on learning new skills and expanding my knowledge in different areas. I've been attending various workshops and lectures, like the workshop on \"Effective Time Management\" at the local community center last Saturday, and I'm finding them really helpful. Do you have any suggestions for online resources or courses that could help me learn new skills or expand my knowledge?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 224.737
+        },
+        {
+          "id": "0db4c65d",
+          "category": "temporal-reasoning",
+          "question": "How many days had passed since I finished reading 'The Seven Husbands of Evelyn Hugo' when I attended the book reading event at the local library, where the author of 'The Silent Patient' is discussing her latest thriller novel?",
+          "gold_answer": "18 days. 19 days (including the last day) is also acceptable.",
+          "predicted": "I'm looking for some book recommendations. I just finished a discussion on \"The Seven Husbands of EvelynAGO\" by Taylor Jenkins Reid in an online book club on Facebook, and I'm in the mood for something similar. Do you have any suggestions?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 303.743
+        },
+        {
+          "id": "0bc8ad93",
+          "category": "temporal-reasoning",
+          "question": "I mentioned visiting a museum two months ago. Did I visit with a friend or not?",
+          "gold_answer": "No, you did not visit with a friend.",
+          "predicted": "I'll definitely pass along those resources to my friend. Anyway, I was thinking about my recent visits to various museums in the past few months, and I realized that I've been trying to take advantage of the many museum events and exhibits in my area. It's been a great way to learn new things and have fun at the same time. Do you know if there are any other museums or science centers in my area that I might not know about?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 376.815
+        },
+        {
+          "id": "4dfccbf8",
+          "category": "temporal-reasoning",
+          "question": "What did I do with Rachel on the Wednesday two months ago?",
+          "gold_answer": "I started taking ukulele lessons with Rachel.",
+          "predicted": "My budget for the new keyboard is around $1,000. I mostly play classical and jazz, so I'm looking for a keyboard with a good piano sound. I've been thinking about a keyboard with weighted keys, but I'm not sure if it's necessary.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 247.656
+        },
+        {
+          "id": "b29f3365",
+          "category": "temporal-reasoning",
+          "question": "How long had I been taking guitar lessons when I bought the new guitar amp?",
+          "gold_answer": "Four weeks",
+          "predicted": "I've been using a metronome to help with my timing, but I'm not sure if I'm using it to its full potential. By the way, I recently bought a new guitar amp two weeks ago, which has made a huge difference in the sound quality.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 322.397
+        },
+        {
+          "id": "b46e15ee",
+          "category": "temporal-reasoning",
+          "question": "What charity event did I participate in a month ago?",
+          "gold_answer": "the 'Walk for Hunger' charity event",
+          "predicted": "Hey, I'm looking for some healthy snack ideas that are easy to prepare. I just did the \"Walk for Hunger\" charity event today with my colleagues from work, walking 5 kilometers to raise money for the local food bank, and I want to refuel with something nutritious.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 501.957
+        },
+        {
+          "id": "gpt4_483dd43c",
+          "category": "temporal-reasoning",
+          "question": "Which show did I start watching first, 'The Crown' or 'Game of Thrones'?",
+          "gold_answer": "'Game of Thrones'",
+          "predicted": "I just finished binge-watching the third season of \"The Crown\" on Netflix, and I'm looking for some new shows to watch. I started it on a Sunday afternoon and finished the entire season in just 14 days, watching at least 2-3 episodes every day. Do you have any recommendations for shows similar to \"The Crown\"?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 202.623
+        }
+      ]
+    },
+    {
+      "system": "naive_rag",
+      "dataset": "longmemeval_public_subset",
+      "total_questions": 16,
+      "qa_correct": 3,
+      "qa_accuracy": 0.1875,
+      "abstention_rate": 0.0,
+      "by_category": {
+        "knowledge-update": {
+          "total": 8,
+          "correct": 3,
+          "abstained": 0,
+          "accuracy": 0.375
+        },
+        "temporal-reasoning": {
+          "total": 8,
+          "correct": 0,
+          "abstained": 0,
+          "accuracy": 0.0
+        }
+      },
+      "latency": {
+        "median_ms": 248.48,
+        "p95_ms": 406.24
+      },
+      "rows": [
+        {
+          "id": "2133c1b5",
+          "category": "knowledge-update",
+          "question": "How long have I been living in my current apartment in Harajuku?",
+          "gold_answer": "3 months",
+          "predicted": "I'm still getting used to living in Tokyo, but I've been enjoying the independence of my new studio apartment in Harajuku - it's been a month now, and the commute to work is really convenient. Anyway, back to the trip - do you think it's better to book accommodations in Hakuba Valley or Matsumoto?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 406.239
+        },
+        {
+          "id": "07741c44",
+          "category": "knowledge-update",
+          "question": "Where do I initially keep my old sneakers?",
+          "gold_answer": "under my bed",
+          "predicted": "That's really helpful! I'll definitely check out those online review platforms and ask around for recommendations. By the way, do you have any tips on how to keep the sneakers clean and fresh while they're stored?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 198.731
+        },
+        {
+          "id": "6aeb4375",
+          "category": "knowledge-update",
+          "question": "How many Korean restaurants have I tried in my city?",
+          "gold_answer": "four",
+          "predicted": "I think I'll go with kimchi and bokkeumbap. By the way, have you tried any good Korean restaurants in my city lately? I've tried four different ones so far, and I'm always looking for new recommendations.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 217.298
+        },
+        {
+          "id": "618f13b2",
+          "category": "knowledge-update",
+          "question": "How many times have I worn my new black Converse Chuck Taylor All Star sneakers?",
+          "gold_answer": "six",
+          "predicted": "I think I'll sort them by type and color to make it easier to find what I need. Speaking of shoes, I've been loving my new black Converse Chuck Taylor All Star sneakers, I've worn them four times already, including to my friend's birthday party last Saturday. Do you have any tips on how to clean them?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 433.024
+        },
+        {
+          "id": "5c40ec5b",
+          "category": "knowledge-update",
+          "question": "How many times have I met up with Alex from Germany?",
+          "gold_answer": "We've met up twice.",
+          "predicted": "I'm going to ask Alex if he has any favorite indie rock bands or musicians. That way, we can bond over our shared love of music and maybe even attend a concert together when he's in town.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 182.069
+        },
+        {
+          "id": "26bdc477",
+          "category": "knowledge-update",
+          "question": "How many trips have I taken my Canon EOS 80D camera on?",
+          "gold_answer": "five",
+          "predicted": "I'm actually considering the Really Right Stuff tripod. I've heard great things about it. Do you know if it's compatible with my Canon EOS 80D camera? By the way, I've taken my camera on quite a few adventures, including three trips to Yellowstone, Yosemite, and the Grand Canyon, and I'm excited to take it on many more with a new tripod!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 212.962
+        },
+        {
+          "id": "1cea1afa",
+          "category": "knowledge-update",
+          "question": "How many Instagram followers do I currently have?",
+          "gold_answer": "600",
+          "predicted": "I'm trying to increase my social media presence. Can you help me come up with some ideas for more engaging promotional content on Instagram? By the way, I just checked and I'm now at 600 followers, which is a nice milestone!",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 246.918
+        },
+        {
+          "id": "184da446",
+          "category": "knowledge-update",
+          "question": "How many pages of 'A Short History of Nearly Everything' have I read so far?",
+          "gold_answer": "220",
+          "predicted": "I'm interested in learning more about renewable energy, can you recommend some online resources or documentaries that I can check out? By the way, I just finished reading about the discovery of DNA structure in \"A Short History of Nearly Everything\" - I'm now on page 220, and it's amazing how much I've learned so far!",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 261.837
+        },
+        {
+          "id": "gpt4_61e13b3c",
+          "category": "temporal-reasoning",
+          "question": "How many weeks passed between the time I sold homemade baked goods at the Farmers' Market for the last time and the time I participated in the Spring Fling Market?",
+          "gold_answer": "3 weeks",
+          "predicted": "I'm thinking of offering a \"Spring Fling\" bundle that includes a few of my seasonal baked goods, like lemon poppyseed muffins, strawberry scones, and decorated sugar cookies. Do you think this is a good idea, and how should I price it?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 232.434
+        },
+        {
+          "id": "gpt4_2487a7cb",
+          "category": "temporal-reasoning",
+          "question": "Which event did I attend first, the 'Effective Time Management' workshop or the 'Data Analysis using Python' webinar?",
+          "gold_answer": "'Data Analysis using Python' webinar",
+          "predicted": "I'm actually familiar with some of these resources, I participated in a webinar on \"Data Analysis using Python\" two months ago, which was organized by an online learning platform, and the instructor shared some great resources on data visualization. I was hoping to dive deeper into it. Do you think I should start with Matplotlib or Seaborn for creating statistical graphics?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 208.913
+        },
+        {
+          "id": "0db4c65d",
+          "category": "temporal-reasoning",
+          "question": "How many days had passed since I finished reading 'The Seven Husbands of Evelyn Hugo' when I attended the book reading event at the local library, where the author of 'The Silent Patient' is discussing her latest thriller novel?",
+          "gold_answer": "18 days. 19 days (including the last day) is also acceptable.",
+          "predicted": "I'm looking for some book recommendations. I just attended a book reading event at the local library today, where the author of \"The Silent Patient\" was discussing her latest thriller novel. It got me thinking about other thrillers I might enjoy. Can you suggest some similar authors or books?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 250.033
+        },
+        {
+          "id": "0bc8ad93",
+          "category": "temporal-reasoning",
+          "question": "I mentioned visiting a museum two months ago. Did I visit with a friend or not?",
+          "gold_answer": "No, you did not visit with a friend.",
+          "predicted": "I'll definitely pass along those resources to my friend. Anyway, I was thinking about my recent visits to various museums in the past few months, and I realized that I've been trying to take advantage of the many museum events and exhibits in my area. It's been a great way to learn new things and have fun at the same time. Do you know if there are any other museums or science centers in my area that I might not know about?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 321.104
+        },
+        {
+          "id": "4dfccbf8",
+          "category": "temporal-reasoning",
+          "question": "What did I do with Rachel on the Wednesday two months ago?",
+          "gold_answer": "I started taking ukulele lessons with Rachel.",
+          "predicted": "I've been really enjoying the lessons, and I feel like I'm making good progress. One thing I've been struggling with is fingerpicking - my fingers get all tangled up and it's hard for me to get a smooth sound. Rachel's been giving me some exercises to practice, but I was wondering if you had any additional tips or advice on how to improve my fingerpicking technique.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 221.659
+        },
+        {
+          "id": "b29f3365",
+          "category": "temporal-reasoning",
+          "question": "How long had I been taking guitar lessons when I bought the new guitar amp?",
+          "gold_answer": "Four weeks",
+          "predicted": "I'm still experimenting with different tones, but I've been really liking the sound of my new amp. I invested in it two weeks ago and it's made a huge difference in sound quality compared to my old borrowed amp.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 264.068
+        },
+        {
+          "id": "b46e15ee",
+          "category": "temporal-reasoning",
+          "question": "What charity event did I participate in a month ago?",
+          "gold_answer": "the 'Walk for Hunger' charity event",
+          "predicted": "That's a great idea! I'll definitely consider those options. By the way, do you have any tips on how to stay organized and manage my time effectively when volunteering for multiple charity events? I've been participating in a lot of events lately, and it can get overwhelming at times.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 402.295
+        },
+        {
+          "id": "gpt4_483dd43c",
+          "category": "temporal-reasoning",
+          "question": "Which show did I start watching first, 'The Crown' or 'Game of Thrones'?",
+          "gold_answer": "'Game of Thrones'",
+          "predicted": "I just finished binge-watching the third season of \"The Crown\" on Netflix, and I'm looking for some new shows to watch. I started it on a Sunday afternoon and finished the entire season in just 14 days, watching at least 2-3 episodes every day. Do you have any recommendations for shows similar to \"The Crown\"?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 256.83
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"timestamp": "2026-12-03T15:28:16.790865+00:00", "dataset": "benchmark_v2", "split": "test", "system": "memorymesh", "seed": 42}
+{"timestamp": "2026-12-03T15:29:11.758818+00:00", "dataset": "benchmark_v2", "split": "test", "system": "strong_rag", "seed": 42}
+{"timestamp": "2026-12-03T15:29:22.266749+00:00", "dataset": "benchmark_v2", "split": "test", "system": "hybrid_rag", "seed": 42}
+{"timestamp": "2026-12-03T15:29:23.674783+00:00", "dataset": "benchmark_v2", "split": "test", "system": "naive_rag", "seed": 42}
+{"timestamp": "2026-12-03T15:29:25.509185+00:00", "dataset": "benchmark_v2", "split": "test", "system": "bm25", "seed": 42}

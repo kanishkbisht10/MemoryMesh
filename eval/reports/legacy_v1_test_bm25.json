@@ -1,0 +1,519 @@
+{
+  "dataset": "legacy_v1",
+  "split": "test",
+  "system": "bm25",
+  "seed": 42,
+  "metrics": {
+    "total_questions": 30,
+    "qa_correct": 12,
+    "qa_accuracy": 0.4,
+    "abstention_total": 1,
+    "abstention_correct": 0,
+    "abstention_accuracy": 0.0,
+    "staleness_count": 8,
+    "staleness_error": 0.2667,
+    "retrieval": {
+      "total": 29,
+      "hit@1": 0.4138,
+      "hit@3": 0.8276,
+      "hit@5": 0.8276,
+      "mrr": 0.6034
+    },
+    "extraction": null,
+    "decision": null,
+    "latency": {
+      "median_ms": 0.12,
+      "p95_ms": 0.18
+    },
+    "by_category": {
+      "current_state": {
+        "total": 7,
+        "correct": 1,
+        "stale": 3,
+        "accuracy": 0.1429
+      },
+      "time_travel": {
+        "total": 6,
+        "correct": 3,
+        "stale": 1,
+        "accuracy": 0.5
+      },
+      "context_coexist": {
+        "total": 14,
+        "correct": 8,
+        "stale": 4,
+        "accuracy": 0.5714
+      },
+      "refinement": {
+        "total": 1,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "dispute": {
+        "total": 1,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "dependency_flag": {
+        "total": 1,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "q01",
+      "category": "current_state",
+      "question": "What Python version does ServerA use now?",
+      "gold_type": "value",
+      "answer_text": "BillingAPI upgraded supported Python version to Python 3.12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.184
+    },
+    {
+      "id": "q02",
+      "category": "time_travel",
+      "question": "What Python version did ServerA use in January 2026?",
+      "gold_type": "value",
+      "answer_text": "BillingAPI upgraded supported Python version to Python 3.12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.157
+    },
+    {
+      "id": "q03",
+      "category": "time_travel",
+      "question": "What Python version did ServerA use in March 2026?",
+      "gold_type": "value",
+      "answer_text": "BillingAPI upgraded supported Python version to Python 3.12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.14
+    },
+    {
+      "id": "q04",
+      "category": "current_state",
+      "question": "What database engine does PaymentsDB run now?",
+      "gold_type": "value",
+      "answer_text": "PaymentsDB runs database engine PostgreSQL 14 in global config.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.113
+    },
+    {
+      "id": "q05",
+      "category": "time_travel",
+      "question": "What database engine did PaymentsDB run in February 2026?",
+      "gold_type": "value",
+      "answer_text": "PaymentsDB runs database engine PostgreSQL 14 in global config.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.138
+    },
+    {
+      "id": "q06",
+      "category": "time_travel",
+      "question": "What database engine did PaymentsDB run in April 2026?",
+      "gold_type": "value",
+      "answer_text": "PaymentsDB runs database engine PostgreSQL 14 in global config.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.138
+    },
+    {
+      "id": "q07",
+      "category": "context_coexist",
+      "question": "What Python version does ServerB use in prod?",
+      "gold_type": "value",
+      "answer_text": "ServerB uses Python 3.11 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.125
+    },
+    {
+      "id": "q08",
+      "category": "context_coexist",
+      "question": "What Python version does ServerB use in staging?",
+      "gold_type": "value",
+      "answer_text": "ServerB uses Python 3.13 in staging for compatibility testing.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 0.125
+    },
+    {
+      "id": "q09",
+      "category": "context_coexist",
+      "question": "How many replicas does PaymentsDB have in prod?",
+      "gold_type": "value",
+      "answer_text": "PaymentsDB replica count is 5 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.123
+    },
+    {
+      "id": "q10",
+      "category": "context_coexist",
+      "question": "How many replicas does PaymentsDB have in staging?",
+      "gold_type": "value",
+      "answer_text": "ServerB uses Python 3.13 in staging for compatibility testing.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 0.118
+    },
+    {
+      "id": "q11",
+      "category": "context_coexist",
+      "question": "What TLS version does IngressGateway use in prod?",
+      "gold_type": "value",
+      "answer_text": "IngressGateway enforces TLS 1.3 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.122
+    },
+    {
+      "id": "q12",
+      "category": "context_coexist",
+      "question": "What TLS version does IngressGateway use in staging?",
+      "gold_type": "value",
+      "answer_text": "IngressGateway enforces TLS 1.3 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.128
+    },
+    {
+      "id": "q13",
+      "category": "context_coexist",
+      "question": "What Redis version does CacheCluster use in prod?",
+      "gold_type": "value",
+      "answer_text": "CacheCluster uses Redis 7.0 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 0.122
+    },
+    {
+      "id": "q14",
+      "category": "context_coexist",
+      "question": "What Redis version does CacheCluster use in staging?",
+      "gold_type": "value",
+      "answer_text": "CacheCluster uses Redis 7.0 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 0.12
+    },
+    {
+      "id": "q15",
+      "category": "context_coexist",
+      "question": "What is WorkerPool concurrency in prod?",
+      "gold_type": "value",
+      "answer_text": "WorkerPool concurrency is 32 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.097
+    },
+    {
+      "id": "q16",
+      "category": "context_coexist",
+      "question": "What is WorkerPool concurrency in staging?",
+      "gold_type": "value",
+      "answer_text": "WorkerPool concurrency is 32 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.095
+    },
+    {
+      "id": "q17",
+      "category": "current_state",
+      "question": "Who owns SearchService?",
+      "gold_type": "value",
+      "answer_text": "SearchService owner is Data Platform Team.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.058
+    },
+    {
+      "id": "q18",
+      "category": "refinement",
+      "question": "What port and exporter does MetricsCollector use?",
+      "gold_type": "value",
+      "answer_text": "MetricsCollector runs on port 9090.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.11
+    },
+    {
+      "id": "q19",
+      "category": "context_coexist",
+      "question": "What SMTP relay does NotificationService use in prod?",
+      "gold_type": "value",
+      "answer_text": "NotificationService uses SMTP relay SendGrid in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.123
+    },
+    {
+      "id": "q20",
+      "category": "context_coexist",
+      "question": "What SMTP relay does NotificationService use in staging?",
+      "gold_type": "value",
+      "answer_text": "NotificationService uses SMTP relay SendGrid in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.121
+    },
+    {
+      "id": "q21",
+      "category": "dispute",
+      "question": "Who owns AuthService?",
+      "gold_type": "disputed",
+      "answer_text": "Platform Team owns AuthService.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 0.057
+    },
+    {
+      "id": "q22",
+      "category": "current_state",
+      "question": "Who owns BillingAPI now after official architecture confirmation?",
+      "gold_type": "value",
+      "answer_text": "Official architecture doc confirms FinOps Team owns BillingAPI.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.125
+    },
+    {
+      "id": "q23",
+      "category": "current_state",
+      "question": "What is the IngressGateway rate limit in prod now?",
+      "gold_type": "value",
+      "answer_text": "IngressGateway rate limit is 1000 req/s in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.137
+    },
+    {
+      "id": "q24",
+      "category": "time_travel",
+      "question": "What was the IngressGateway rate limit in prod on April 16, 2026?",
+      "gold_type": "value",
+      "answer_text": "IngressGateway rate limit is 1000 req/s in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.176
+    },
+    {
+      "id": "q25",
+      "category": "context_coexist",
+      "question": "What is BackupVault retention policy in prod?",
+      "gold_type": "value",
+      "answer_text": "BackupVault retention policy is 30 days in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.111
+    },
+    {
+      "id": "q26",
+      "category": "context_coexist",
+      "question": "What is BackupVault retention policy in staging?",
+      "gold_type": "value",
+      "answer_text": "BackupVault retention policy is 30 days in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.109
+    },
+    {
+      "id": "q27",
+      "category": "current_state",
+      "question": "What is CacheCluster eviction policy in prod now?",
+      "gold_type": "value",
+      "answer_text": "CacheCluster eviction policy is allkeys-lru in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.122
+    },
+    {
+      "id": "q28",
+      "category": "time_travel",
+      "question": "What was CacheCluster eviction policy in prod on May 2, 2026?",
+      "gold_type": "value",
+      "answer_text": "CacheCluster eviction policy is allkeys-lru in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.245
+    },
+    {
+      "id": "q29",
+      "category": "current_state",
+      "question": "What is AnalyticsJob batch schedule now?",
+      "gold_type": "value",
+      "answer_text": "AnalyticsJob batch schedule is hourly.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 0.101
+    },
+    {
+      "id": "q30",
+      "category": "dependency_flag",
+      "question": "Which dependent memories need review after PaymentsDB and ServerA updates?",
+      "gold_type": "value",
+      "answer_text": "PaymentsDB upgraded database engine to PostgreSQL 16 after Q1 migration.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "incident_postmortem"
+      ],
+      "latency_ms": 0.206
+    }
+  ]
+}
