@@ -1,0 +1,17 @@
+[
+  {
+    "id": "dev-compat-runtime",
+    "left": {
+      "subject": "TokenIssuer",
+      "attribute": "supported_python"
+    },
+    "op": ">=",
+    "right": {
+      "subject": "EdgeProxy",
+      "attribute": "python_version"
+    },
+    "comparator": "version",
+    "severity": "high",
+    "message": "TokenIssuer must support the Python version EdgeProxy runs"
+  }
+]

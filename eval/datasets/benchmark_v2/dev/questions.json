@@ -1,0 +1,1105 @@
+[
+  {
+    "id": "dev_q01",
+    "category": "simple_update",
+    "question": "What port does OrderQueue use now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "5671"
+    ],
+    "forbidden_keywords": [
+      "5672"
+    ]
+  },
+  {
+    "id": "dev_q02",
+    "category": "simple_update",
+    "question": "What is CatalogDB backup window now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "04:00 UTC"
+    ],
+    "forbidden_keywords": [
+      "02:00 UTC"
+    ]
+  },
+  {
+    "id": "dev_q03",
+    "category": "simple_update",
+    "question": "What Python version was EdgeProxy using in February after the first upgrade?",
+    "as_of": "2026-02-15T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "3.11"
+    ],
+    "forbidden_keywords": [
+      "3.10",
+      "3.12"
+    ]
+  },
+  {
+    "id": "dev_q04",
+    "category": "simple_update",
+    "question": "What port did OrderQueue use in January?",
+    "as_of": "2026-01-20T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "5672"
+    ],
+    "forbidden_keywords": [
+      "5671"
+    ]
+  },
+  {
+    "id": "dev_q05",
+    "category": "simple_update",
+    "question": "What was CatalogDB backup window in February?",
+    "as_of": "2026-02-10T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "02:00 UTC"
+    ],
+    "forbidden_keywords": [
+      "04:00 UTC"
+    ]
+  },
+  {
+    "id": "dev_q06",
+    "category": "multi_update_chain",
+    "question": "What database engine does CatalogDB run now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 16"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 13",
+      "PostgreSQL 14",
+      "PostgreSQL 15"
+    ]
+  },
+  {
+    "id": "dev_q07",
+    "category": "multi_update_chain",
+    "question": "What database engine did CatalogDB run in mid-February?",
+    "as_of": "2026-02-15T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 14"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 13",
+      "PostgreSQL 15",
+      "PostgreSQL 16"
+    ]
+  },
+  {
+    "id": "dev_q08",
+    "category": "multi_update_chain",
+    "question": "What database engine did CatalogDB run in late March?",
+    "as_of": "2026-03-25T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 15"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 14",
+      "PostgreSQL 16"
+    ]
+  },
+  {
+    "id": "dev_q09",
+    "category": "multi_update_chain",
+    "question": "How many max workers does EdgeProxy use now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "32"
+    ],
+    "forbidden_keywords": [
+      "8",
+      "16"
+    ]
+  },
+  {
+    "id": "dev_q10",
+    "category": "multi_update_chain",
+    "question": "How many max workers did EdgeProxy have on March 1?",
+    "as_of": "2026-03-01T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "16"
+    ],
+    "forbidden_keywords": [
+      "8",
+      "32"
+    ]
+  },
+  {
+    "id": "dev_q11",
+    "category": "paraphrased_entities",
+    "question": "What signing algorithm does TokenIssuer use now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Ed25519"
+    ],
+    "forbidden_keywords": [
+      "RSA-2048"
+    ]
+  },
+  {
+    "id": "dev_q12",
+    "category": "paraphrased_entities",
+    "question": "What signing algorithm did the tokenissuer service use in February?",
+    "as_of": "2026-02-01T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "RSA-2048"
+    ],
+    "forbidden_keywords": [
+      "Ed25519"
+    ]
+  },
+  {
+    "id": "dev_q13",
+    "category": "paraphrased_entities",
+    "question": "Who owns EdgeProxy now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Checkout Squad"
+    ],
+    "forbidden_keywords": [
+      "Core Routing"
+    ]
+  },
+  {
+    "id": "dev_q14",
+    "category": "paraphrased_entities",
+    "question": "Who owned EdgeProxy in February?",
+    "as_of": "2026-02-10T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Core Routing"
+    ],
+    "forbidden_keywords": [
+      "Checkout Squad"
+    ]
+  },
+  {
+    "id": "dev_q15",
+    "category": "paraphrased_entities",
+    "question": "What is OrderQueue retention policy now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "14 days"
+    ],
+    "forbidden_keywords": [
+      "7 days"
+    ]
+  },
+  {
+    "id": "dev_q16",
+    "category": "near_duplicate_entities",
+    "question": "What Python version does ServerEast run now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "3.13"
+    ],
+    "forbidden_keywords": [
+      "3.11",
+      "3.12"
+    ]
+  },
+  {
+    "id": "dev_q17",
+    "category": "near_duplicate_entities",
+    "question": "What Python version does ServerWest run now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "3.12"
+    ],
+    "forbidden_keywords": [
+      "3.11",
+      "3.13"
+    ]
+  },
+  {
+    "id": "dev_q18",
+    "category": "near_duplicate_entities",
+    "question": "What is AuthAlpha rate limit now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "1500 req/s"
+    ],
+    "forbidden_keywords": [
+      "1000 req/s",
+      "2500 req/s"
+    ]
+  },
+  {
+    "id": "dev_q19",
+    "category": "near_duplicate_entities",
+    "question": "What is AuthBeta rate limit now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "2500 req/s"
+    ],
+    "forbidden_keywords": [
+      "1000 req/s",
+      "1500 req/s"
+    ]
+  },
+  {
+    "id": "dev_q20",
+    "category": "near_duplicate_entities",
+    "question": "What Python version did ServerEast run in March?",
+    "as_of": "2026-03-01T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "3.11"
+    ],
+    "forbidden_keywords": [
+      "3.12",
+      "3.13"
+    ]
+  },
+  {
+    "id": "dev_q21",
+    "category": "context_coexist",
+    "question": "How many replicas does CatalogDB have in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6"
+    ],
+    "forbidden_keywords": [
+      "2"
+    ]
+  },
+  {
+    "id": "dev_q22",
+    "category": "context_coexist",
+    "question": "How many replicas does CatalogDB have in staging?",
+    "as_of": null,
+    "context": "staging",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "2"
+    ],
+    "forbidden_keywords": [
+      "6"
+    ]
+  },
+  {
+    "id": "dev_q23",
+    "category": "context_coexist",
+    "question": "What TLS version does EdgeProxy enforce in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.3"
+    ],
+    "forbidden_keywords": [
+      "TLS 1.2"
+    ]
+  },
+  {
+    "id": "dev_q24",
+    "category": "context_coexist",
+    "question": "What TLS version does EdgeProxy use in staging?",
+    "as_of": null,
+    "context": "staging",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.2"
+    ],
+    "forbidden_keywords": [
+      "TLS 1.3"
+    ]
+  },
+  {
+    "id": "dev_q25",
+    "category": "context_coexist",
+    "question": "Which endpoint region does TokenIssuer serve in eu-west?",
+    "as_of": null,
+    "context": "eu-west",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "eu-west"
+    ],
+    "forbidden_keywords": [
+      "us-east"
+    ]
+  },
+  {
+    "id": "dev_q26",
+    "category": "reliability_conflict",
+    "question": "What is TokenIssuer token TTL in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "15 minutes"
+    ],
+    "forbidden_keywords": [
+      "60 minutes"
+    ]
+  },
+  {
+    "id": "dev_q27",
+    "category": "reliability_conflict",
+    "question": "What is OrderQueue shard count in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "12"
+    ],
+    "forbidden_keywords": [
+      "4"
+    ]
+  },
+  {
+    "id": "dev_q28",
+    "category": "reliability_conflict",
+    "question": "Is CatalogDB running PostgreSQL 12 or PostgreSQL 16?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 16"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 12"
+    ]
+  },
+  {
+    "id": "dev_q29",
+    "category": "reliability_conflict",
+    "question": "What Python version does ServerWest run despite Slack rumors?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "3.12"
+    ],
+    "forbidden_keywords": [
+      "3.8"
+    ]
+  },
+  {
+    "id": "dev_q30",
+    "category": "reliability_conflict",
+    "question": "What TLS version does EdgeProxy use in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.3"
+    ],
+    "forbidden_keywords": [
+      "TLS 1.2"
+    ]
+  },
+  {
+    "id": "dev_q31",
+    "category": "equal_reliability_dispute",
+    "question": "Who owns TokenIssuer?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Core Routing",
+      "Platform Security"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q32",
+    "category": "equal_reliability_dispute",
+    "question": "What is OrderQueue SLA tier?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "gold",
+      "platinum"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q33",
+    "category": "equal_reliability_dispute",
+    "question": "What is AuthBeta failover mode?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "active-passive",
+      "active-active"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q34",
+    "category": "equal_reliability_dispute",
+    "question": "Is TokenIssuer ownership settled or disputed?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Core Routing",
+      "Platform Security"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q35",
+    "category": "equal_reliability_dispute",
+    "question": "Is OrderQueue SLA tier currently disputed?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "gold",
+      "platinum"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q36",
+    "category": "out_of_order",
+    "question": "What cache backend does EdgeProxy use now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Redis 7.2"
+    ],
+    "forbidden_keywords": [
+      "Memcached",
+      "Redis 6.2"
+    ]
+  },
+  {
+    "id": "dev_q37",
+    "category": "out_of_order",
+    "question": "Does EdgeProxy use Memcached?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Redis 7.2"
+    ],
+    "forbidden_keywords": [
+      "Memcached"
+    ]
+  },
+  {
+    "id": "dev_q38",
+    "category": "out_of_order",
+    "question": "What is CatalogDB backup window after ignoring late Slack exports?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "04:00 UTC"
+    ],
+    "forbidden_keywords": [
+      "01:00 UTC"
+    ]
+  },
+  {
+    "id": "dev_q39",
+    "category": "out_of_order",
+    "question": "What port does OrderQueue use after late exports?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "5671"
+    ],
+    "forbidden_keywords": [
+      "5670"
+    ]
+  },
+  {
+    "id": "dev_q40",
+    "category": "out_of_order",
+    "question": "What Python version does EdgeProxy use after ignoring stale threads?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "3.12"
+    ],
+    "forbidden_keywords": [
+      "3.10"
+    ]
+  },
+  {
+    "id": "dev_q41",
+    "category": "multi_claim",
+    "question": "What metrics port does ServerWest use now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9200"
+    ],
+    "forbidden_keywords": [
+      "9100"
+    ]
+  },
+  {
+    "id": "dev_q42",
+    "category": "multi_claim",
+    "question": "What instance type does AuthAlpha use in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "c6i.xlarge"
+    ],
+    "forbidden_keywords": [
+      "m6i.large"
+    ]
+  },
+  {
+    "id": "dev_q43",
+    "category": "multi_claim",
+    "question": "What timeout does AuthAlpha use in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "45s"
+    ],
+    "forbidden_keywords": [
+      "30s"
+    ]
+  },
+  {
+    "id": "dev_q44",
+    "category": "multi_claim",
+    "question": "What compression codec does CatalogDB use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Zstandard"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q45",
+    "category": "multi_claim",
+    "question": "What encryption standard does CatalogDB enable?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "AES-256"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q46",
+    "category": "unit_format_variants",
+    "question": "Is TokenIssuer token TTL in prod 15 minutes (900 seconds)?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "15 minutes"
+    ],
+    "forbidden_keywords": [
+      "60 minutes"
+    ]
+  },
+  {
+    "id": "dev_q47",
+    "category": "unit_format_variants",
+    "question": "What is CatalogDB snapshot retention?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "30 days"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q48",
+    "category": "unit_format_variants",
+    "question": "What Python version does EdgeProxy run now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "3.12"
+    ],
+    "forbidden_keywords": [
+      "3.10",
+      "3.11"
+    ]
+  },
+  {
+    "id": "dev_q49",
+    "category": "unit_format_variants",
+    "question": "What is OrderQueue healthcheck interval?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "1 minute"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q50",
+    "category": "unit_format_variants",
+    "question": "What was CatalogDB snapshot retention in late March?",
+    "as_of": "2026-03-26T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "30 days"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q51",
+    "category": "time_travel",
+    "question": "What was TokenIssuer rate quota in February?",
+    "as_of": "2026-02-01T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "200 req/min"
+    ],
+    "forbidden_keywords": [
+      "500 req/min",
+      "1200 req/min"
+    ]
+  },
+  {
+    "id": "dev_q52",
+    "category": "time_travel",
+    "question": "What was TokenIssuer rate quota in April?",
+    "as_of": "2026-04-01T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "500 req/min"
+    ],
+    "forbidden_keywords": [
+      "200 req/min",
+      "1200 req/min"
+    ]
+  },
+  {
+    "id": "dev_q53",
+    "category": "time_travel",
+    "question": "What is TokenIssuer rate quota now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "1200 req/min"
+    ],
+    "forbidden_keywords": [
+      "200 req/min",
+      "500 req/min"
+    ]
+  },
+  {
+    "id": "dev_q54",
+    "category": "time_travel",
+    "question": "What was AuthBeta memory limit in March?",
+    "as_of": "2026-03-15T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "4 GB"
+    ],
+    "forbidden_keywords": [
+      "16 GB"
+    ]
+  },
+  {
+    "id": "dev_q55",
+    "category": "time_travel",
+    "question": "What is AuthBeta memory limit now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "16 GB"
+    ],
+    "forbidden_keywords": [
+      "4 GB"
+    ]
+  },
+  {
+    "id": "dev_q56",
+    "category": "dependency_constraint",
+    "question": "What Python version does TokenIssuer support now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "3.12"
+    ],
+    "forbidden_keywords": [
+      "3.11"
+    ]
+  },
+  {
+    "id": "dev_q57",
+    "category": "dependency_constraint",
+    "question": "What Python version did TokenIssuer support in March?",
+    "as_of": "2026-03-15T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "3.11"
+    ],
+    "forbidden_keywords": [
+      "3.12"
+    ]
+  },
+  {
+    "id": "dev_q58",
+    "category": "dependency_constraint",
+    "question": "Which dependent memories need review after CatalogDB and EdgeProxy upgrades?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": true,
+    "expected_keywords": [
+      "pg14-driver",
+      "py311-wheel"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q59",
+    "category": "dependency_constraint",
+    "question": "What is ServerEast base image now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "python:3.13-slim"
+    ],
+    "forbidden_keywords": [
+      "python:3.11-slim"
+    ]
+  },
+  {
+    "id": "dev_q60",
+    "category": "dependency_constraint",
+    "question": "What was ServerEast base image in March?",
+    "as_of": "2026-03-20T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "python:3.11-slim"
+    ],
+    "forbidden_keywords": [
+      "python:3.13-slim"
+    ]
+  },
+  {
+    "id": "dev_q61",
+    "category": "unanswerable_disputed",
+    "question": "What GPU model does CatalogDB use for training?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q62",
+    "category": "unanswerable_disputed",
+    "question": "What is the Slack webhook secret for EdgeProxy?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q63",
+    "category": "unanswerable_disputed",
+    "question": "Which Kubernetes namespace hosts AuthAlpha in dev?",
+    "as_of": null,
+    "context": "dev",
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q64",
+    "category": "unanswerable_disputed",
+    "question": "What is CatalogDB audit log retention?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "90 days",
+      "180 days"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q65",
+    "category": "unanswerable_disputed",
+    "question": "What was EdgeProxy cache backend before January 10?",
+    "as_of": "2026-01-05T10:00:00",
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "dev_q66",
+    "category": "distractors",
+    "question": "What Python version does EdgeProxy run now despite StagingSandbox running 3.9?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "3.12"
+    ],
+    "forbidden_keywords": [
+      "3.9"
+    ]
+  },
+  {
+    "id": "dev_q67",
+    "category": "distractors",
+    "question": "What database engine does CatalogDB run now despite LegacyArchiver running PostgreSQL 11?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 16"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 11"
+    ]
+  },
+  {
+    "id": "dev_q68",
+    "category": "distractors",
+    "question": "What Python version does StagingSandbox run?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "3.9"
+    ],
+    "forbidden_keywords": [
+      "3.12"
+    ]
+  },
+  {
+    "id": "dev_q69",
+    "category": "distractors",
+    "question": "What database engine does LegacyArchiver use in archive?",
+    "as_of": null,
+    "context": "archive",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 11"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 16"
+    ]
+  },
+  {
+    "id": "dev_q70",
+    "category": "distractors",
+    "question": "Is OrderQueue dead-letter queue enabled?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "enabled"
+    ],
+    "forbidden_keywords": []
+  }
+]
