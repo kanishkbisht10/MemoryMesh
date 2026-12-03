@@ -1,0 +1,11 @@
+[
+  {
+    "id": "billing-python-compat",
+    "left": {"subject": "BillingAPI", "attribute": "supported_python"},
+    "op": ">=",
+    "right": {"subject": "ServerA", "attribute": "python_version"},
+    "comparator": "version",
+    "severity": "high",
+    "message": "BillingAPI must support the Python version ServerA runs"
+  }
+]
