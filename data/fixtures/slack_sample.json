@@ -1,0 +1,14 @@
+{
+  "channels": [
+    {
+      "name": "infra-chat",
+      "messages": [
+        {
+          "ts": "1779962400.000100",
+          "user": "U12345",
+          "text": "ServerA uses Python 3.9."
+        }
+      ]
+    }
+  ]
+}

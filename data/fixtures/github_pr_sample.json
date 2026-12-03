@@ -1,0 +1,10 @@
+[
+  {
+    "number": 412,
+    "title": "Upgrade ServerA to Python 3.13",
+    "body": "ServerA uses Python 3.13 in global infrastructure.",
+    "merged_at": "2026-06-02T14:30:00Z",
+    "labels": [{"name": "infra"}],
+    "base": {"ref": "main"}
+  }
+]

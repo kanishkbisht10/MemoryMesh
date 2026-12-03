@@ -1,0 +1,15 @@
+{
+  "issues": [
+    {
+      "key": "INFRA-204",
+      "fields": {
+        "summary": "Platform Team owns AuthService",
+        "description": "Transfer ownership to Platform Team.",
+        "status": {"name": "Resolved"},
+        "assignee": {"displayName": "Platform Team"},
+        "resolutiondate": "2026-06-03T11:00:00Z",
+        "environment": "global"
+      }
+    }
+  ]
+}
