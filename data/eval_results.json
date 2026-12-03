@@ -1,0 +1,371 @@
+{
+  "total": 30,
+  "memorymesh_correct": 30,
+  "memorymesh_accuracy": 100.0,
+  "naive_rag_correct": 17,
+  "naive_rag_accuracy": 56.7,
+  "by_category": {
+    "current_state": {
+      "total": 7,
+      "memorymesh": 7,
+      "naive_rag": 2
+    },
+    "time_travel": {
+      "total": 6,
+      "memorymesh": 6,
+      "naive_rag": 2
+    },
+    "context_coexist": {
+      "total": 14,
+      "memorymesh": 14,
+      "naive_rag": 13
+    },
+    "refinement": {
+      "total": 1,
+      "memorymesh": 1,
+      "naive_rag": 0
+    },
+    "dispute": {
+      "total": 1,
+      "memorymesh": 1,
+      "naive_rag": 0
+    },
+    "dependency_flag": {
+      "total": 1,
+      "memorymesh": 1,
+      "naive_rag": 0
+    }
+  },
+  "details": [
+    {
+      "id": "q01",
+      "category": "current_state",
+      "question": "What Python version does ServerA use now?",
+      "as_of": "current",
+      "expected": "Python 3.12, Ubuntu 24.04",
+      "memorymesh_answer": "ServerA python_version: Python 3.12 on Ubuntu 24.04 [global]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "ServerA uses Python 3.10 in global infrastructure.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q02",
+      "category": "time_travel",
+      "question": "What Python version did ServerA use in January 2026?",
+      "as_of": "2026-01-20T00:00:00",
+      "expected": "Python 3.10",
+      "memorymesh_answer": "ServerA python_version: Python 3.10 [global]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "ServerA uses Python 3.10 in global infrastructure.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q03",
+      "category": "time_travel",
+      "question": "What Python version did ServerA use in March 2026?",
+      "as_of": "2026-03-15T00:00:00",
+      "expected": "Python 3.11",
+      "memorymesh_answer": "ServerA python_version: Python 3.11 on Ubuntu 22.04 [global]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "ServerA uses Python 3.10 in global infrastructure.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q04",
+      "category": "current_state",
+      "question": "What database engine does PaymentsDB run now?",
+      "as_of": "current",
+      "expected": "PostgreSQL 16.4",
+      "memorymesh_answer": "PaymentsDB database_engine: PostgreSQL 16.4 [global]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "PaymentsDB runs database engine PostgreSQL 14 in global config.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q05",
+      "category": "time_travel",
+      "question": "What database engine did PaymentsDB run in February 2026?",
+      "as_of": "2026-02-15T00:00:00",
+      "expected": "PostgreSQL 14",
+      "memorymesh_answer": "PaymentsDB database_engine: PostgreSQL 14 [global]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "PaymentsDB runs database engine PostgreSQL 14 in global config.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q06",
+      "category": "time_travel",
+      "question": "What database engine did PaymentsDB run in April 2026?",
+      "as_of": "2026-04-01T00:00:00",
+      "expected": "PostgreSQL 16",
+      "memorymesh_answer": "PaymentsDB database_engine: PostgreSQL 16 [global]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "PaymentsDB runs database engine PostgreSQL 14 in global config.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q07",
+      "category": "context_coexist",
+      "question": "What Python version does ServerB use in prod?",
+      "as_of": "current",
+      "expected": "Python 3.11",
+      "memorymesh_answer": "ServerB python_version: Python 3.11 [prod]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "ServerB uses Python 3.11 in prod.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q08",
+      "category": "context_coexist",
+      "question": "What Python version does ServerB use in staging?",
+      "as_of": "current",
+      "expected": "Python 3.13",
+      "memorymesh_answer": "ServerB python_version: Python 3.13 [staging]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "ServerB uses Python 3.13 in staging for compatibility testing.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q09",
+      "category": "context_coexist",
+      "question": "How many replicas does PaymentsDB have in prod?",
+      "as_of": "current",
+      "expected": "5",
+      "memorymesh_answer": "PaymentsDB replica_count: 5 [prod]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "PaymentsDB replica count is 5 in prod.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q10",
+      "category": "context_coexist",
+      "question": "How many replicas does PaymentsDB have in staging?",
+      "as_of": "current",
+      "expected": "1",
+      "memorymesh_answer": "PaymentsDB replica_count: 1 [staging]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "PaymentsDB replica count is 1 in staging.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q11",
+      "category": "context_coexist",
+      "question": "What TLS version does IngressGateway use in prod?",
+      "as_of": "current",
+      "expected": "TLS 1.3",
+      "memorymesh_answer": "IngressGateway tls_version: TLS 1.3 [prod]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "IngressGateway enforces TLS 1.3 in prod.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q12",
+      "category": "context_coexist",
+      "question": "What TLS version does IngressGateway use in staging?",
+      "as_of": "current",
+      "expected": "TLS 1.2",
+      "memorymesh_answer": "IngressGateway tls_version: TLS 1.2 [staging]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "IngressGateway uses TLS 1.2 in staging.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q13",
+      "category": "context_coexist",
+      "question": "What Redis version does CacheCluster use in prod?",
+      "as_of": "current",
+      "expected": "Redis 7.0",
+      "memorymesh_answer": "CacheCluster redis_version: Redis 7.0 [prod]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "CacheCluster uses Redis 7.0 in prod.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q14",
+      "category": "context_coexist",
+      "question": "What Redis version does CacheCluster use in staging?",
+      "as_of": "current",
+      "expected": "Redis 7.2",
+      "memorymesh_answer": "CacheCluster redis_version: Redis 7.2 [staging]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "CacheCluster uses Redis 7.2 in staging.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q15",
+      "category": "context_coexist",
+      "question": "What is WorkerPool concurrency in prod?",
+      "as_of": "current",
+      "expected": "32",
+      "memorymesh_answer": "WorkerPool concurrency: 32 [prod]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "WorkerPool concurrency is 32 in prod.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q16",
+      "category": "context_coexist",
+      "question": "What is WorkerPool concurrency in staging?",
+      "as_of": "current",
+      "expected": "4",
+      "memorymesh_answer": "WorkerPool concurrency: 4 [staging]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "WorkerPool concurrency is 4 in staging.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q17",
+      "category": "current_state",
+      "question": "Who owns SearchService?",
+      "as_of": "current",
+      "expected": "Data Platform Team",
+      "memorymesh_answer": "SearchService owner: Data Platform Team [global]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "SearchService is owned by Data Platform Team.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q18",
+      "category": "refinement",
+      "question": "What port and exporter does MetricsCollector use?",
+      "as_of": "current",
+      "expected": "9090, Prometheus exporter",
+      "memorymesh_answer": "MetricsCollector port: 9090 with Prometheus exporter [global]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "MetricsCollector runs on port 9090.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q19",
+      "category": "context_coexist",
+      "question": "What SMTP relay does NotificationService use in prod?",
+      "as_of": "current",
+      "expected": "SendGrid",
+      "memorymesh_answer": "NotificationService smtp_relay: SendGrid [prod]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "NotificationService uses SMTP relay SendGrid in prod.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q20",
+      "category": "context_coexist",
+      "question": "What SMTP relay does NotificationService use in staging?",
+      "as_of": "current",
+      "expected": "Mailhog",
+      "memorymesh_answer": "NotificationService smtp_relay: Mailhog [staging]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "NotificationService uses SMTP relay SendGrid in prod.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q21",
+      "category": "dispute",
+      "question": "Who owns AuthService?",
+      "as_of": "current",
+      "expected": "Platform Team, Security Team, disputed",
+      "memorymesh_answer": "AuthService owner: Platform Team (disputed) | AuthService owner: Security Team (disputed)",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "Platform Team owns AuthService.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q22",
+      "category": "current_state",
+      "question": "Who owns BillingAPI now after official architecture confirmation?",
+      "as_of": "current",
+      "expected": "FinOps Team",
+      "memorymesh_answer": "BillingAPI owner: FinOps Team [global]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "Official architecture doc confirms FinOps Team owns BillingAPI.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q23",
+      "category": "current_state",
+      "question": "What is the IngressGateway rate limit in prod now?",
+      "as_of": "current",
+      "expected": "2500 req/s",
+      "memorymesh_answer": "IngressGateway rate_limit: 2500 req/s [prod]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "IngressGateway rate limit is 1000 req/s in prod.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q24",
+      "category": "time_travel",
+      "question": "What was the IngressGateway rate limit in prod on April 16, 2026?",
+      "as_of": "2026-04-16T00:00:00",
+      "expected": "1000 req/s",
+      "memorymesh_answer": "IngressGateway rate_limit: 1000 req/s [prod]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "IngressGateway rate limit is 2500 req/s in prod.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q25",
+      "category": "context_coexist",
+      "question": "What is BackupVault retention policy in prod?",
+      "as_of": "current",
+      "expected": "30 days",
+      "memorymesh_answer": "BackupVault retention_policy: 30 days [prod]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "BackupVault retention policy is 30 days in prod.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q26",
+      "category": "context_coexist",
+      "question": "What is BackupVault retention policy in staging?",
+      "as_of": "current",
+      "expected": "7 days",
+      "memorymesh_answer": "BackupVault retention_policy: 7 days [staging]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "BackupVault retention policy is 7 days in staging.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q27",
+      "category": "current_state",
+      "question": "What is CacheCluster eviction policy in prod now?",
+      "as_of": "current",
+      "expected": "volatile-lru",
+      "memorymesh_answer": "CacheCluster eviction_policy: volatile-lru [prod]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "CacheCluster eviction policy changed to volatile-lru in prod.",
+      "naive_rag_correct": true
+    },
+    {
+      "id": "q28",
+      "category": "time_travel",
+      "question": "What was CacheCluster eviction policy in prod on May 2, 2026?",
+      "as_of": "2026-05-02T00:00:00",
+      "expected": "allkeys-lru",
+      "memorymesh_answer": "CacheCluster eviction_policy: allkeys-lru [prod]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "CacheCluster eviction policy changed to volatile-lru in prod.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q29",
+      "category": "current_state",
+      "question": "What is AnalyticsJob batch schedule now?",
+      "as_of": "current",
+      "expected": "every 15 minutes",
+      "memorymesh_answer": "AnalyticsJob batch_schedule: every 15 minutes [global]",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "AnalyticsJob batch schedule is hourly.",
+      "naive_rag_correct": false
+    },
+    {
+      "id": "q30",
+      "category": "dependency_flag",
+      "question": "Which dependent memories need review after PaymentsDB and ServerA updates?",
+      "as_of": "current",
+      "expected": "legacy-pg14-adapter, Celery 5.2, pg16-native-driver",
+      "memorymesh_answer": "BillingAPI sdk_dependency=legacy-pg14-adapter needs_review=True | BillingAPI task_queue=Celery 5.2 needs_review=True | AnalyticsJob query_connector=pg16-native-driver needs_review=True",
+      "memorymesh_correct": true,
+      "naive_rag_answer": "PaymentsDB replica count is 5 in prod.",
+      "naive_rag_correct": false
+    }
+  ]
+}
