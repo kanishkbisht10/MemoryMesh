@@ -1,0 +1,1240 @@
+[
+  {
+    "id": "test_m01",
+    "timestamp": "2026-01-06T10:00:00",
+    "source": "official_doc",
+    "text": "StreamBroker uses Python 3.10.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "python_version",
+        "value": "Python 3.10",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m02",
+    "timestamp": "2026-02-11T10:00:00",
+    "source": "terraform_config",
+    "text": "StreamBroker upgraded to Python 3.11.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "python_version",
+        "value": "Python 3.11",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m03",
+    "timestamp": "2026-01-07T10:00:00",
+    "source": "official_doc",
+    "text": "EventBus uses port 5672.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "port",
+        "value": "5672",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m04",
+    "timestamp": "2026-03-09T10:00:00",
+    "source": "runbook",
+    "text": "EventBus port updated to 5671.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "port",
+        "value": "5671",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m05",
+    "timestamp": "2026-01-10T10:00:00",
+    "source": "official_doc",
+    "text": "LedgerDB backup window is 02:00 UTC.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "backup_window",
+        "value": "02:00 UTC",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m06",
+    "timestamp": "2026-03-15T10:00:00",
+    "source": "official_doc",
+    "text": "LedgerDB backup window changed to 04:00 UTC.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "backup_window",
+        "value": "04:00 UTC",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m07",
+    "timestamp": "2026-01-09T10:00:00",
+    "source": "official_doc",
+    "text": "LedgerDB database engine is PostgreSQL 13.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "database_engine",
+        "value": "PostgreSQL 13",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m08",
+    "timestamp": "2026-02-06T10:00:00",
+    "source": "ci_cd_log",
+    "text": "LedgerDB database engine upgraded to PostgreSQL 14.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "database_engine",
+        "value": "PostgreSQL 14",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m09",
+    "timestamp": "2026-03-13T10:00:00",
+    "source": "incident_postmortem",
+    "text": "LedgerDB database engine migrated to PostgreSQL 15.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "database_engine",
+        "value": "PostgreSQL 15",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m10",
+    "timestamp": "2026-04-19T10:00:00",
+    "source": "official_doc",
+    "text": "LedgerDB database engine upgraded to PostgreSQL 16.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "database_engine",
+        "value": "PostgreSQL 16",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m11",
+    "timestamp": "2026-01-13T10:00:00",
+    "source": "official_doc",
+    "text": "StreamBroker max workers is 8.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "max_workers",
+        "value": "8",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m12",
+    "timestamp": "2026-02-21T10:00:00",
+    "source": "terraform_config",
+    "text": "StreamBroker max workers increased to 16.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "max_workers",
+        "value": "16",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m13",
+    "timestamp": "2026-04-23T10:00:00",
+    "source": "terraform_config",
+    "text": "StreamBroker max workers scaled to 32.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "max_workers",
+        "value": "32",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m14",
+    "timestamp": "2026-01-15T10:00:00",
+    "source": "official_doc",
+    "text": "VaultSigner uses RSA-2048 signing.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "signing_algorithm",
+        "value": "RSA-2048",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m15",
+    "timestamp": "2026-03-21T10:00:00",
+    "source": "terraform_config",
+    "text": "the vaultsigner svc switched signing algo to Ed25519.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "signing_algorithm",
+        "value": "Ed25519",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m16",
+    "timestamp": "2026-01-17T10:00:00",
+    "source": "runbook",
+    "text": "Data Mesh owns StreamBroker.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "owner",
+        "value": "Data Mesh",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m17",
+    "timestamp": "2026-04-04T10:00:00",
+    "source": "official_doc",
+    "text": "Service owner for the streambroker proxy is Payments Core.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "owner",
+        "value": "Payments Core",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m18",
+    "timestamp": "2026-02-03T10:00:00",
+    "source": "official_doc",
+    "text": "the eventbus broker retention is 7 days.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "retention_policy",
+        "value": "7 days",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m19",
+    "timestamp": "2026-04-11T10:00:00",
+    "source": "runbook",
+    "text": "EventBus retention updated to 14 days.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "retention_policy",
+        "value": "14 days",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m20",
+    "timestamp": "2026-02-04T10:00:00",
+    "source": "official_doc",
+    "text": "CacheNorth runs Python 3.11.",
+    "gold_claims": [
+      {
+        "subject": "CacheNorth",
+        "attribute": "python_version",
+        "value": "Python 3.11",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m21",
+    "timestamp": "2026-02-05T10:00:00",
+    "source": "official_doc",
+    "text": "CacheSouth runs Python 3.12.",
+    "gold_claims": [
+      {
+        "subject": "CacheSouth",
+        "attribute": "python_version",
+        "value": "Python 3.12",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m22",
+    "timestamp": "2026-02-07T10:00:00",
+    "source": "official_doc",
+    "text": "GatewayPrime rate limit is 1000 req/s.",
+    "gold_claims": [
+      {
+        "subject": "GatewayPrime",
+        "attribute": "rate_limit",
+        "value": "1000 req/s",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m23",
+    "timestamp": "2026-02-08T10:00:00",
+    "source": "official_doc",
+    "text": "GatewaySpare rate limit is 2500 req/s.",
+    "gold_claims": [
+      {
+        "subject": "GatewaySpare",
+        "attribute": "rate_limit",
+        "value": "2500 req/s",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m24",
+    "timestamp": "2026-04-02T10:00:00",
+    "source": "terraform_config",
+    "text": "CacheNorth upgraded to Python 3.13.",
+    "gold_claims": [
+      {
+        "subject": "CacheNorth",
+        "attribute": "python_version",
+        "value": "Python 3.13",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m25",
+    "timestamp": "2026-04-03T10:00:00",
+    "source": "terraform_config",
+    "text": "GatewayPrime rate limit updated to 1500 req/s.",
+    "gold_claims": [
+      {
+        "subject": "GatewayPrime",
+        "attribute": "rate_limit",
+        "value": "1500 req/s",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m26",
+    "timestamp": "2026-02-12T10:00:00",
+    "source": "official_doc",
+    "text": "LedgerDB replica count is 6 in prod.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "replica_count",
+        "value": "6",
+        "context": "prod"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m27",
+    "timestamp": "2026-02-13T10:00:00",
+    "source": "terraform_config",
+    "text": "LedgerDB replica count is 2 in staging.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "replica_count",
+        "value": "2",
+        "context": "staging"
+      }
+    ],
+    "gold_decision": "COEXIST"
+  },
+  {
+    "id": "test_m28",
+    "timestamp": "2026-02-14T10:00:00",
+    "source": "official_doc",
+    "text": "StreamBroker TLS version is TLS 1.3 in prod.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "tls_version",
+        "value": "TLS 1.3",
+        "context": "prod"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m29",
+    "timestamp": "2026-02-15T10:00:00",
+    "source": "ci_cd_log",
+    "text": "StreamBroker TLS version is TLS 1.2 in staging.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "tls_version",
+        "value": "TLS 1.2",
+        "context": "staging"
+      }
+    ],
+    "gold_decision": "COEXIST"
+  },
+  {
+    "id": "test_m30",
+    "timestamp": "2026-02-17T10:00:00",
+    "source": "official_doc",
+    "text": "VaultSigner endpoint region is us-east.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "region",
+        "value": "us-east",
+        "context": "us-east"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m31",
+    "timestamp": "2026-02-18T10:00:00",
+    "source": "official_doc",
+    "text": "VaultSigner endpoint region is eu-west.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "region",
+        "value": "eu-west",
+        "context": "eu-west"
+      }
+    ],
+    "gold_decision": "COEXIST"
+  },
+  {
+    "id": "test_m32",
+    "timestamp": "2026-03-02T10:00:00",
+    "source": "official_doc",
+    "text": "VaultSigner token TTL is 15 minutes in prod.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "token_ttl",
+        "value": "15 minutes",
+        "context": "prod"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m33",
+    "timestamp": "2026-03-03T10:00:00",
+    "source": "slack_rumor",
+    "text": "Heard VaultSigner token TTL is 60 minutes in prod.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "token_ttl",
+        "value": "60 minutes",
+        "context": "prod"
+      }
+    ],
+    "gold_decision": "REJECT"
+  },
+  {
+    "id": "test_m34",
+    "timestamp": "2026-03-05T10:00:00",
+    "source": "terraform_config",
+    "text": "EventBus shard count is 12 in prod.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "shard_count",
+        "value": "12",
+        "context": "prod"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m35",
+    "timestamp": "2026-03-06T10:00:00",
+    "source": "slack_message",
+    "text": "Someone mentioned EventBus shard count is 4 in prod.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "shard_count",
+        "value": "4",
+        "context": "prod"
+      }
+    ],
+    "gold_decision": "REJECT"
+  },
+  {
+    "id": "test_m36",
+    "timestamp": "2026-04-13T10:00:00",
+    "source": "slack_message",
+    "text": "Rumor says LedgerDB still uses PostgreSQL 12.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "database_engine",
+        "value": "PostgreSQL 12",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REJECT"
+  },
+  {
+    "id": "test_m37",
+    "timestamp": "2026-04-15T10:00:00",
+    "source": "slack_rumor",
+    "text": "Chat claims CacheSouth runs Python 3.8.",
+    "gold_claims": [
+      {
+        "subject": "CacheSouth",
+        "attribute": "python_version",
+        "value": "Python 3.8",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REJECT"
+  },
+  {
+    "id": "test_m38",
+    "timestamp": "2026-04-06T10:00:00",
+    "source": "engineering_email",
+    "text": "Data Mesh owns VaultSigner.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "owner",
+        "value": "Data Mesh",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m39",
+    "timestamp": "2026-04-06T16:00:00",
+    "source": "jira_ticket",
+    "text": "Identity Ops owns VaultSigner.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "owner",
+        "value": "Identity Ops",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "DISPUTED"
+  },
+  {
+    "id": "test_m40",
+    "timestamp": "2026-04-07T09:00:00",
+    "source": "engineering_email",
+    "text": "EventBus SLA tier is gold.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "sla_tier",
+        "value": "gold",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m41",
+    "timestamp": "2026-04-07T15:00:00",
+    "source": "jira_ticket",
+    "text": "EventBus SLA tier is platinum.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "sla_tier",
+        "value": "platinum",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "DISPUTED"
+  },
+  {
+    "id": "test_m42",
+    "timestamp": "2026-04-08T10:00:00",
+    "source": "slack_lead",
+    "text": "GatewaySpare failover mode is active-passive.",
+    "gold_claims": [
+      {
+        "subject": "GatewaySpare",
+        "attribute": "failover_mode",
+        "value": "active-passive",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m43",
+    "timestamp": "2026-04-08T14:00:00",
+    "source": "meeting_notes",
+    "text": "GatewaySpare failover mode is active-active.",
+    "gold_claims": [
+      {
+        "subject": "GatewaySpare",
+        "attribute": "failover_mode",
+        "value": "active-active",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "DISPUTED"
+  },
+  {
+    "id": "test_m44",
+    "timestamp": "2026-05-02T10:00:00",
+    "source": "official_doc",
+    "text": "StreamBroker cache backend is Redis 7.2.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "cache_backend",
+        "value": "Redis 7.2",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m45",
+    "timestamp": "2026-01-19T10:00:00",
+    "source": "slack_message",
+    "text": "Old export says StreamBroker cache backend is Memcached.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "cache_backend",
+        "value": "Memcached",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REJECT",
+    "arrival_order": 1
+  },
+  {
+    "id": "test_m46",
+    "timestamp": "2026-01-20T10:00:00",
+    "source": "official_doc",
+    "text": "Historical doc notes StreamBroker cache backend was Redis 6.2 in January.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "cache_backend",
+        "value": "Redis 6.2",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REJECT",
+    "arrival_order": 1
+  },
+  {
+    "id": "test_m47",
+    "timestamp": "2026-02-09T10:00:00",
+    "source": "slack_message",
+    "text": "Late Slack log claims LedgerDB backup window was 01:00 UTC.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "backup_window",
+        "value": "01:00 UTC",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REJECT",
+    "arrival_order": 1
+  },
+  {
+    "id": "test_m48",
+    "timestamp": "2026-02-10T10:00:00",
+    "source": "slack_rumor",
+    "text": "Delayed export says EventBus port was 5670.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "port",
+        "value": "5670",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REJECT",
+    "arrival_order": 1
+  },
+  {
+    "id": "test_m49",
+    "timestamp": "2026-03-19T10:00:00",
+    "source": "official_doc",
+    "text": "CacheSouth runs on Ubuntu 24.04 and exposes metrics on port 9100.",
+    "gold_claims": [
+      {
+        "subject": "CacheSouth",
+        "attribute": "base_os",
+        "value": "Ubuntu 24.04",
+        "context": "global"
+      },
+      {
+        "subject": "CacheSouth",
+        "attribute": "metrics_port",
+        "value": "9100",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m50",
+    "timestamp": "2026-03-22T10:00:00",
+    "source": "terraform_config",
+    "text": "GatewayPrime uses m6i.large instances with timeout 30s in prod.",
+    "gold_claims": [
+      {
+        "subject": "GatewayPrime",
+        "attribute": "instance_type",
+        "value": "m6i.large",
+        "context": "prod"
+      },
+      {
+        "subject": "GatewayPrime",
+        "attribute": "timeout",
+        "value": "30s",
+        "context": "prod"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m51",
+    "timestamp": "2026-04-25T10:00:00",
+    "source": "official_doc",
+    "text": "CacheSouth updated metrics port to 9200 and uses Ubuntu 24.04 LTS.",
+    "gold_claims": [
+      {
+        "subject": "CacheSouth",
+        "attribute": "metrics_port",
+        "value": "9200",
+        "context": "global"
+      },
+      {
+        "subject": "CacheSouth",
+        "attribute": "base_os",
+        "value": "Ubuntu 24.04 LTS",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m52",
+    "timestamp": "2026-04-26T10:00:00",
+    "source": "official_doc",
+    "text": "LedgerDB uses Zstandard compression and enables encryption AES-256.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "compression",
+        "value": "Zstandard",
+        "context": "global"
+      },
+      {
+        "subject": "LedgerDB",
+        "attribute": "encryption",
+        "value": "AES-256",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m53",
+    "timestamp": "2026-04-27T10:00:00",
+    "source": "terraform_config",
+    "text": "GatewayPrime uses c6i.xlarge instances with timeout 45s in prod.",
+    "gold_claims": [
+      {
+        "subject": "GatewayPrime",
+        "attribute": "instance_type",
+        "value": "c6i.xlarge",
+        "context": "prod"
+      },
+      {
+        "subject": "GatewayPrime",
+        "attribute": "timeout",
+        "value": "45s",
+        "context": "prod"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m54",
+    "timestamp": "2026-03-20T10:00:00",
+    "source": "runbook",
+    "text": "VaultSigner token TTL is 900 seconds in prod.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "token_ttl",
+        "value": "900 seconds",
+        "context": "prod"
+      }
+    ],
+    "gold_decision": "MODIFY"
+  },
+  {
+    "id": "test_m55",
+    "timestamp": "2026-03-23T10:00:00",
+    "source": "official_doc",
+    "text": "LedgerDB snapshot retention is 30 days.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "snapshot_retention",
+        "value": "30 days",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m56",
+    "timestamp": "2026-03-25T10:00:00",
+    "source": "engineering_email",
+    "text": "LedgerDB snapshot retention is 1 month.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "snapshot_retention",
+        "value": "1 month",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "MODIFY"
+  },
+  {
+    "id": "test_m57",
+    "timestamp": "2026-04-16T10:00:00",
+    "source": "official_doc",
+    "text": "StreamBroker upgraded to Python 3.12.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "python_version",
+        "value": "Python 3.12",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m58",
+    "timestamp": "2026-04-17T10:00:00",
+    "source": "ci_cd_log",
+    "text": "StreamBroker runs Python v3.12.0.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "python_version",
+        "value": "Python v3.12.0",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "MODIFY"
+  },
+  {
+    "id": "test_m59",
+    "timestamp": "2026-04-28T10:00:00",
+    "source": "runbook",
+    "text": "EventBus healthcheck interval is 1 minute.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "healthcheck_interval",
+        "value": "1 minute",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m60",
+    "timestamp": "2026-01-23T10:00:00",
+    "source": "official_doc",
+    "text": "VaultSigner rate quota is 200 req/min.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "rate_quota",
+        "value": "200 req/min",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m61",
+    "timestamp": "2026-03-11T10:00:00",
+    "source": "terraform_config",
+    "text": "VaultSigner rate quota increased to 500 req/min.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "rate_quota",
+        "value": "500 req/min",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m62",
+    "timestamp": "2026-05-06T10:00:00",
+    "source": "official_doc",
+    "text": "VaultSigner rate quota raised to 1200 req/min.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "rate_quota",
+        "value": "1200 req/min",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m63",
+    "timestamp": "2026-01-26T10:00:00",
+    "source": "official_doc",
+    "text": "GatewaySpare memory limit is 4 GB.",
+    "gold_claims": [
+      {
+        "subject": "GatewaySpare",
+        "attribute": "memory_limit",
+        "value": "4 GB",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m64",
+    "timestamp": "2026-04-20T10:00:00",
+    "source": "terraform_config",
+    "text": "GatewaySpare memory limit upgraded to 16 GB.",
+    "gold_claims": [
+      {
+        "subject": "GatewaySpare",
+        "attribute": "memory_limit",
+        "value": "16 GB",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m65",
+    "timestamp": "2026-01-25T10:00:00",
+    "source": "official_doc",
+    "text": "VaultSigner supports up to Python 3.11.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "supported_python",
+        "value": "Python 3.11",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m66",
+    "timestamp": "2026-02-23T10:00:00",
+    "source": "runbook",
+    "text": "EventBus consumer driver is pg14-driver relying on LedgerDB database engine.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "consumer_driver",
+        "value": "pg14-driver",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m67",
+    "timestamp": "2026-02-25T10:00:00",
+    "source": "runbook",
+    "text": "VaultSigner worker binding is py311-wheel pinned to StreamBroker Python version.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "worker_binding",
+        "value": "py311-wheel",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m68",
+    "timestamp": "2026-05-11T10:00:00",
+    "source": "official_doc",
+    "text": "VaultSigner upgraded supported Python to Python 3.12.",
+    "gold_claims": [
+      {
+        "subject": "VaultSigner",
+        "attribute": "supported_python",
+        "value": "Python 3.12",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m69",
+    "timestamp": "2026-02-27T10:00:00",
+    "source": "terraform_config",
+    "text": "CacheNorth base image is python:3.11-slim.",
+    "gold_claims": [
+      {
+        "subject": "CacheNorth",
+        "attribute": "base_image",
+        "value": "python:3.11-slim",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m70",
+    "timestamp": "2026-05-13T10:00:00",
+    "source": "terraform_config",
+    "text": "CacheNorth base image updated to python:3.13-slim.",
+    "gold_claims": [
+      {
+        "subject": "CacheNorth",
+        "attribute": "base_image",
+        "value": "python:3.13-slim",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "REPLACE"
+  },
+  {
+    "id": "test_m71",
+    "timestamp": "2026-03-12T10:00:00",
+    "source": "official_doc",
+    "text": "StreamBroker region failover is enabled in prod.",
+    "gold_claims": [
+      {
+        "subject": "StreamBroker",
+        "attribute": "region_failover",
+        "value": "enabled",
+        "context": "prod"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m72",
+    "timestamp": "2026-04-09T09:00:00",
+    "source": "engineering_email",
+    "text": "LedgerDB audit log retention is 90 days.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "audit_retention",
+        "value": "90 days",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m73",
+    "timestamp": "2026-04-09T15:00:00",
+    "source": "jira_ticket",
+    "text": "LedgerDB audit log retention is 180 days.",
+    "gold_claims": [
+      {
+        "subject": "LedgerDB",
+        "attribute": "audit_retention",
+        "value": "180 days",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "DISPUTED"
+  },
+  {
+    "id": "test_m74",
+    "timestamp": "2026-04-10T10:00:00",
+    "source": "official_doc",
+    "text": "EventBus dead-letter queue is enabled.",
+    "gold_claims": [
+      {
+        "subject": "EventBus",
+        "attribute": "dlq",
+        "value": "enabled",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m75",
+    "timestamp": "2026-03-02T10:00:00",
+    "source": "slack_message",
+    "text": "Hey team, anyone joining the coffee run at 3pm?",
+    "gold_claims": [],
+    "gold_decision": "REJECT"
+  },
+  {
+    "id": "test_m76",
+    "timestamp": "2026-03-04T10:00:00",
+    "source": "slack_message",
+    "text": "Reminder: Friday all-hands starts 15 minutes early.",
+    "gold_claims": [],
+    "gold_decision": "REJECT"
+  },
+  {
+    "id": "test_m77",
+    "timestamp": "2026-03-07T10:00:00",
+    "source": "meeting_notes",
+    "text": "Lunch menu feedback was mostly positive this week.",
+    "gold_claims": [],
+    "gold_decision": "REJECT"
+  },
+  {
+    "id": "test_m78",
+    "timestamp": "2026-03-10T10:00:00",
+    "source": "slack_message",
+    "text": "Wait, did StreamBroker get renamed or are we keeping the dashboard color blue?",
+    "gold_claims": [],
+    "gold_decision": "REJECT"
+  },
+  {
+    "id": "test_m79",
+    "timestamp": "2026-03-14T10:00:00",
+    "source": "slack_message",
+    "text": "Please remember to submit Q1 expense receipts by Friday.",
+    "gold_claims": [],
+    "gold_decision": "REJECT"
+  },
+  {
+    "id": "test_m80",
+    "timestamp": "2026-03-16T10:00:00",
+    "source": "official_doc",
+    "text": "StagingSandbox runs Python 3.9 for legacy tests.",
+    "gold_claims": [
+      {
+        "subject": "StagingSandbox",
+        "attribute": "python_version",
+        "value": "Python 3.9",
+        "context": "global"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m81",
+    "timestamp": "2026-03-18T10:00:00",
+    "source": "slack_message",
+    "text": "Happy birthday to our new SRE intern!",
+    "gold_claims": [],
+    "gold_decision": "REJECT"
+  },
+  {
+    "id": "test_m82",
+    "timestamp": "2026-03-24T10:00:00",
+    "source": "slack_message",
+    "text": "Zoom link for standup moved to channel topic.",
+    "gold_claims": [],
+    "gold_decision": "REJECT"
+  },
+  {
+    "id": "test_m83",
+    "timestamp": "2026-04-05T10:00:00",
+    "source": "official_doc",
+    "text": "LegacyArchiver uses PostgreSQL 11 in archive.",
+    "gold_claims": [
+      {
+        "subject": "LegacyArchiver",
+        "attribute": "database_engine",
+        "value": "PostgreSQL 11",
+        "context": "archive"
+      }
+    ],
+    "gold_decision": "CREATE"
+  },
+  {
+    "id": "test_m84",
+    "timestamp": "2026-04-12T10:00:00",
+    "source": "slack_message",
+    "text": "Office Wi-Fi password rotates next Monday morning.",
+    "gold_claims": [],
+    "gold_decision": "REJECT"
+  }
+]

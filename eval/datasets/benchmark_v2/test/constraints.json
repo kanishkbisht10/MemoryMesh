@@ -1,0 +1,17 @@
+[
+  {
+    "id": "test-compat-runtime",
+    "left": {
+      "subject": "VaultSigner",
+      "attribute": "supported_python"
+    },
+    "op": ">=",
+    "right": {
+      "subject": "StreamBroker",
+      "attribute": "python_version"
+    },
+    "comparator": "version",
+    "severity": "high",
+    "message": "VaultSigner must support the Python version StreamBroker runs"
+  }
+]
