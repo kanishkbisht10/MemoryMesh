@@ -1,0 +1,30 @@
+{
+  "source_dataset": "xiaowu0162/longmemeval-cleaned",
+  "source_file": "longmemeval_oracle.json",
+  "source_url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_oracle.json",
+  "seed": 42,
+  "per_category": 8,
+  "categories": [
+    "knowledge-update",
+    "temporal-reasoning"
+  ],
+  "selected_question_ids": [
+    "2133c1b5",
+    "07741c44",
+    "6aeb4375",
+    "618f13b2",
+    "5c40ec5b",
+    "26bdc477",
+    "1cea1afa",
+    "184da446",
+    "gpt4_61e13b3c",
+    "gpt4_2487a7cb",
+    "0db4c65d",
+    "0bc8ad93",
+    "4dfccbf8",
+    "b29f3365",
+    "b46e15ee",
+    "gpt4_483dd43c"
+  ],
+  "total_instances": 16
+}
