@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "memorymesh": {
+      "command": "E:\\kenny\\My Projects\\MemoryMesh\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "memorymesh.mcp_server"],
+      "cwd": "E:\\kenny\\My Projects\\MemoryMesh"
+    }
+  }
+}
