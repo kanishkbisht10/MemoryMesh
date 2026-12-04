@@ -26,6 +26,11 @@ MemoryMesh v3 Accuracy and Credibility Upgrade Plan (Antigravity Handoff).pdf
 MemoryMesh v3.1 Results Review and Accuracy Plan.md
 MemoryMesh v3.1 Results Review and Accuracy Plan.pdf
 
+# Frontend dependencies & build output
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
 # OS artifacts
 .DS_Store
 Thumbs.db
