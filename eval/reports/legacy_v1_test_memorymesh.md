@@ -1,8 +1,8 @@
 # MemoryMesh v3 Evaluation Report
 
-| System | Dataset | Split | QA Accuracy | Abstention | Staleness | Hit@5 | MRR | Extraction F1 | Decision Acc | Median (ms) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| memorymesh | legacy_v1 | test | 30/30 (100.0%) | 100.0% | 0.0% | 96.5% | 0.966 | n/a | n/a | 258.64 |
+| System | Dataset | Split | QA Accuracy (95% CI) | Abstention | Staleness | Hit@5 | MRR | Extraction F1 | Decision Acc | Median (ms) |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| memorymesh | legacy_v1 | test | 30/30 (100.0%) [88.6–100.0%] | 100.0% | 0.0% | 96.5% | 0.966 | n/a | n/a | 485.43 |
 
 ## Category Breakdown: memorymesh (legacy_v1/test)
 
