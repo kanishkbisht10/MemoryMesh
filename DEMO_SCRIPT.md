@@ -37,5 +37,5 @@ Goal: Show why vector similarity alone fails on changing truth — and how **Mem
 ## Beat 4: Honest Benchmarks & Ablations (`2:10 – 2:50`)
 1. Open **📊 30-Question Benchmark** (frozen v1 sanity gate: `30/30` vs Naive RAG `17/30`).
 2. Open **📈 Evaluation** tab:
-   - Point out **MemoryMesh v3** vs **Strong RAG** (BM25 + Dense + Cross-Encoder Reranker) vs **Naive RAG** across all 14 categories of the locked `benchmark_v2/test` split.
-   - Scroll to **Ablation Study (`benchmark_v2/dev`)** and **Public Subset (LongMemEval)**, highlighting both strengths on technical state management and honest domain limits when offline on open-domain chat without LLM extraction.
+   - Point out **MemoryMesh v3.1** (**188/200 = 94.0% [89.8–96.5%]**) vs **Strong RAG Reader** (**123/200 = 61.5%**) vs **Strong RAG** (**106/200 = 53.0%**) vs **Naive RAG** (**101/200 = 50.5%**) across all 15 categories of the locked `benchmark_v3/test` split (200 unseen questions across 5 fresh worlds, including **39/40 = 97.5%** on the 520-message `stress_scale` world vs **45.0%** Strong RAG Reader).
+   - Scroll to **Ablation Study (`benchmark_v3/dev`)** and **Public Subset (LongMemEval, 50 instances)**, highlighting both deterministic strengths on structured state tracking and honest offline limits (`92.0%` clean abstention vs `32.0%` Strong RAG Reader) when open-domain user chats run without live Gemini/Groq extraction.
