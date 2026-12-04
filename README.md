@@ -90,6 +90,9 @@ flowchart TD
 ## Quickstart Commands
 
 ```powershell
+# Install project dependencies in the virtual environment before first use
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
 # 1. Verify full test suite (v1 + v2 + v3 + v3.1)
 .\.venv\Scripts\python.exe -m pytest -v
 
@@ -105,11 +108,16 @@ flowchart TD
 
 # 5. Rebuild precomputed demo database & launch Streamlit (10 tabs incl. Ask & Evaluation)
 .\.venv\Scripts\python.exe -m scripts.build_demo
-.\.venv\Scripts\streamlit.exe run app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
 
 # 6. Run local FastAPI server or MCP server
 .\.venv\Scripts\python.exe -m memorymesh.api
 .\.venv\Scripts\python.exe -m memorymesh.mcp_server
+
+# 7. Build & launch the React web UI (served cleanly at http://127.0.0.1:8000/)
+npm --prefix frontend install
+npm --prefix frontend run build
+.\.venv\Scripts\python.exe -m memorymesh.api
 ```
 
 *(Optional Live LLM Extraction: create `.env` with `GEMINI_API_KEY=...` and/or `GROQ_API_KEY=...` to populate the cached Gemini->Groq router.)*
