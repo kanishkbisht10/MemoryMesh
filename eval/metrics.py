@@ -21,8 +21,22 @@ def contains_term(text: str, term: str) -> bool:
     norm_term = normalize_text(term)
     if not norm_term:
         return True
-    pattern = r"(?<![a-z0-9.])" + re.escape(norm_term) + r"(?![a-z0-9.])"
+    # Reject adjacent alphanumerics or dotted sub-versions (e.g. '3.1' vs '3.12' or '3.1.2'),
+    # while allowing sentence-ending periods (e.g. 'updated to 5671.' or 'Python 3.11.').
+    pattern = r"(?<![a-z0-9.])" + re.escape(norm_term) + r"(?![a-z0-9]|\.\d)"
     return bool(re.search(pattern, norm_text))
+
+
+def wilson_ci_95(correct: int, total: int) -> tuple[float, float]:
+    """95% Wilson score confidence interval (lower, upper) as proportions in [0, 1]."""
+    if total <= 0:
+        return (0.0, 0.0)
+    z = 1.959963984540054
+    p = correct / total
+    denom = 1.0 + (z * z) / total
+    center = (p + (z * z) / (2.0 * total)) / denom
+    half = (z * ((p * (1.0 - p) + (z * z) / (4.0 * total)) / total) ** 0.5) / denom
+    return (round(max(0.0, center - half), 4), round(min(1.0, center + half), 4))
 
 
 def check_qa_match(
@@ -204,10 +218,12 @@ def compute_all_metrics(
         else None
     )
 
+    ci_low, ci_high = wilson_ci_95(qa_correct, total)
     return {
         "total_questions": total,
         "qa_correct": qa_correct,
         "qa_accuracy": round(qa_correct / total, 4) if total else 0.0,
+        "qa_ci_95": [ci_low, ci_high],
         "abstention_total": len(abst_rows),
         "abstention_correct": abst_correct,
         "abstention_accuracy": round(abst_correct / len(abst_rows), 4) if abst_rows else None,
