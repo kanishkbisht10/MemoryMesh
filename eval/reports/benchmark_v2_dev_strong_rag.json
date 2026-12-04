@@ -5,19 +5,23 @@
   "seed": 42,
   "metrics": {
     "total_questions": 70,
-    "qa_correct": 14,
-    "qa_accuracy": 0.2,
+    "qa_correct": 47,
+    "qa_accuracy": 0.6714,
+    "qa_ci_95": [
+      0.555,
+      0.77
+    ],
     "abstention_total": 10,
     "abstention_correct": 0,
     "abstention_accuracy": 0.0,
-    "staleness_count": 1,
-    "staleness_error": 0.0143,
+    "staleness_count": 6,
+    "staleness_error": 0.0857,
     "retrieval": {
       "total": 65,
-      "hit@1": 0.2154,
-      "hit@3": 0.2769,
-      "hit@5": 0.2769,
-      "mrr": 0.2462
+      "hit@1": 0.7231,
+      "hit@3": 0.8923,
+      "hit@5": 0.9077,
+      "mrr": 0.7987
     },
     "extraction": {
       "precision": 0.0,
@@ -33,45 +37,45 @@
       "accuracy": 0.0
     },
     "latency": {
-      "median_ms": 172.23,
-      "p95_ms": 255.61
+      "median_ms": 385.88,
+      "p95_ms": 463.96
     },
     "by_category": {
       "simple_update": {
         "total": 5,
-        "correct": 0,
+        "correct": 5,
         "stale": 0,
-        "accuracy": 0.0
+        "accuracy": 1.0
       },
       "multi_update_chain": {
         "total": 5,
-        "correct": 0,
+        "correct": 5,
         "stale": 0,
-        "accuracy": 0.0
+        "accuracy": 1.0
       },
       "paraphrased_entities": {
         "total": 5,
-        "correct": 2,
-        "stale": 0,
-        "accuracy": 0.4
+        "correct": 4,
+        "stale": 1,
+        "accuracy": 0.8
       },
       "near_duplicate_entities": {
         "total": 5,
-        "correct": 1,
-        "stale": 0,
-        "accuracy": 0.2
+        "correct": 4,
+        "stale": 1,
+        "accuracy": 0.8
       },
       "context_coexist": {
+        "total": 5,
+        "correct": 4,
+        "stale": 1,
+        "accuracy": 0.8
+      },
+      "reliability_conflict": {
         "total": 5,
         "correct": 3,
         "stale": 1,
         "accuracy": 0.6
-      },
-      "reliability_conflict": {
-        "total": 5,
-        "correct": 2,
-        "stale": 0,
-        "accuracy": 0.4
       },
       "equal_reliability_dispute": {
         "total": 5,
@@ -81,33 +85,33 @@
       },
       "out_of_order": {
         "total": 5,
-        "correct": 0,
-        "stale": 0,
-        "accuracy": 0.0
+        "correct": 1,
+        "stale": 2,
+        "accuracy": 0.2
       },
       "multi_claim": {
+        "total": 5,
+        "correct": 5,
+        "stale": 0,
+        "accuracy": 1.0
+      },
+      "unit_format_variants": {
         "total": 5,
         "correct": 4,
         "stale": 0,
         "accuracy": 0.8
       },
-      "unit_format_variants": {
-        "total": 5,
-        "correct": 0,
-        "stale": 0,
-        "accuracy": 0.0
-      },
       "time_travel": {
         "total": 5,
-        "correct": 0,
+        "correct": 5,
         "stale": 0,
-        "accuracy": 0.0
+        "accuracy": 1.0
       },
       "dependency_constraint": {
         "total": 5,
-        "correct": 0,
+        "correct": 3,
         "stale": 0,
-        "accuracy": 0.0
+        "accuracy": 0.6
       },
       "unanswerable_disputed": {
         "total": 5,
@@ -117,9 +121,9 @@
       },
       "distractors": {
         "total": 5,
-        "correct": 2,
+        "correct": 4,
         "stale": 0,
-        "accuracy": 0.4
+        "accuracy": 0.8
       }
     }
   },
@@ -131,13 +135,13 @@
       "gold_type": "value",
       "answer_text": "OrderQueue port updated to 5671.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "runbook"
       ],
-      "latency_ms": 339.473
+      "latency_ms": 1163.947
     },
     {
       "id": "dev_q02",
@@ -146,13 +150,13 @@
       "gold_type": "value",
       "answer_text": "CatalogDB backup window changed to 04:00 UTC.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 131.42
+      "latency_ms": 301.354
     },
     {
       "id": "dev_q03",
@@ -161,13 +165,13 @@
       "gold_type": "value",
       "answer_text": "EdgeProxy upgraded to Python 3.11.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 164.946
+      "latency_ms": 419.713
     },
     {
       "id": "dev_q04",
@@ -176,13 +180,13 @@
       "gold_type": "value",
       "answer_text": "OrderQueue uses port 5672.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 251.561
+      "latency_ms": 357.73
     },
     {
       "id": "dev_q05",
@@ -191,13 +195,13 @@
       "gold_type": "value",
       "answer_text": "CatalogDB backup window is 02:00 UTC.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 181.6
+      "latency_ms": 296.483
     },
     {
       "id": "dev_q06",
@@ -206,13 +210,13 @@
       "gold_type": "value",
       "answer_text": "CatalogDB database engine upgraded to PostgreSQL 16.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 187.771
+      "latency_ms": 309.703
     },
     {
       "id": "dev_q07",
@@ -221,13 +225,13 @@
       "gold_type": "value",
       "answer_text": "CatalogDB database engine upgraded to PostgreSQL 14.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "ci_cd_log"
       ],
-      "latency_ms": 187.451
+      "latency_ms": 370.467
     },
     {
       "id": "dev_q08",
@@ -236,13 +240,13 @@
       "gold_type": "value",
       "answer_text": "CatalogDB database engine migrated to PostgreSQL 15.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "incident_postmortem"
       ],
-      "latency_ms": 159.17
+      "latency_ms": 417.473
     },
     {
       "id": "dev_q09",
@@ -251,13 +255,13 @@
       "gold_type": "value",
       "answer_text": "EdgeProxy max workers scaled to 32.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 174.214
+      "latency_ms": 398.014
     },
     {
       "id": "dev_q10",
@@ -266,13 +270,13 @@
       "gold_type": "value",
       "answer_text": "EdgeProxy max workers increased to 16.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 194.214
+      "latency_ms": 428.204
     },
     {
       "id": "dev_q11",
@@ -281,13 +285,13 @@
       "gold_type": "value",
       "answer_text": "the tokenissuer svc switched signing algo to Ed25519.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 163.935
+      "latency_ms": 373.762
     },
     {
       "id": "dev_q12",
@@ -302,7 +306,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 181.634
+      "latency_ms": 406.001
     },
     {
       "id": "dev_q13",
@@ -311,13 +315,13 @@
       "gold_type": "value",
       "answer_text": "Service owner for the edgeproxy proxy is Checkout Squad.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 141.512
+      "latency_ms": 340.884
     },
     {
       "id": "dev_q14",
@@ -332,7 +336,7 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 151.899
+      "latency_ms": 365.189
     },
     {
       "id": "dev_q15",
@@ -343,11 +347,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 154.861
+      "latency_ms": 345.636
     },
     {
       "id": "dev_q16",
@@ -362,7 +366,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 160.256
+      "latency_ms": 384.675
     },
     {
       "id": "dev_q17",
@@ -373,11 +377,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 159.572
+      "latency_ms": 368.874
     },
     {
       "id": "dev_q18",
@@ -386,13 +390,13 @@
       "gold_type": "value",
       "answer_text": "AuthAlpha rate limit updated to 1500 req/s.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 206.291
+      "latency_ms": 368.215
     },
     {
       "id": "dev_q19",
@@ -401,13 +405,13 @@
       "gold_type": "value",
       "answer_text": "AuthBeta rate limit is 2500 req/s.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 161.788
+      "latency_ms": 320.746
     },
     {
       "id": "dev_q20",
@@ -416,13 +420,13 @@
       "gold_type": "value",
       "answer_text": "ServerEast runs Python 3.11.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 365.085
+      "latency_ms": 393.761
     },
     {
       "id": "dev_q21",
@@ -437,7 +441,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 232.668
+      "latency_ms": 402.279
     },
     {
       "id": "dev_q22",
@@ -452,7 +456,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 214.397
+      "latency_ms": 412.394
     },
     {
       "id": "dev_q23",
@@ -467,7 +471,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 258.129
+      "latency_ms": 436.244
     },
     {
       "id": "dev_q24",
@@ -482,7 +486,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 210.134
+      "latency_ms": 396.101
     },
     {
       "id": "dev_q25",
@@ -491,13 +495,13 @@
       "gold_type": "value",
       "answer_text": "TokenIssuer endpoint region is eu-west.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 222.959
+      "latency_ms": 435.729
     },
     {
       "id": "dev_q26",
@@ -512,7 +516,7 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 198.426
+      "latency_ms": 410.517
     },
     {
       "id": "dev_q27",
@@ -527,7 +531,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 185.703
+      "latency_ms": 413.501
     },
     {
       "id": "dev_q28",
@@ -536,13 +540,13 @@
       "gold_type": "value",
       "answer_text": "CatalogDB database engine upgraded to PostgreSQL 16.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 215.581
+      "latency_ms": 460.758
     },
     {
       "id": "dev_q29",
@@ -553,11 +557,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "slack_rumor"
       ],
-      "latency_ms": 161.195
+      "latency_ms": 417.163
     },
     {
       "id": "dev_q30",
@@ -572,7 +576,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 191.98
+      "latency_ms": 429.263
     },
     {
       "id": "dev_q31",
@@ -587,7 +591,7 @@
       "sources": [
         "jira_ticket"
       ],
-      "latency_ms": 188.94
+      "latency_ms": 370.449
     },
     {
       "id": "dev_q32",
@@ -602,7 +606,7 @@
       "sources": [
         "jira_ticket"
       ],
-      "latency_ms": 150.026
+      "latency_ms": 341.977
     },
     {
       "id": "dev_q33",
@@ -617,7 +621,7 @@
       "sources": [
         "slack_lead"
       ],
-      "latency_ms": 158.008
+      "latency_ms": 415.998
     },
     {
       "id": "dev_q34",
@@ -632,7 +636,7 @@
       "sources": [
         "jira_ticket"
       ],
-      "latency_ms": 159.537
+      "latency_ms": 380.911
     },
     {
       "id": "dev_q35",
@@ -647,7 +651,7 @@
       "sources": [
         "jira_ticket"
       ],
-      "latency_ms": 172.359
+      "latency_ms": 370.585
     },
     {
       "id": "dev_q36",
@@ -656,13 +660,13 @@
       "gold_type": "value",
       "answer_text": "EdgeProxy cache backend is Redis 7.2.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 158.654
+      "latency_ms": 393.204
     },
     {
       "id": "dev_q37",
@@ -673,11 +677,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "slack_message"
       ],
-      "latency_ms": 161.868
+      "latency_ms": 387.078
     },
     {
       "id": "dev_q38",
@@ -688,11 +692,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "slack_message"
       ],
-      "latency_ms": 181.169
+      "latency_ms": 388.396
     },
     {
       "id": "dev_q39",
@@ -707,7 +711,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 241.077
+      "latency_ms": 408.51
     },
     {
       "id": "dev_q40",
@@ -722,7 +726,7 @@
       "sources": [
         "ci_cd_log"
       ],
-      "latency_ms": 223.047
+      "latency_ms": 424.007
     },
     {
       "id": "dev_q41",
@@ -737,7 +741,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 210.891
+      "latency_ms": 405.099
     },
     {
       "id": "dev_q42",
@@ -752,7 +756,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 229.747
+      "latency_ms": 398.777
     },
     {
       "id": "dev_q43",
@@ -767,7 +771,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 266.356
+      "latency_ms": 407.941
     },
     {
       "id": "dev_q44",
@@ -782,7 +786,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 255.606
+      "latency_ms": 377.449
     },
     {
       "id": "dev_q45",
@@ -791,13 +795,13 @@
       "gold_type": "value",
       "answer_text": "CatalogDB uses Zstandard compression and enables encryption AES-256.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 174.442
+      "latency_ms": 334.511
     },
     {
       "id": "dev_q46",
@@ -812,7 +816,7 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 240.7
+      "latency_ms": 493.341
     },
     {
       "id": "dev_q47",
@@ -821,13 +825,13 @@
       "gold_type": "value",
       "answer_text": "CatalogDB snapshot retention is 30 days.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 153.627
+      "latency_ms": 338.601
     },
     {
       "id": "dev_q48",
@@ -836,13 +840,13 @@
       "gold_type": "value",
       "answer_text": "EdgeProxy upgraded to Python 3.12.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 172.11
+      "latency_ms": 375.354
     },
     {
       "id": "dev_q49",
@@ -851,13 +855,13 @@
       "gold_type": "value",
       "answer_text": "OrderQueue healthcheck interval is 1 minute.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "runbook"
       ],
-      "latency_ms": 144.503
+      "latency_ms": 342.757
     },
     {
       "id": "dev_q50",
@@ -866,13 +870,13 @@
       "gold_type": "value",
       "answer_text": "CatalogDB snapshot retention is 30 days.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 149.571
+      "latency_ms": 352.548
     },
     {
       "id": "dev_q51",
@@ -881,13 +885,13 @@
       "gold_type": "value",
       "answer_text": "TokenIssuer rate quota is 200 req/min.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 149.292
+      "latency_ms": 354.402
     },
     {
       "id": "dev_q52",
@@ -896,13 +900,13 @@
       "gold_type": "value",
       "answer_text": "TokenIssuer rate quota increased to 500 req/min.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 171.108
+      "latency_ms": 379.175
     },
     {
       "id": "dev_q53",
@@ -911,13 +915,13 @@
       "gold_type": "value",
       "answer_text": "TokenIssuer rate quota raised to 1200 req/min.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 161.887
+      "latency_ms": 351.521
     },
     {
       "id": "dev_q54",
@@ -926,13 +930,13 @@
       "gold_type": "value",
       "answer_text": "AuthBeta memory limit is 4 GB.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 165.621
+      "latency_ms": 411.729
     },
     {
       "id": "dev_q55",
@@ -941,13 +945,13 @@
       "gold_type": "value",
       "answer_text": "AuthBeta memory limit upgraded to 16 GB.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 149.193
+      "latency_ms": 395.579
     },
     {
       "id": "dev_q56",
@@ -956,13 +960,13 @@
       "gold_type": "value",
       "answer_text": "TokenIssuer upgraded supported Python to Python 3.12.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 170.037
+      "latency_ms": 371.54
     },
     {
       "id": "dev_q57",
@@ -977,7 +981,7 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 176.052
+      "latency_ms": 358.737
     },
     {
       "id": "dev_q58",
@@ -992,7 +996,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 185.146
+      "latency_ms": 415.322
     },
     {
       "id": "dev_q59",
@@ -1001,13 +1005,13 @@
       "gold_type": "value",
       "answer_text": "ServerEast base image updated to python:3.13-slim.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 156.91
+      "latency_ms": 373.598
     },
     {
       "id": "dev_q60",
@@ -1016,13 +1020,13 @@
       "gold_type": "value",
       "answer_text": "ServerEast base image is python:3.11-slim.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 158.273
+      "latency_ms": 356.723
     },
     {
       "id": "dev_q61",
@@ -1037,7 +1041,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 145.82
+      "latency_ms": 368.476
     },
     {
       "id": "dev_q62",
@@ -1052,7 +1056,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 162.737
+      "latency_ms": 390.546
     },
     {
       "id": "dev_q63",
@@ -1067,7 +1071,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 186.249
+      "latency_ms": 484.676
     },
     {
       "id": "dev_q64",
@@ -1082,7 +1086,7 @@
       "sources": [
         "jira_ticket"
       ],
-      "latency_ms": 133.808
+      "latency_ms": 326.016
     },
     {
       "id": "dev_q65",
@@ -1097,7 +1101,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 160.752
+      "latency_ms": 348.393
     },
     {
       "id": "dev_q66",
@@ -1112,7 +1116,7 @@
       "sources": [
         "ci_cd_log"
       ],
-      "latency_ms": 187.328
+      "latency_ms": 463.963
     },
     {
       "id": "dev_q67",
@@ -1121,13 +1125,13 @@
       "gold_type": "value",
       "answer_text": "CatalogDB database engine upgraded to PostgreSQL 16.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 194.807
+      "latency_ms": 552.893
     },
     {
       "id": "dev_q68",
@@ -1142,7 +1146,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 151.315
+      "latency_ms": 383.589
     },
     {
       "id": "dev_q69",
@@ -1157,7 +1161,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 161.084
+      "latency_ms": 409.998
     },
     {
       "id": "dev_q70",
@@ -1166,13 +1170,13 @@
       "gold_type": "value",
       "answer_text": "OrderQueue dead-letter queue is enabled.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 128.281
+      "latency_ms": 354.848
     }
   ]
 }
