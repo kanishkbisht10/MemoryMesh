@@ -3,3 +3,9 @@
 {"timestamp": "2026-12-03T15:29:22.266749+00:00", "dataset": "benchmark_v2", "split": "test", "system": "hybrid_rag", "seed": 42}
 {"timestamp": "2026-12-03T15:29:23.674783+00:00", "dataset": "benchmark_v2", "split": "test", "system": "naive_rag", "seed": 42}
 {"timestamp": "2026-12-03T15:29:25.509185+00:00", "dataset": "benchmark_v2", "split": "test", "system": "bm25", "seed": 42}
+{"timestamp": "2026-12-04T08:16:22.400721+00:00", "dataset": "benchmark_v3", "split": "test", "system": "memorymesh", "seed": 42}
+{"timestamp": "2026-12-04T08:19:18.741525+00:00", "dataset": "benchmark_v3", "split": "test", "system": "strong_rag_reader", "seed": 42}
+{"timestamp": "2026-12-04T08:19:48.714521+00:00", "dataset": "benchmark_v3", "split": "test", "system": "strong_rag", "seed": 42}
+{"timestamp": "2026-12-04T08:20:18.648402+00:00", "dataset": "benchmark_v3", "split": "test", "system": "hybrid_rag", "seed": 42}
+{"timestamp": "2026-12-04T08:20:24.141672+00:00", "dataset": "benchmark_v3", "split": "test", "system": "naive_rag", "seed": 42}
+{"timestamp": "2026-12-04T08:20:35.984035+00:00", "dataset": "benchmark_v3", "split": "test", "system": "bm25", "seed": 42}
