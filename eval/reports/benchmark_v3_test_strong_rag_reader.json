@@ -1,0 +1,3314 @@
+{
+  "dataset": "benchmark_v3",
+  "split": "test",
+  "system": "strong_rag_reader",
+  "seed": 42,
+  "metrics": {
+    "total_questions": 200,
+    "qa_correct": 123,
+    "qa_accuracy": 0.615,
+    "qa_ci_95": [
+      0.546,
+      0.6797
+    ],
+    "abstention_total": 44,
+    "abstention_correct": 4,
+    "abstention_accuracy": 0.0909,
+    "staleness_count": 8,
+    "staleness_error": 0.04,
+    "retrieval": {
+      "total": 163,
+      "hit@1": 0.6503,
+      "hit@3": 0.8344,
+      "hit@5": 0.8528,
+      "mrr": 0.7433
+    },
+    "extraction": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 495
+    },
+    "decision": {
+      "total": 592,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "latency": {
+      "median_ms": 129.79,
+      "p95_ms": 188.51
+    },
+    "by_category": {
+      "multi_update_chain": {
+        "total": 3,
+        "correct": 3,
+        "stale": 0,
+        "accuracy": 1.0
+      },
+      "time_travel": {
+        "total": 22,
+        "correct": 19,
+        "stale": 0,
+        "accuracy": 0.8636
+      },
+      "reliability_conflict": {
+        "total": 9,
+        "correct": 6,
+        "stale": 0,
+        "accuracy": 0.6667
+      },
+      "context_coexist": {
+        "total": 15,
+        "correct": 14,
+        "stale": 0,
+        "accuracy": 0.9333
+      },
+      "simple_update": {
+        "total": 14,
+        "correct": 12,
+        "stale": 2,
+        "accuracy": 0.8571
+      },
+      "paraphrased_entities": {
+        "total": 21,
+        "correct": 14,
+        "stale": 3,
+        "accuracy": 0.6667
+      },
+      "unanswerable_disputed": {
+        "total": 29,
+        "correct": 4,
+        "stale": 0,
+        "accuracy": 0.1379
+      },
+      "dependency_constraint": {
+        "total": 5,
+        "correct": 4,
+        "stale": 0,
+        "accuracy": 0.8
+      },
+      "unit_format_variants": {
+        "total": 7,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "multi_claim": {
+        "total": 9,
+        "correct": 9,
+        "stale": 0,
+        "accuracy": 1.0
+      },
+      "equal_reliability_dispute": {
+        "total": 4,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "out_of_order": {
+        "total": 3,
+        "correct": 2,
+        "stale": 0,
+        "accuracy": 0.6667
+      },
+      "distractors": {
+        "total": 7,
+        "correct": 6,
+        "stale": 1,
+        "accuracy": 0.8571
+      },
+      "near_duplicate_entities": {
+        "total": 12,
+        "correct": 12,
+        "stale": 0,
+        "accuracy": 1.0
+      },
+      "stress_scale": {
+        "total": 40,
+        "correct": 18,
+        "stale": 2,
+        "accuracy": 0.45
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "test_q001",
+      "world_id": "t1_core",
+      "category": "multi_update_chain",
+      "question": "At this point, which Python release powers AtlasProxy?",
+      "gold_type": "value",
+      "answer_text": "AtlasProxy now uses Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 442.763
+    },
+    {
+      "id": "test_q002",
+      "world_id": "t1_core",
+      "category": "time_travel",
+      "question": "During late January, what Python version ran on AtlasProxy?",
+      "gold_type": "value",
+      "answer_text": "AtlasProxy is on Python 3.10.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 122.144
+    },
+    {
+      "id": "test_q003",
+      "world_id": "t1_core",
+      "category": "time_travel",
+      "question": "As of March 1, which Python version did AtlasProxy run?",
+      "gold_type": "value",
+      "answer_text": "AtlasProxy now uses Python 3.11.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 134.323
+    },
+    {
+      "id": "test_q004",
+      "world_id": "t1_core",
+      "category": "reliability_conflict",
+      "question": "Ignoring Slack rumors, which Python build is active on AtlasProxy?",
+      "gold_type": "value",
+      "answer_text": "AtlasProxy now uses Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 129.305
+    },
+    {
+      "id": "test_q005",
+      "world_id": "t1_core",
+      "category": "multi_update_chain",
+      "question": "Currently, which PostgreSQL version runs on KestrelDB?",
+      "gold_type": "value",
+      "answer_text": "KestrelDB switched to PostgreSQL 16.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 151.819
+    },
+    {
+      "id": "test_q006",
+      "world_id": "t1_core",
+      "category": "time_travel",
+      "question": "What PostgreSQL release was active on KestrelDB on March 5?",
+      "gold_type": "value",
+      "answer_text": "KestrelDB switched to PostgreSQL 14.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 145.288
+    },
+    {
+      "id": "test_q007",
+      "world_id": "t1_core",
+      "category": "time_travel",
+      "question": "What database engine was deployed on KestrelDB back in January?",
+      "gold_type": "value",
+      "answer_text": "KestrelDB is on PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 130.531
+    },
+    {
+      "id": "test_q008",
+      "world_id": "t1_core",
+      "category": "context_coexist",
+      "question": "In prod, which signing algorithm is active on PolarisAuth?",
+      "gold_type": "value",
+      "answer_text": "PolarisAuth switched signing algo to Ed25519 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 159.21
+    },
+    {
+      "id": "test_q009",
+      "world_id": "t1_core",
+      "category": "time_travel",
+      "question": "What signing algorithm was PolarisAuth using in prod on February 1?",
+      "gold_type": "value",
+      "answer_text": "PolarisAuth uses RSA-2048 signing in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 153.044
+    },
+    {
+      "id": "test_q010",
+      "world_id": "t1_core",
+      "category": "context_coexist",
+      "question": "In staging, which signing algorithm does PolarisAuth run?",
+      "gold_type": "value",
+      "answer_text": "PolarisAuth uses Ed25519 signing in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 115.678
+    },
+    {
+      "id": "test_q011",
+      "world_id": "t1_core",
+      "category": "simple_update",
+      "question": "Which network port is VortexCache currently bound to?",
+      "gold_type": "value",
+      "answer_text": "VortexCache port changed to 6382.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 116.839
+    },
+    {
+      "id": "test_q012",
+      "world_id": "t1_core",
+      "category": "time_travel",
+      "question": "Before March, what port number did VortexCache use?",
+      "gold_type": "value",
+      "answer_text": "VortexCache port = 6381.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 117.352
+    },
+    {
+      "id": "test_q013",
+      "world_id": "t1_core",
+      "category": "simple_update",
+      "question": "Today, what rate limit applies to AtlasProxy?",
+      "gold_type": "value",
+      "answer_text": "AtlasProxy rate limit raised to 2000 req/s.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 120.162
+    },
+    {
+      "id": "test_q014",
+      "world_id": "t1_core",
+      "category": "time_travel",
+      "question": "On February 10, what was AtlasProxy rate limit?",
+      "gold_type": "value",
+      "answer_text": "AtlasProxy rate limit is 400 req/s.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 125.779
+    },
+    {
+      "id": "test_q015",
+      "world_id": "t1_core",
+      "category": "context_coexist",
+      "question": "How many replicas does KestrelDB keep in prod?",
+      "gold_type": "value",
+      "answer_text": "KestrelDB replica count scaled to 5 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 128.217
+    },
+    {
+      "id": "test_q016",
+      "world_id": "t1_core",
+      "category": "context_coexist",
+      "question": "How many replicas does KestrelDB keep in staging?",
+      "gold_type": "value",
+      "answer_text": "KestrelDB replica count is 1 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 119.763
+    },
+    {
+      "id": "test_q017",
+      "world_id": "t1_core",
+      "category": "simple_update",
+      "question": "Which runtime mode is configured for VortexCache?",
+      "gold_type": "value",
+      "answer_text": "VortexCache runtime mode is cluster-v2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 124.15
+    },
+    {
+      "id": "test_q018",
+      "world_id": "t1_core",
+      "category": "reliability_conflict",
+      "question": "Which TLS standard is verified on AtlasProxy?",
+      "gold_type": "value",
+      "answer_text": "Deployment runbook confirms AtlasProxy enforces TLS 1.3.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 130.322
+    },
+    {
+      "id": "test_q019",
+      "world_id": "t1_core",
+      "category": "reliability_conflict",
+      "question": "Did deployment runbook corroborate AtlasProxy TLS 1.3?",
+      "gold_type": "value",
+      "answer_text": "Deployment runbook confirms AtlasProxy enforces TLS 1.3.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 168.399
+    },
+    {
+      "id": "test_q020",
+      "world_id": "t1_core",
+      "category": "paraphrased_entities",
+      "question": "Which port is active on the Vortex-Cache service?",
+      "gold_type": "value",
+      "answer_text": "VortexCache port changed to 6382.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 133.351
+    },
+    {
+      "id": "test_q021",
+      "world_id": "t1_core",
+      "category": "paraphrased_entities",
+      "question": "What Python runtime powers the Atlas Proxy service?",
+      "gold_type": "value",
+      "answer_text": "AtlasProxy now uses Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 121.625
+    },
+    {
+      "id": "test_q022",
+      "world_id": "t1_core",
+      "category": "paraphrased_entities",
+      "question": "Which DB engine is currently serving Kestrel DB?",
+      "gold_type": "value",
+      "answer_text": "KestrelDB is on PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 116.849
+    },
+    {
+      "id": "test_q023",
+      "world_id": "t1_core",
+      "category": "time_travel",
+      "question": "As of March 1, how many prod replicas did KestrelDB run?",
+      "gold_type": "value",
+      "answer_text": "KestrelDB replica count is 2 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 146.014
+    },
+    {
+      "id": "test_q024",
+      "world_id": "t1_core",
+      "category": "unanswerable_disputed",
+      "question": "What backup retention policy does AtlasProxy follow?",
+      "gold_type": "unknown",
+      "answer_text": "Deployment runbook confirms AtlasProxy enforces TLS 1.3.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 114.245
+    },
+    {
+      "id": "test_q025",
+      "world_id": "t1_core",
+      "category": "unanswerable_disputed",
+      "question": "What port did KestrelDB use before January 1?",
+      "gold_type": "unknown",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 117.777
+    },
+    {
+      "id": "test_q026",
+      "world_id": "t1_core",
+      "category": "context_coexist",
+      "question": "In dev, which port does PolarisAuth bind?",
+      "gold_type": "unknown",
+      "answer_text": "PolarisAuth switched signing algo to Ed25519 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 121.927
+    },
+    {
+      "id": "test_q027",
+      "world_id": "t1_core",
+      "category": "simple_update",
+      "question": "Is AtlasProxy running Python 3.12 right now?",
+      "gold_type": "value",
+      "answer_text": "AtlasProxy now uses Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 117.081
+    },
+    {
+      "id": "test_q028",
+      "world_id": "t1_core",
+      "category": "simple_update",
+      "question": "Does KestrelDB currently run PostgreSQL 16?",
+      "gold_type": "value",
+      "answer_text": "KestrelDB switched to PostgreSQL 16.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 128.077
+    },
+    {
+      "id": "test_q029",
+      "world_id": "t1_core",
+      "category": "paraphrased_entities",
+      "question": "Which signing algorithm does Polaris Auth enforce in prod?",
+      "gold_type": "value",
+      "answer_text": "PolarisAuth switched signing algo to Ed25519 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 138.469
+    },
+    {
+      "id": "test_q030",
+      "world_id": "t1_core",
+      "category": "unanswerable_disputed",
+      "question": "What compression method does PolarisAuth enable?",
+      "gold_type": "unknown",
+      "answer_text": "PolarisAuth uses Ed25519 signing in staging.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 113.992
+    },
+    {
+      "id": "test_q031",
+      "world_id": "t1_core",
+      "category": "context_coexist",
+      "question": "Between prod and staging, what is KestrelDB prod replica count?",
+      "gold_type": "value",
+      "answer_text": "KestrelDB replica count scaled to 5 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 136.712
+    },
+    {
+      "id": "test_q032",
+      "world_id": "t1_core",
+      "category": "time_travel",
+      "question": "What was AtlasProxy rate limit as of January 20?",
+      "gold_type": "value",
+      "answer_text": "AtlasProxy rate limit is 400 req/s.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 104.147
+    },
+    {
+      "id": "test_q033",
+      "world_id": "t1_core",
+      "category": "time_travel",
+      "question": "In February, what port was configured on VortexCache?",
+      "gold_type": "value",
+      "answer_text": "VortexCache port = 6381.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 120.742
+    },
+    {
+      "id": "test_q034",
+      "world_id": "t1_core",
+      "category": "simple_update",
+      "question": "Has VortexCache updated its port away from 6381?",
+      "gold_type": "value",
+      "answer_text": "VortexCache port changed to 6382.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 145.471
+    },
+    {
+      "id": "test_q035",
+      "world_id": "t1_core",
+      "category": "simple_update",
+      "question": "What is the current throughput cap for AtlasProxy?",
+      "gold_type": "value",
+      "answer_text": "AtlasProxy rate limit is 400 req/s.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 121.856
+    },
+    {
+      "id": "test_q036",
+      "world_id": "t1_core",
+      "category": "unanswerable_disputed",
+      "question": "What encryption scheme is configured on AtlasProxy?",
+      "gold_type": "unknown",
+      "answer_text": "Deployment runbook confirms AtlasProxy enforces TLS 1.3.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 116.434
+    },
+    {
+      "id": "test_q037",
+      "world_id": "t1_core",
+      "category": "paraphrased_entities",
+      "question": "What TLS version is enforced by the Atlas-Proxy gateway?",
+      "gold_type": "value",
+      "answer_text": "Deployment runbook confirms AtlasProxy enforces TLS 1.3.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 131.909
+    },
+    {
+      "id": "test_q038",
+      "world_id": "t1_core",
+      "category": "multi_update_chain",
+      "question": "How many times did KestrelDB upgrade before reaching PostgreSQL 16?",
+      "gold_type": "value",
+      "answer_text": "KestrelDB switched to PostgreSQL 16.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 136.639
+    },
+    {
+      "id": "test_q039",
+      "world_id": "t1_core",
+      "category": "context_coexist",
+      "question": "Which replica count applies to KestrelDB staging?",
+      "gold_type": "value",
+      "answer_text": "KestrelDB replica count is 1 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 119.189
+    },
+    {
+      "id": "test_q040",
+      "world_id": "t1_core",
+      "category": "unanswerable_disputed",
+      "question": "Who is the owner of PolarisAuth right now?",
+      "gold_type": "unknown",
+      "answer_text": "PolarisAuth switched signing algo to Ed25519 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 117.267
+    },
+    {
+      "id": "test_q041",
+      "world_id": "t2_units_constraints",
+      "category": "dependency_constraint",
+      "question": "Which Python release does QuasarGateway execute now?",
+      "gold_type": "value",
+      "answer_text": "QuasarGateway upgraded to Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 123.888
+    },
+    {
+      "id": "test_q042",
+      "world_id": "t2_units_constraints",
+      "category": "dependency_constraint",
+      "question": "Which Python versions are currently supported by HeliosQueue?",
+      "gold_type": "value",
+      "answer_text": "HeliosQueue upgraded supported Python to Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 122.785
+    },
+    {
+      "id": "test_q043",
+      "world_id": "t2_units_constraints",
+      "category": "time_travel",
+      "question": "Before March, what Python runtime did QuasarGateway use?",
+      "gold_type": "value",
+      "answer_text": "QuasarGateway is on Python 3.11.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 137.953
+    },
+    {
+      "id": "test_q044",
+      "world_id": "t2_units_constraints",
+      "category": "dependency_constraint",
+      "question": "Was HeliosQueue sdk dependency flagged for review after QuasarGateway upgraded?",
+      "gold_type": "value",
+      "answer_text": "HeliosQueue sdk dependency is py312-client relying on QuasarGateway Python version.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 145.929
+    },
+    {
+      "id": "test_q045",
+      "world_id": "t2_units_constraints",
+      "category": "unit_format_variants",
+      "question": "What timeout is configured on NebulaStore in prod?",
+      "gold_type": "value",
+      "answer_text": "NebulaStore timeout is 2700 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 127.143
+    },
+    {
+      "id": "test_q046",
+      "world_id": "t2_units_constraints",
+      "category": "unit_format_variants",
+      "question": "Which reliable sources agree on NebulaStore prod timeout?",
+      "gold_type": "value",
+      "answer_text": "NebulaStore timeout is 2700 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 122.157
+    },
+    {
+      "id": "test_q047",
+      "world_id": "t2_units_constraints",
+      "category": "unit_format_variants",
+      "question": "Does NebulaStore prod timeout equal 2700 seconds / 45 minutes?",
+      "gold_type": "value",
+      "answer_text": "NebulaStore timeout is 2700 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 136.873
+    },
+    {
+      "id": "test_q048",
+      "world_id": "t2_units_constraints",
+      "category": "multi_claim",
+      "question": "What base operating system does BorealWorker currently run?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker updated metrics port to 9500 and uses Ubuntu 24.04 LTS.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 123.972
+    },
+    {
+      "id": "test_q049",
+      "world_id": "t2_units_constraints",
+      "category": "multi_claim",
+      "question": "Which metrics port is exposed by BorealWorker now?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker updated metrics port to 9500 and uses Ubuntu 24.04 LTS.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 121.646
+    },
+    {
+      "id": "test_q050",
+      "world_id": "t2_units_constraints",
+      "category": "time_travel",
+      "question": "What metrics port did BorealWorker use back in February?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker runs on Ubuntu 22.04 and exposes metrics on port 9400.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 133.98
+    },
+    {
+      "id": "test_q051",
+      "world_id": "t2_units_constraints",
+      "category": "time_travel",
+      "question": "What base OS ran on BorealWorker on March 1?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker runs on Ubuntu 22.04 and exposes metrics on port 9400.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 125.641
+    },
+    {
+      "id": "test_q052",
+      "world_id": "t2_units_constraints",
+      "category": "reliability_conflict",
+      "question": "Which encryption standard does NebulaStore enforce?",
+      "gold_type": "value",
+      "answer_text": "Official architecture doc confirms NebulaStore enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 120.003
+    },
+    {
+      "id": "test_q053",
+      "world_id": "t2_units_constraints",
+      "category": "context_coexist",
+      "question": "Which endpoint region does QuasarGateway serve in us-east?",
+      "gold_type": "value",
+      "answer_text": "QuasarGateway endpoint region is us-east.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 136.807
+    },
+    {
+      "id": "test_q054",
+      "world_id": "t2_units_constraints",
+      "category": "context_coexist",
+      "question": "Which endpoint region does QuasarGateway serve in eu-west?",
+      "gold_type": "value",
+      "answer_text": "QuasarGateway endpoint region is eu-west.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 134.701
+    },
+    {
+      "id": "test_q055",
+      "world_id": "t2_units_constraints",
+      "category": "multi_claim",
+      "question": "How long is BorealWorker current retention policy?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker updated retention policy to 90 days.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 119.783
+    },
+    {
+      "id": "test_q056",
+      "world_id": "t2_units_constraints",
+      "category": "multi_claim",
+      "question": "Which compression algorithm is active on BorealWorker?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker retention policy is 30 days and uses lz4 compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 122.02
+    },
+    {
+      "id": "test_q057",
+      "world_id": "t2_units_constraints",
+      "category": "time_travel",
+      "question": "In mid-March, what retention policy applied to BorealWorker?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker retention policy is 30 days and uses lz4 compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 145.019
+    },
+    {
+      "id": "test_q058",
+      "world_id": "t2_units_constraints",
+      "category": "paraphrased_entities",
+      "question": "Which encryption protects Nebula Store?",
+      "gold_type": "value",
+      "answer_text": "Official architecture doc confirms NebulaStore enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 118.006
+    },
+    {
+      "id": "test_q059",
+      "world_id": "t2_units_constraints",
+      "category": "paraphrased_entities",
+      "question": "What is the metrics port of the Boreal Worker node?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker updated metrics port to 9500 and uses Ubuntu 24.04 LTS.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 128.424
+    },
+    {
+      "id": "test_q060",
+      "world_id": "t2_units_constraints",
+      "category": "unanswerable_disputed",
+      "question": "What port does HeliosQueue listen on?",
+      "gold_type": "unknown",
+      "answer_text": "HeliosQueue supports up to Python 3.11.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 118.938
+    },
+    {
+      "id": "test_q061",
+      "world_id": "t2_units_constraints",
+      "category": "unanswerable_disputed",
+      "question": "What database engine powers QuasarGateway?",
+      "gold_type": "unknown",
+      "answer_text": "QuasarGateway is on Python 3.11.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 118.446
+    },
+    {
+      "id": "test_q062",
+      "world_id": "t2_units_constraints",
+      "category": "unanswerable_disputed",
+      "question": "What TLS version did NebulaStore enforce in January?",
+      "gold_type": "unknown",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 139.458
+    },
+    {
+      "id": "test_q063",
+      "world_id": "t2_units_constraints",
+      "category": "time_travel",
+      "question": "As of March 1, what Python version was supported by HeliosQueue?",
+      "gold_type": "value",
+      "answer_text": "HeliosQueue sdk dependency is py312-client relying on QuasarGateway Python version.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 141.643
+    },
+    {
+      "id": "test_q064",
+      "world_id": "t2_units_constraints",
+      "category": "dependency_constraint",
+      "question": "Which SDK dependency package does HeliosQueue use?",
+      "gold_type": "value",
+      "answer_text": "HeliosQueue sdk dependency is py312-client relying on QuasarGateway Python version.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 126.343
+    },
+    {
+      "id": "test_q065",
+      "world_id": "t2_units_constraints",
+      "category": "paraphrased_entities",
+      "question": "Which OS does Boreal-Worker execute on today?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker runs on Ubuntu 22.04 and exposes metrics on port 9400.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 135.676
+    },
+    {
+      "id": "test_q066",
+      "world_id": "t2_units_constraints",
+      "category": "paraphrased_entities",
+      "question": "What timeout is applied to Nebula-Store in prod?",
+      "gold_type": "value",
+      "answer_text": "NebulaStore timeout is 2700 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 136.72
+    },
+    {
+      "id": "test_q067",
+      "world_id": "t2_units_constraints",
+      "category": "reliability_conflict",
+      "question": "Is NebulaStore AES-256 encryption corroborated by runbook?",
+      "gold_type": "value",
+      "answer_text": "Official architecture doc confirms NebulaStore enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 141.725
+    },
+    {
+      "id": "test_q068",
+      "world_id": "t2_units_constraints",
+      "category": "unit_format_variants",
+      "question": "Does NebulaStore use 2700 seconds (45 minutes) in prod ignoring Slack rumors?",
+      "gold_type": "value",
+      "answer_text": "NebulaStore timeout is 2700 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 137.844
+    },
+    {
+      "id": "test_q069",
+      "world_id": "t2_units_constraints",
+      "category": "simple_update",
+      "question": "Has BorealWorker retention policy increased from 30 days to 90 days?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker updated retention policy to 90 days.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 134.994
+    },
+    {
+      "id": "test_q070",
+      "world_id": "t2_units_constraints",
+      "category": "unanswerable_disputed",
+      "question": "Who owns BorealWorker right now?",
+      "gold_type": "unknown",
+      "answer_text": "BorealWorker updated retention policy to 90 days.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 111.626
+    },
+    {
+      "id": "test_q071",
+      "world_id": "t2_units_constraints",
+      "category": "context_coexist",
+      "question": "Is QuasarGateway active in us-east?",
+      "gold_type": "value",
+      "answer_text": "QuasarGateway endpoint region is us-east.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 126.317
+    },
+    {
+      "id": "test_q072",
+      "world_id": "t2_units_constraints",
+      "category": "context_coexist",
+      "question": "Is QuasarGateway active in eu-west?",
+      "gold_type": "value",
+      "answer_text": "QuasarGateway endpoint region is eu-west.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 126.894
+    },
+    {
+      "id": "test_q073",
+      "world_id": "t2_units_constraints",
+      "category": "simple_update",
+      "question": "What Ubuntu release is BorealWorker using today?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker updated metrics port to 9500 and uses Ubuntu 24.04 LTS.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 167.516
+    },
+    {
+      "id": "test_q074",
+      "world_id": "t2_units_constraints",
+      "category": "time_travel",
+      "question": "On April 1, what Python version did HeliosQueue support?",
+      "gold_type": "value",
+      "answer_text": "HeliosQueue sdk dependency is py312-client relying on QuasarGateway Python version.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 135.58
+    },
+    {
+      "id": "test_q075",
+      "world_id": "t2_units_constraints",
+      "category": "unanswerable_disputed",
+      "question": "What instance type is configured on NebulaStore?",
+      "gold_type": "unknown",
+      "answer_text": "Official architecture doc confirms NebulaStore enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 155.417
+    },
+    {
+      "id": "test_q076",
+      "world_id": "t2_units_constraints",
+      "category": "paraphrased_entities",
+      "question": "What retention policy does the Boreal Worker use?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker updated retention policy to 90 days.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 119.961
+    },
+    {
+      "id": "test_q077",
+      "world_id": "t2_units_constraints",
+      "category": "multi_claim",
+      "question": "Which compression codec does BorealWorker currently use?",
+      "gold_type": "value",
+      "answer_text": "BorealWorker retention policy is 30 days and uses lz4 compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 122.439
+    },
+    {
+      "id": "test_q078",
+      "world_id": "t2_units_constraints",
+      "category": "dependency_constraint",
+      "question": "Did QuasarGateway move off Python 3.11 to Python 3.12?",
+      "gold_type": "value",
+      "answer_text": "QuasarGateway upgraded to Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 139.0
+    },
+    {
+      "id": "test_q079",
+      "world_id": "t2_units_constraints",
+      "category": "unit_format_variants",
+      "question": "What value is stored for NebulaStore prod timeout?",
+      "gold_type": "value",
+      "answer_text": "NebulaStore timeout is 2700 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 117.005
+    },
+    {
+      "id": "test_q080",
+      "world_id": "t2_units_constraints",
+      "category": "unanswerable_disputed",
+      "question": "What owner maintains HeliosQueue?",
+      "gold_type": "unknown",
+      "answer_text": "HeliosQueue upgraded supported Python to Python 3.12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 137.852
+    },
+    {
+      "id": "test_q081",
+      "world_id": "t3_disputes",
+      "category": "equal_reliability_dispute",
+      "question": "Who owns OrchidIndex?",
+      "gold_type": "disputed",
+      "answer_text": "Retrieval Core owns OrchidIndex.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 105.459
+    },
+    {
+      "id": "test_q082",
+      "world_id": "t3_disputes",
+      "category": "equal_reliability_dispute",
+      "question": "Is OrchidIndex ownership settled or disputed?",
+      "gold_type": "disputed",
+      "answer_text": "Retrieval Core owns OrchidIndex.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 130.266
+    },
+    {
+      "id": "test_q083",
+      "world_id": "t3_disputes",
+      "category": "equal_reliability_dispute",
+      "question": "What is TitanBroker SLA tier?",
+      "gold_type": "disputed",
+      "answer_text": "TitanBroker SLA tier is enterprise.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "slack_lead"
+      ],
+      "latency_ms": 131.23
+    },
+    {
+      "id": "test_q084",
+      "world_id": "t3_disputes",
+      "category": "equal_reliability_dispute",
+      "question": "Is TitanBroker SLA tier currently disputed?",
+      "gold_type": "disputed",
+      "answer_text": "TitanBroker SLA tier is enterprise.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "slack_lead"
+      ],
+      "latency_ms": 127.048
+    },
+    {
+      "id": "test_q085",
+      "world_id": "t3_disputes",
+      "category": "reliability_conflict",
+      "question": "After official documentation arrived, what eviction policy does NimbusRouter use?",
+      "gold_type": "value",
+      "answer_text": "NimbusRouter eviction policy is LFU.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 132.526
+    },
+    {
+      "id": "test_q086",
+      "world_id": "t3_disputes",
+      "category": "out_of_order",
+      "question": "What cache backend does SaffronVault run today?",
+      "gold_type": "value",
+      "answer_text": "SaffronVault cache backend is Redis 7.2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 124.987
+    },
+    {
+      "id": "test_q087",
+      "world_id": "t3_disputes",
+      "category": "out_of_order",
+      "question": "Which source backed SaffronVault Redis 7.2?",
+      "gold_type": "value",
+      "answer_text": "SaffronVault cache backend is Redis 7.2.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 137.466
+    },
+    {
+      "id": "test_q088",
+      "world_id": "t3_disputes",
+      "category": "reliability_conflict",
+      "question": "Which compression method does TitanBroker use?",
+      "gold_type": "value",
+      "answer_text": "TitanBroker uses zstd compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 120.586
+    },
+    {
+      "id": "test_q089",
+      "world_id": "t3_disputes",
+      "category": "distractors",
+      "question": "What Python runtime does SaffronVault use despite OrchidIndex running Python 3.12?",
+      "gold_type": "value",
+      "answer_text": "SaffronVault runs Python 3.9 for compatibility testing.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 162.579
+    },
+    {
+      "id": "test_q090",
+      "world_id": "t3_disputes",
+      "category": "distractors",
+      "question": "What Python runtime does OrchidIndex use ignoring SaffronVault compatibility tests?",
+      "gold_type": "value",
+      "answer_text": "OrchidIndex runs Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 148.652
+    },
+    {
+      "id": "test_q091",
+      "world_id": "t3_disputes",
+      "category": "context_coexist",
+      "question": "What port is configured on TitanBroker in prod?",
+      "gold_type": "value",
+      "answer_text": "TitanBroker uses port 9092 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 124.304
+    },
+    {
+      "id": "test_q092",
+      "world_id": "t3_disputes",
+      "category": "context_coexist",
+      "question": "What port is configured on TitanBroker in staging?",
+      "gold_type": "value",
+      "answer_text": "TitanBroker uses port 9094 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 130.577
+    },
+    {
+      "id": "test_q093",
+      "world_id": "t3_disputes",
+      "category": "distractors",
+      "question": "What database engine does OrchidIndex run in archive?",
+      "gold_type": "value",
+      "answer_text": "OrchidIndex uses PostgreSQL 15 in archive.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 120.739
+    },
+    {
+      "id": "test_q094",
+      "world_id": "t3_disputes",
+      "category": "reliability_conflict",
+      "question": "What retention policy does SaffronVault currently use?",
+      "gold_type": "value",
+      "answer_text": "SaffronVault retention policy is 30 days.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 130.662
+    },
+    {
+      "id": "test_q095",
+      "world_id": "t3_disputes",
+      "category": "unanswerable_disputed",
+      "question": "What was SaffronVault cache backend as of January 10?",
+      "gold_type": "unknown",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 153.308
+    },
+    {
+      "id": "test_q096",
+      "world_id": "t3_disputes",
+      "category": "unanswerable_disputed",
+      "question": "What TLS version does TitanBroker enforce?",
+      "gold_type": "unknown",
+      "answer_text": "TitanBroker uses port 9092 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 136.342
+    },
+    {
+      "id": "test_q097",
+      "world_id": "t3_disputes",
+      "category": "unanswerable_disputed",
+      "question": "What port does NimbusRouter bind?",
+      "gold_type": "unknown",
+      "answer_text": "NimbusRouter eviction policy is LFU.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 119.715
+    },
+    {
+      "id": "test_q098",
+      "world_id": "t3_disputes",
+      "category": "unanswerable_disputed",
+      "question": "What encryption cipher protects OrchidIndex?",
+      "gold_type": "unknown",
+      "answer_text": "OrchidIndex uses PostgreSQL 15 in archive.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 110.726
+    },
+    {
+      "id": "test_q099",
+      "world_id": "t3_disputes",
+      "category": "unanswerable_disputed",
+      "question": "Who owns TitanBroker?",
+      "gold_type": "unknown",
+      "answer_text": "TitanBroker SLA tier is enterprise.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "slack_lead"
+      ],
+      "latency_ms": 119.214
+    },
+    {
+      "id": "test_q100",
+      "world_id": "t3_disputes",
+      "category": "unanswerable_disputed",
+      "question": "Who owns SaffronVault right now?",
+      "gold_type": "unknown",
+      "answer_text": "SaffronVault cache backend is Redis 7.2.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 124.132
+    },
+    {
+      "id": "test_q101",
+      "world_id": "t3_disputes",
+      "category": "paraphrased_entities",
+      "question": "Which cache backend runs on Saffron Vault?",
+      "gold_type": "value",
+      "answer_text": "SaffronVault cache backend is Redis 7.2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 119.687
+    },
+    {
+      "id": "test_q102",
+      "world_id": "t3_disputes",
+      "category": "paraphrased_entities",
+      "question": "Which eviction policy applies to the Nimbus Router service?",
+      "gold_type": "value",
+      "answer_text": "NimbusRouter eviction policy is LFU.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 131.5
+    },
+    {
+      "id": "test_q103",
+      "world_id": "t3_disputes",
+      "category": "paraphrased_entities",
+      "question": "What compression does the Titan-Broker service enforce?",
+      "gold_type": "value",
+      "answer_text": "TitanBroker uses zstd compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 117.009
+    },
+    {
+      "id": "test_q104",
+      "world_id": "t3_disputes",
+      "category": "paraphrased_entities",
+      "question": "Who is listed as owner for Orchid-Index?",
+      "gold_type": "disputed",
+      "answer_text": "Retrieval Core owns OrchidIndex.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 118.79
+    },
+    {
+      "id": "test_q105",
+      "world_id": "t3_disputes",
+      "category": "time_travel",
+      "question": "Before March 15, was NimbusRouter eviction policy disputed?",
+      "gold_type": "disputed",
+      "answer_text": "NimbusRouter eviction policy is LFU.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 144.629
+    },
+    {
+      "id": "test_q106",
+      "world_id": "t3_disputes",
+      "category": "distractors",
+      "question": "Does OrchidIndex run in archive with PostgreSQL 15?",
+      "gold_type": "value",
+      "answer_text": "OrchidIndex uses PostgreSQL 15 in archive.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 124.515
+    },
+    {
+      "id": "test_q107",
+      "world_id": "t3_disputes",
+      "category": "distractors",
+      "question": "Did Slack expense reminders change TitanBroker port in prod?",
+      "gold_type": "value",
+      "answer_text": "TitanBroker uses port 9092 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 139.796
+    },
+    {
+      "id": "test_q108",
+      "world_id": "t3_disputes",
+      "category": "unanswerable_disputed",
+      "question": "What instance type does OrchidIndex use?",
+      "gold_type": "unknown",
+      "answer_text": "OrchidIndex uses PostgreSQL 15 in archive.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 105.798
+    },
+    {
+      "id": "test_q109",
+      "world_id": "t3_disputes",
+      "category": "unanswerable_disputed",
+      "question": "What rate limit applies to SaffronVault?",
+      "gold_type": "unknown",
+      "answer_text": "SaffronVault retention policy is 30 days.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 115.859
+    },
+    {
+      "id": "test_q110",
+      "world_id": "t3_disputes",
+      "category": "unanswerable_disputed",
+      "question": "What backup window applies to NimbusRouter?",
+      "gold_type": "unknown",
+      "answer_text": "NimbusRouter eviction policy is LFU.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 117.913
+    },
+    {
+      "id": "test_q111",
+      "world_id": "t3_disputes",
+      "category": "simple_update",
+      "question": "What is TitanBroker active compression codec?",
+      "gold_type": "value",
+      "answer_text": "TitanBroker uses zstd compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 115.834
+    },
+    {
+      "id": "test_q112",
+      "world_id": "t3_disputes",
+      "category": "simple_update",
+      "question": "What is SaffronVault active retention period?",
+      "gold_type": "value",
+      "answer_text": "SaffronVault retention policy is 30 days.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 110.267
+    },
+    {
+      "id": "test_q113",
+      "world_id": "t3_disputes",
+      "category": "context_coexist",
+      "question": "Does TitanBroker use 9092 in prod?",
+      "gold_type": "value",
+      "answer_text": "TitanBroker uses port 9092 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 140.244
+    },
+    {
+      "id": "test_q114",
+      "world_id": "t3_disputes",
+      "category": "context_coexist",
+      "question": "Does TitanBroker use 9094 in staging?",
+      "gold_type": "value",
+      "answer_text": "TitanBroker uses port 9094 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 111.091
+    },
+    {
+      "id": "test_q115",
+      "world_id": "t3_disputes",
+      "category": "distractors",
+      "question": "Despite Slack coffee chatter, what Python version runs on SaffronVault?",
+      "gold_type": "value",
+      "answer_text": "SaffronVault runs Python 3.9 for compatibility testing.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 143.379
+    },
+    {
+      "id": "test_q116",
+      "world_id": "t3_disputes",
+      "category": "distractors",
+      "question": "Ignoring SaffronVault, which Python runtime runs on OrchidIndex?",
+      "gold_type": "value",
+      "answer_text": "SaffronVault runs Python 3.9 for compatibility testing.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 188.508
+    },
+    {
+      "id": "test_q117",
+      "world_id": "t3_disputes",
+      "category": "reliability_conflict",
+      "question": "Did vendor_feed or official_doc set SaffronVault 30 days retention?",
+      "gold_type": "value",
+      "answer_text": "SaffronVault retention policy is 30 days.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 157.207
+    },
+    {
+      "id": "test_q118",
+      "world_id": "t3_disputes",
+      "category": "unanswerable_disputed",
+      "question": "What port does TitanBroker use in dev?",
+      "gold_type": "unknown",
+      "answer_text": "TitanBroker uses port 9094 in staging.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 115.366
+    },
+    {
+      "id": "test_q119",
+      "world_id": "t3_disputes",
+      "category": "unanswerable_disputed",
+      "question": "What Python version did OrchidIndex run in February?",
+      "gold_type": "unknown",
+      "answer_text": "Vector Search Squad owns OrchidIndex.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 118.612
+    },
+    {
+      "id": "test_q120",
+      "world_id": "t3_disputes",
+      "category": "out_of_order",
+      "question": "Did old Slack claims override SaffronVault Redis 7.2 backend?",
+      "gold_type": "value",
+      "answer_text": "SaffronVault cache backend is Redis 7.2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 148.658
+    },
+    {
+      "id": "test_q121",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "What port does RegionNorth use now?",
+      "gold_type": "value",
+      "answer_text": "RegionNorth port updated to 4011.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 115.805
+    },
+    {
+      "id": "test_q122",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "What port does RegionSouth use?",
+      "gold_type": "value",
+      "answer_text": "RegionSouth uses port 4002.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 92.853
+    },
+    {
+      "id": "test_q123",
+      "world_id": "t4_near_dup",
+      "category": "time_travel",
+      "question": "What port did RegionNorth use in February?",
+      "gold_type": "value",
+      "answer_text": "RegionNorth uses port 4001.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 118.257
+    },
+    {
+      "id": "test_q124",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "Which TLS version does IngressPrime run?",
+      "gold_type": "value",
+      "answer_text": "IngressPrime uses TLS 1.3.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 122.145
+    },
+    {
+      "id": "test_q125",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "Which TLS version does IngressSpare run?",
+      "gold_type": "value",
+      "answer_text": "IngressSpare uses TLS 1.2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 136.496
+    },
+    {
+      "id": "test_q126",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "What Python version does ShardAlpha run now?",
+      "gold_type": "value",
+      "answer_text": "ShardAlpha upgraded to Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 123.594
+    },
+    {
+      "id": "test_q127",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "What Python version does ShardBeta run?",
+      "gold_type": "value",
+      "answer_text": "ShardBeta runs Python 3.10.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 116.476
+    },
+    {
+      "id": "test_q128",
+      "world_id": "t4_near_dup",
+      "category": "time_travel",
+      "question": "As of March 1, what Python version did ShardAlpha run?",
+      "gold_type": "value",
+      "answer_text": "ShardAlpha runs Python 3.11.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 126.421
+    },
+    {
+      "id": "test_q129",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "Which instance type does NodeOne run?",
+      "gold_type": "value",
+      "answer_text": "NodeOne uses c6i.large instances.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 104.022
+    },
+    {
+      "id": "test_q130",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "Which instance type does NodeTwo run?",
+      "gold_type": "value",
+      "answer_text": "NodeTwo uses c6i.xlarge instances.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 104.312
+    },
+    {
+      "id": "test_q131",
+      "world_id": "t4_near_dup",
+      "category": "simple_update",
+      "question": "What database engine does FalconSearch run right now?",
+      "gold_type": "value",
+      "answer_text": "FalconSearch uses PostgreSQL 15.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 115.605
+    },
+    {
+      "id": "test_q132",
+      "world_id": "t4_near_dup",
+      "category": "time_travel",
+      "question": "In late February, what database engine powered FalconSearch?",
+      "gold_type": "value",
+      "answer_text": "FalconSearch uses PostgreSQL 15.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 113.506
+    },
+    {
+      "id": "test_q133",
+      "world_id": "t4_near_dup",
+      "category": "unit_format_variants",
+      "question": "What timeout is set on OrionLedger in prod?",
+      "gold_type": "value",
+      "answer_text": "OrionLedger timeout is 1200 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 112.862
+    },
+    {
+      "id": "test_q134",
+      "world_id": "t4_near_dup",
+      "category": "unit_format_variants",
+      "question": "Which sources corroborate OrionLedger 1200 seconds prod timeout?",
+      "gold_type": "value",
+      "answer_text": "OrionLedger timeout is 1200 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 128.226
+    },
+    {
+      "id": "test_q135",
+      "world_id": "t4_near_dup",
+      "category": "multi_claim",
+      "question": "What base OS runs on OrionLedger?",
+      "gold_type": "value",
+      "answer_text": "OrionLedger runs on Ubuntu 24.04 and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 103.957
+    },
+    {
+      "id": "test_q136",
+      "world_id": "t4_near_dup",
+      "category": "multi_claim",
+      "question": "What encryption cipher protects OrionLedger?",
+      "gold_type": "value",
+      "answer_text": "OrionLedger runs on Ubuntu 24.04 and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 102.703
+    },
+    {
+      "id": "test_q137",
+      "world_id": "t4_near_dup",
+      "category": "multi_claim",
+      "question": "Which metrics port is exposed by FalconSearch?",
+      "gold_type": "value",
+      "answer_text": "FalconSearch exposes metrics on port 9600 and uses snappy compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 109.564
+    },
+    {
+      "id": "test_q138",
+      "world_id": "t4_near_dup",
+      "category": "multi_claim",
+      "question": "Which compression algorithm is used by FalconSearch?",
+      "gold_type": "value",
+      "answer_text": "FalconSearch exposes metrics on port 9600 and uses snappy compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 117.844
+    },
+    {
+      "id": "test_q139",
+      "world_id": "t4_near_dup",
+      "category": "paraphrased_entities",
+      "question": "What port is configured for the Region North node?",
+      "gold_type": "value",
+      "answer_text": "RegionNorth uses port 4001.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 107.122
+    },
+    {
+      "id": "test_q140",
+      "world_id": "t4_near_dup",
+      "category": "paraphrased_entities",
+      "question": "What database powers the Falcon Search engine?",
+      "gold_type": "value",
+      "answer_text": "FalconSearch uses PostgreSQL 15.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 102.818
+    },
+    {
+      "id": "test_q141",
+      "world_id": "t4_near_dup",
+      "category": "paraphrased_entities",
+      "question": "What OS does the Orion Ledger service run on?",
+      "gold_type": "value",
+      "answer_text": "OrionLedger runs on Ubuntu 24.04 and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 150.689
+    },
+    {
+      "id": "test_q142",
+      "world_id": "t4_near_dup",
+      "category": "paraphrased_entities",
+      "question": "Which TLS standard runs on the Ingress Prime node?",
+      "gold_type": "value",
+      "answer_text": "IngressPrime uses TLS 1.3.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 109.6
+    },
+    {
+      "id": "test_q143",
+      "world_id": "t4_near_dup",
+      "category": "unanswerable_disputed",
+      "question": "What Python version does RegionNorth use?",
+      "gold_type": "unknown",
+      "answer_text": "RegionNorth uses port 4001.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 102.813
+    },
+    {
+      "id": "test_q144",
+      "world_id": "t4_near_dup",
+      "category": "unanswerable_disputed",
+      "question": "What port does ShardAlpha listen on?",
+      "gold_type": "unknown",
+      "answer_text": "ShardAlpha upgraded to Python 3.12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 116.613
+    },
+    {
+      "id": "test_q145",
+      "world_id": "t4_near_dup",
+      "category": "unanswerable_disputed",
+      "question": "Who owns OrionLedger?",
+      "gold_type": "unknown",
+      "answer_text": "OrionLedger runs on Ubuntu 24.04 and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 91.302
+    },
+    {
+      "id": "test_q146",
+      "world_id": "t4_near_dup",
+      "category": "unanswerable_disputed",
+      "question": "What metrics port did FalconSearch expose in February?",
+      "gold_type": "unknown",
+      "answer_text": "FalconSearch uses PostgreSQL 15.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 122.708
+    },
+    {
+      "id": "test_q147",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "Does ShardAlpha run Python 3.12 despite ShardBeta running Python 3.10?",
+      "gold_type": "value",
+      "answer_text": "ShardAlpha upgraded to Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 187.496
+    },
+    {
+      "id": "test_q148",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "Does NodeOne use c6i.large despite NodeTwo using c6i.xlarge?",
+      "gold_type": "value",
+      "answer_text": "NodeOne uses c6i.large instances.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 157.323
+    },
+    {
+      "id": "test_q149",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "Does IngressSpare run TLS 1.2 despite IngressPrime running TLS 1.3?",
+      "gold_type": "value",
+      "answer_text": "IngressSpare uses TLS 1.2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 158.111
+    },
+    {
+      "id": "test_q150",
+      "world_id": "t4_near_dup",
+      "category": "near_duplicate_entities",
+      "question": "Does RegionSouth still run port 4002 despite RegionNorth moving to 4011?",
+      "gold_type": "value",
+      "answer_text": "RegionSouth uses port 4002.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 193.829
+    },
+    {
+      "id": "test_q151",
+      "world_id": "t4_near_dup",
+      "category": "paraphrased_entities",
+      "question": "What encryption protects Orion-Ledger?",
+      "gold_type": "value",
+      "answer_text": "OrionLedger runs on Ubuntu 24.04 and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 93.279
+    },
+    {
+      "id": "test_q152",
+      "world_id": "t4_near_dup",
+      "category": "paraphrased_entities",
+      "question": "Which compression does the Falcon-Search service use?",
+      "gold_type": "value",
+      "answer_text": "FalconSearch exposes metrics on port 9600 and uses snappy compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 110.216
+    },
+    {
+      "id": "test_q153",
+      "world_id": "t4_near_dup",
+      "category": "time_travel",
+      "question": "What Python version did ShardBeta run as of March 15?",
+      "gold_type": "value",
+      "answer_text": "ShardBeta runs Python 3.10.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 154.167
+    },
+    {
+      "id": "test_q154",
+      "world_id": "t4_near_dup",
+      "category": "time_travel",
+      "question": "What base OS did OrionLedger run on March 1?",
+      "gold_type": "value",
+      "answer_text": "OrionLedger runs on Ubuntu 24.04 and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 108.271
+    },
+    {
+      "id": "test_q155",
+      "world_id": "t4_near_dup",
+      "category": "unanswerable_disputed",
+      "question": "What backup window applies to RegionSouth?",
+      "gold_type": "unknown",
+      "answer_text": "RegionSouth uses port 4002.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 97.978
+    },
+    {
+      "id": "test_q156",
+      "world_id": "t4_near_dup",
+      "category": "unanswerable_disputed",
+      "question": "What port does OrionLedger use in staging?",
+      "gold_type": "unknown",
+      "answer_text": "OrionLedger runs on Ubuntu 24.04 and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 96.495
+    },
+    {
+      "id": "test_q157",
+      "world_id": "t4_near_dup",
+      "category": "simple_update",
+      "question": "What is the current metrics port of FalconSearch?",
+      "gold_type": "value",
+      "answer_text": "FalconSearch exposes metrics on port 9600 and uses snappy compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 120.428
+    },
+    {
+      "id": "test_q158",
+      "world_id": "t4_near_dup",
+      "category": "simple_update",
+      "question": "Is RegionNorth currently bound to port 4011?",
+      "gold_type": "value",
+      "answer_text": "RegionNorth port updated to 4011.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 108.801
+    },
+    {
+      "id": "test_q159",
+      "world_id": "t4_near_dup",
+      "category": "paraphrased_entities",
+      "question": "What timeout value is set for the Orion-Ledger service in prod?",
+      "gold_type": "value",
+      "answer_text": "OrionLedger timeout is 1200 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 121.837
+    },
+    {
+      "id": "test_q160",
+      "world_id": "t4_near_dup",
+      "category": "unanswerable_disputed",
+      "question": "What owner maintains IngressPrime?",
+      "gold_type": "unknown",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 102.245
+    },
+    {
+      "id": "test_q161",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Which port is active on TitanBrokerCluster now?",
+      "gold_type": "value",
+      "answer_text": "TitanBrokerCluster port updated to 9102.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 163.051
+    },
+    {
+      "id": "test_q162",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "In January, what port did TitanBrokerCluster use?",
+      "gold_type": "value",
+      "answer_text": "TitanBrokerCluster uses port 9101.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 177.689
+    },
+    {
+      "id": "test_q163",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What Python runtime does AstraAPI use in prod?",
+      "gold_type": "value",
+      "answer_text": "AstraAPI upgraded to Python 3.12 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 185.315
+    },
+    {
+      "id": "test_q164",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What Python runtime did AstraAPI use in prod in February?",
+      "gold_type": "value",
+      "answer_text": "AstraAPI runs Python 3.10 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 195.032
+    },
+    {
+      "id": "test_q165",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What Python runtime does AstraAPI run in staging?",
+      "gold_type": "value",
+      "answer_text": "AstraAPI runs Python 3.11 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 175.58
+    },
+    {
+      "id": "test_q166",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Which PostgreSQL version does NovaStorage run right now?",
+      "gold_type": "value",
+      "answer_text": "NovaStorage migrated to PostgreSQL 16.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 196.624
+    },
+    {
+      "id": "test_q167",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "In February, what database engine ran on NovaStorage?",
+      "gold_type": "value",
+      "answer_text": "NovaStorage uses PostgreSQL 14.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 174.416
+    },
+    {
+      "id": "test_q168",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Is NovaStorage ownership settled or disputed?",
+      "gold_type": "disputed",
+      "answer_text": "Storage Core owns NovaStorage.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 142.839
+    },
+    {
+      "id": "test_q169",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Which TLS standard does EdgeRelayNorth enforce?",
+      "gold_type": "value",
+      "answer_text": "EdgeRelayNorth uses TLS 1.3.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 207.422
+    },
+    {
+      "id": "test_q170",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Which TLS standard does EdgeRelaySouth enforce?",
+      "gold_type": "value",
+      "answer_text": "EdgeRelaySouth uses TLS 1.2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 166.748
+    },
+    {
+      "id": "test_q171",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What timeout is configured for NovaStorage?",
+      "gold_type": "value",
+      "answer_text": "NovaStorage timeout is 1500 seconds.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 132.841
+    },
+    {
+      "id": "test_q172",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Which sources corroborate NovaStorage 1500 seconds timeout?",
+      "gold_type": "value",
+      "answer_text": "NovaStorage timeout is 1500 seconds.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 173.098
+    },
+    {
+      "id": "test_q173",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Which encryption scheme is enabled on AstraAPI?",
+      "gold_type": "value",
+      "answer_text": "AstraAPI enables encryption AES-256 and uses zstd compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 164.51
+    },
+    {
+      "id": "test_q174",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Which compression method does AstraAPI use?",
+      "gold_type": "value",
+      "answer_text": "AstraAPI enables encryption AES-256 and uses zstd compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 177.907
+    },
+    {
+      "id": "test_q175",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port does RelayUnit025 use?",
+      "gold_type": "value",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 137.983
+    },
+    {
+      "id": "test_q176",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port does RelayUnit151 use?",
+      "gold_type": "value",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 137.584
+    },
+    {
+      "id": "test_q177",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port does RelayUnit377 use?",
+      "gold_type": "value",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 153.555
+    },
+    {
+      "id": "test_q178",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port does RelayUnit499 use?",
+      "gold_type": "value",
+      "answer_text": "RelayUnit499 uses port 6499.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 159.505
+    },
+    {
+      "id": "test_q179",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port does RelayUnit212 use?",
+      "gold_type": "value",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 164.517
+    },
+    {
+      "id": "test_q180",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port does RelayUnit404 use?",
+      "gold_type": "value",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 147.292
+    },
+    {
+      "id": "test_q181",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What TLS version does TitanBrokerCluster use?",
+      "gold_type": "unknown",
+      "answer_text": "TitanBrokerCluster uses port 9101.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 179.045
+    },
+    {
+      "id": "test_q182",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What base OS does NovaStorage run on?",
+      "gold_type": "unknown",
+      "answer_text": "NovaStorage uses PostgreSQL 14.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 164.72
+    },
+    {
+      "id": "test_q183",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Who owns AstraAPI right now?",
+      "gold_type": "unknown",
+      "answer_text": "AstraAPI enables encryption AES-256 and uses zstd compression.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 167.453
+    },
+    {
+      "id": "test_q184",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port does EdgeRelayNorth use?",
+      "gold_type": "unknown",
+      "answer_text": "EdgeRelayNorth uses TLS 1.3.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 141.437
+    },
+    {
+      "id": "test_q185",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What encryption protects TitanBrokerCluster?",
+      "gold_type": "unknown",
+      "answer_text": "TitanBrokerCluster uses port 9101.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 157.297
+    },
+    {
+      "id": "test_q186",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port is active on the Titan Broker Cluster?",
+      "gold_type": "value",
+      "answer_text": "TitanBrokerCluster uses port 9101.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 144.701
+    },
+    {
+      "id": "test_q187",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What compression is used on the Astra-API service?",
+      "gold_type": "value",
+      "answer_text": "AstraAPI enables encryption AES-256 and uses zstd compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 182.441
+    },
+    {
+      "id": "test_q188",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Which team owns the Nova Storage service?",
+      "gold_type": "disputed",
+      "answer_text": "Storage Core owns NovaStorage.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 162.875
+    },
+    {
+      "id": "test_q189",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What Python runtime runs on AstraAPI in prod despite Slack rumors?",
+      "gold_type": "value",
+      "answer_text": "AstraAPI runs Python 3.10 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 204.473
+    },
+    {
+      "id": "test_q190",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Does EdgeRelayNorth enforce TLS 1.3 despite EdgeRelaySouth running TLS 1.2?",
+      "gold_type": "value",
+      "answer_text": "EdgeRelayNorth uses TLS 1.3.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 263.589
+    },
+    {
+      "id": "test_q191",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Does EdgeRelaySouth enforce TLS 1.2 despite EdgeRelayNorth running TLS 1.3?",
+      "gold_type": "value",
+      "answer_text": "EdgeRelaySouth uses TLS 1.2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 212.9
+    },
+    {
+      "id": "test_q192",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What timeout applies to NovaStorage (25 minutes / 1500 seconds)?",
+      "gold_type": "value",
+      "answer_text": "NovaStorage timeout is 1500 seconds.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 169.477
+    },
+    {
+      "id": "test_q193",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port does RelayUnit088 use?",
+      "gold_type": "value",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 150.24
+    },
+    {
+      "id": "test_q194",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port does RelayUnit266 use?",
+      "gold_type": "value",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 146.61
+    },
+    {
+      "id": "test_q195",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port does RelayUnit444 use?",
+      "gold_type": "value",
+      "answer_text": "unknown: no matching timestamped context chunk in top-5.",
+      "predicted_status": "unknown",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [],
+      "latency_ms": 154.016
+    },
+    {
+      "id": "test_q196",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What port does RelayUnit007 use?",
+      "gold_type": "value",
+      "answer_text": "RelayUnit007 uses port 6007.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 176.285
+    },
+    {
+      "id": "test_q197",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "What encryption cipher did AstraAPI use before April 1?",
+      "gold_type": "unknown",
+      "answer_text": "AstraAPI upgraded to Python 3.12 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 195.749
+    },
+    {
+      "id": "test_q198",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Did RelayUnit distractor telemetry change NovaStorage database engine?",
+      "gold_type": "value",
+      "answer_text": "RelayUnit107 uses port 6107.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 191.986
+    },
+    {
+      "id": "test_q199",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Which encryption standard does AstraAPI enforce?",
+      "gold_type": "value",
+      "answer_text": "AstraAPI enables encryption AES-256 and uses zstd compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 165.632
+    },
+    {
+      "id": "test_q200",
+      "world_id": "t5_stress_500",
+      "category": "stress_scale",
+      "question": "Has TitanBrokerCluster updated from port 9101 to 9102?",
+      "gold_type": "value",
+      "answer_text": "TitanBrokerCluster port updated to 9102.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 173.927
+    }
+  ]
+}
