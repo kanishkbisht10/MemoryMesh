@@ -78,7 +78,13 @@ class MemoryRetriever:
                 inferred_ctx = "staging"
             elif "prod" in ql or "production" in ql:
                 inferred_ctx = "prod"
-            elif "dev" in ql:
+            elif "archive" in ql:
+                inferred_ctx = "archive"
+            elif "us-east" in ql:
+                inferred_ctx = "us-east"
+            elif "eu-west" in ql:
+                inferred_ctx = "eu-west"
+            elif re.search(r"\bin\s+dev\b", ql):
                 inferred_ctx = "dev"
 
         valid_nodes: list[MemoryNode] = []
@@ -95,10 +101,25 @@ class MemoryRetriever:
             return []
 
         candidates = [(n.id, _memory_to_text(n)) for n in valid_nodes]
-        ranked_scores = self.hybrid_core.rank(query, candidates, mode=mode, pool_size=30)
-
         q_lower = query.lower()
         q_tokens = set(re.findall(r"[a-z0-9_]+", q_lower))
+
+        # Entity-indexed candidate safety net for 500+ node stores:
+        # Ensure valid nodes whose normalized subject explicitly appears in the query
+        # are always evaluated cleanly even if distractors crowd top-30.
+        entity_matched = [
+            n for n in valid_nodes
+            if n.subject.lower() in q_lower
+        ]
+        if len(valid_nodes) > 40 and entity_matched:
+            pool_ids = {n.id for n in entity_matched}
+            extra_cands = [(n.id, _memory_to_text(n)) for n in entity_matched]
+            ranked_scores = self.hybrid_core.rank(query, [(nid, txt) for nid, txt in candidates if nid not in pool_ids] + extra_cands, mode=mode, pool_size=max(30, len(extra_cands) + 20))
+            entity_scores = self.hybrid_core.rank(query, extra_cands, mode=mode, pool_size=len(extra_cands))
+            for eid, sc in entity_scores.items():
+                ranked_scores[eid] = sc
+        else:
+            ranked_scores = self.hybrid_core.rank(query, candidates, mode=mode, pool_size=30)
 
         results: list[RetrievedMemory] = []
         for node in valid_nodes:
