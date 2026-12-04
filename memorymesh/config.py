@@ -38,6 +38,20 @@ ENTITY_QUALIFIER_TOKENS = {
 
 GEMINI_MODEL = "gemini-2.0-flash"
 GROQ_MODEL = "llama-3.1-8b-instant"
+LLM_ROUTER_CACHE_PATH = DATA_DIR / "llm_router_cache.json"
+
+# Free-tier provider quotas & router tuning (check dashboards before large runs)
+LLM_PROVIDER_LIMITS = {
+    "gemini": {"rpm": 14, "rpd": 1400, "model": GEMINI_MODEL},
+    "groq": {"rpm": 28, "rpd": 14000, "model": GROQ_MODEL},
+}
+LLM_MAX_RETRIES = 3
+LLM_RETRY_BASE_SEC = 1.5
+EXTRACTION_BATCH_SIZE = 8
+ENABLE_ENTITY_LLM_ADJUDICATION = True
+ABSTENTION_MIN_CONFIDENCE = 0.25
+BORDERLINE_ENTITY_LOW = 0.72
+BORDERLINE_ENTITY_HIGH = 0.88
 
 # Source reliability weights (0.0 - 1.0)
 SOURCE_RELIABILITY = {
