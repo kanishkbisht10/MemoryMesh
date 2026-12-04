@@ -1,13 +1,28 @@
-"""Configuration constants for MemoryMesh."""
+"""Configuration constants and environment-driven deployment settings for MemoryMesh."""
 
+import os
 from pathlib import Path
+
+
+def env_bool(name: str, default: bool = False) -> bool:
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 ARTIFACTS_DIR = BASE_DIR / "artifacts"
 
-DB_PATH = DATA_DIR / "memorymesh.db"
-CACHE_PATH = DATA_DIR / "extraction_cache.json"
+MODEL_CACHE_DIR = os.getenv("MODEL_CACHE_DIR", "").strip()
+if MODEL_CACHE_DIR:
+    os.environ.setdefault("HF_HOME", MODEL_CACHE_DIR)
+    os.environ.setdefault("SENTENCE_TRANSFORMERS_HOME", MODEL_CACHE_DIR)
+
+DB_PATH = Path(os.getenv("DB_PATH", str(DATA_DIR / "memorymesh.db")))
+DEMO_DB_PATH = Path(os.getenv("DEMO_DB_PATH", str(DATA_DIR / "demo.db")))
+CACHE_PATH = Path(os.getenv("CACHE_PATH", str(DATA_DIR / "extraction_cache.json")))
 SCENARIO_PATH = DATA_DIR / "scenario_messages.json"
 QUESTIONS_PATH = DATA_DIR / "test_questions.json"
 EVAL_RESULTS_PATH = DATA_DIR / "eval_results.json"
@@ -16,6 +31,45 @@ CONSTRAINTS_PATH = DATA_DIR / "constraints.json"
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 NLI_MODEL = "cross-encoder/nli-deberta-v3-base"
 RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+# Deployment & operational flags
+LITE_MODE = env_bool("LITE_MODE", False)
+DEMO_MODE = env_bool("DEMO_MODE", False)
+RATE_LIMIT_RPM = int(os.getenv("RATE_LIMIT_RPM", "60"))
+MAX_REQUEST_BYTES = int(os.getenv("MAX_REQUEST_BYTES", str(1024 * 1024)))
+ALLOWED_ORIGINS = [
+    o.strip()
+    for o in os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,http://127.0.0.1:8000,http://localhost:8000",
+    ).split(",")
+    if o.strip()
+]
+
+
+def get_runtime_settings() -> dict:
+    """Resolve deployment settings dynamically from environment variables."""
+    lite = env_bool("LITE_MODE", LITE_MODE)
+    demo = env_bool("DEMO_MODE", DEMO_MODE)
+    api_key = (os.getenv("API_KEY") or os.getenv("MEMORYMESH_API_KEY") or "").strip()
+    raw_origins = os.getenv("ALLOWED_ORIGINS")
+    origins = (
+        [o.strip() for o in raw_origins.split(",") if o.strip()]
+        if raw_origins is not None
+        else list(ALLOWED_ORIGINS)
+    )
+    return {
+        "lite_mode": lite,
+        "demo_mode": demo,
+        "api_key": api_key,
+        "allowed_origins": origins or ["http://127.0.0.1:8000"],
+        "db_path": Path(os.getenv("DB_PATH", str(DB_PATH))),
+        "demo_db_path": Path(os.getenv("DEMO_DB_PATH", str(DEMO_DB_PATH))),
+        "cache_path": Path(os.getenv("CACHE_PATH", str(CACHE_PATH))),
+        "rate_limit_rpm": int(os.getenv("RATE_LIMIT_RPM", str(RATE_LIMIT_RPM))),
+        "max_request_bytes": int(os.getenv("MAX_REQUEST_BYTES", str(MAX_REQUEST_BYTES))),
+        "model_cache_dir": os.getenv("MODEL_CACHE_DIR", MODEL_CACHE_DIR).strip(),
+    }
 
 # v3 Ablation & Feature Flags
 RETRIEVAL_MODE = "hybrid_rerank"  # vector | bm25 | hybrid | hybrid_rerank
