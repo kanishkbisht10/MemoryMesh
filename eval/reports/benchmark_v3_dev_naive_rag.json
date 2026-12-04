@@ -1,0 +1,3338 @@
+{
+  "dataset": "benchmark_v3",
+  "split": "dev",
+  "system": "naive_rag",
+  "seed": 42,
+  "metrics": {
+    "total_questions": 200,
+    "qa_correct": 84,
+    "qa_accuracy": 0.42,
+    "qa_ci_95": [
+      0.3537,
+      0.4893
+    ],
+    "abstention_total": 29,
+    "abstention_correct": 0,
+    "abstention_accuracy": 0.0,
+    "staleness_count": 66,
+    "staleness_error": 0.33,
+    "retrieval": {
+      "total": 183,
+      "hit@1": 0.459,
+      "hit@3": 0.8142,
+      "hit@5": 0.8962,
+      "mrr": 0.6472
+    },
+    "extraction": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 608
+    },
+    "decision": {
+      "total": 714,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "latency": {
+      "median_ms": 11.25,
+      "p95_ms": 15.53
+    },
+    "by_category": {
+      "simple_update": {
+        "total": 12,
+        "correct": 4,
+        "stale": 8,
+        "accuracy": 0.3333
+      },
+      "multi_update_chain": {
+        "total": 11,
+        "correct": 1,
+        "stale": 8,
+        "accuracy": 0.0909
+      },
+      "paraphrased_entities": {
+        "total": 12,
+        "correct": 7,
+        "stale": 5,
+        "accuracy": 0.5833
+      },
+      "near_duplicate_entities": {
+        "total": 13,
+        "correct": 11,
+        "stale": 2,
+        "accuracy": 0.8462
+      },
+      "context_coexist": {
+        "total": 13,
+        "correct": 12,
+        "stale": 1,
+        "accuracy": 0.9231
+      },
+      "reliability_conflict": {
+        "total": 12,
+        "correct": 5,
+        "stale": 5,
+        "accuracy": 0.4167
+      },
+      "equal_reliability_dispute": {
+        "total": 11,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "out_of_order": {
+        "total": 11,
+        "correct": 3,
+        "stale": 8,
+        "accuracy": 0.2727
+      },
+      "multi_claim": {
+        "total": 14,
+        "correct": 9,
+        "stale": 4,
+        "accuracy": 0.6429
+      },
+      "unit_format_variants": {
+        "total": 13,
+        "correct": 5,
+        "stale": 2,
+        "accuracy": 0.3846
+      },
+      "time_travel": {
+        "total": 14,
+        "correct": 4,
+        "stale": 10,
+        "accuracy": 0.2857
+      },
+      "dependency_constraint": {
+        "total": 13,
+        "correct": 3,
+        "stale": 7,
+        "accuracy": 0.2308
+      },
+      "unanswerable_disputed": {
+        "total": 14,
+        "correct": 0,
+        "stale": 0,
+        "accuracy": 0.0
+      },
+      "distractors": {
+        "total": 12,
+        "correct": 6,
+        "stale": 1,
+        "accuracy": 0.5
+      },
+      "stress_scale": {
+        "total": 25,
+        "correct": 14,
+        "stale": 5,
+        "accuracy": 0.56
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "d1_dev_q01",
+      "world_id": "d1_v2_dev",
+      "category": "simple_update",
+      "question": "What port does OrderQueue use now?",
+      "gold_type": "value",
+      "answer_text": "OrderQueue uses port 5672.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 1480.709
+    },
+    {
+      "id": "d1_dev_q02",
+      "world_id": "d1_v2_dev",
+      "category": "simple_update",
+      "question": "What is CatalogDB backup window now?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB backup window is 02:00 UTC.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.454
+    },
+    {
+      "id": "d1_dev_q03",
+      "world_id": "d1_v2_dev",
+      "category": "simple_update",
+      "question": "What Python version was EdgeProxy using in February after the first upgrade?",
+      "gold_type": "value",
+      "answer_text": "EdgeProxy upgraded to Python 3.11.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 14.408
+    },
+    {
+      "id": "d1_dev_q04",
+      "world_id": "d1_v2_dev",
+      "category": "simple_update",
+      "question": "What port did OrderQueue use in January?",
+      "gold_type": "value",
+      "answer_text": "OrderQueue uses port 5672.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.462
+    },
+    {
+      "id": "d1_dev_q05",
+      "world_id": "d1_v2_dev",
+      "category": "simple_update",
+      "question": "What was CatalogDB backup window in February?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB backup window changed to 04:00 UTC.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.82
+    },
+    {
+      "id": "d1_dev_q06",
+      "world_id": "d1_v2_dev",
+      "category": "multi_update_chain",
+      "question": "What database engine does CatalogDB run now?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB database engine is PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.7
+    },
+    {
+      "id": "d1_dev_q07",
+      "world_id": "d1_v2_dev",
+      "category": "multi_update_chain",
+      "question": "What database engine did CatalogDB run in mid-February?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB database engine is PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.802
+    },
+    {
+      "id": "d1_dev_q08",
+      "world_id": "d1_v2_dev",
+      "category": "multi_update_chain",
+      "question": "What database engine did CatalogDB run in late March?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB database engine is PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.437
+    },
+    {
+      "id": "d1_dev_q09",
+      "world_id": "d1_v2_dev",
+      "category": "multi_update_chain",
+      "question": "How many max workers does EdgeProxy use now?",
+      "gold_type": "value",
+      "answer_text": "EdgeProxy max workers is 8.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.991
+    },
+    {
+      "id": "d1_dev_q10",
+      "world_id": "d1_v2_dev",
+      "category": "multi_update_chain",
+      "question": "How many max workers did EdgeProxy have on March 1?",
+      "gold_type": "value",
+      "answer_text": "EdgeProxy max workers increased to 16.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 11.111
+    },
+    {
+      "id": "d1_dev_q11",
+      "world_id": "d1_v2_dev",
+      "category": "paraphrased_entities",
+      "question": "What signing algorithm does TokenIssuer use now?",
+      "gold_type": "value",
+      "answer_text": "TokenIssuer uses RSA-2048 signing.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 7.817
+    },
+    {
+      "id": "d1_dev_q12",
+      "world_id": "d1_v2_dev",
+      "category": "paraphrased_entities",
+      "question": "What signing algorithm did the tokenissuer service use in February?",
+      "gold_type": "value",
+      "answer_text": "TokenIssuer uses RSA-2048 signing.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.781
+    },
+    {
+      "id": "d1_dev_q13",
+      "world_id": "d1_v2_dev",
+      "category": "paraphrased_entities",
+      "question": "Who owns EdgeProxy now?",
+      "gold_type": "value",
+      "answer_text": "Service owner for the edgeproxy proxy is Checkout Squad.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.287
+    },
+    {
+      "id": "d1_dev_q14",
+      "world_id": "d1_v2_dev",
+      "category": "paraphrased_entities",
+      "question": "Who owned EdgeProxy in February?",
+      "gold_type": "value",
+      "answer_text": "Service owner for the edgeproxy proxy is Checkout Squad.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.541
+    },
+    {
+      "id": "d1_dev_q15",
+      "world_id": "d1_v2_dev",
+      "category": "paraphrased_entities",
+      "question": "What is OrderQueue retention policy now?",
+      "gold_type": "value",
+      "answer_text": "OrderQueue retention updated to 14 days.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 10.609
+    },
+    {
+      "id": "d1_dev_q16",
+      "world_id": "d1_v2_dev",
+      "category": "near_duplicate_entities",
+      "question": "What Python version does ServerEast run now?",
+      "gold_type": "value",
+      "answer_text": "ServerEast runs Python 3.11.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.434
+    },
+    {
+      "id": "d1_dev_q17",
+      "world_id": "d1_v2_dev",
+      "category": "near_duplicate_entities",
+      "question": "What Python version does ServerWest run now?",
+      "gold_type": "value",
+      "answer_text": "ServerWest runs Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.508
+    },
+    {
+      "id": "d1_dev_q18",
+      "world_id": "d1_v2_dev",
+      "category": "near_duplicate_entities",
+      "question": "What is AuthAlpha rate limit now?",
+      "gold_type": "value",
+      "answer_text": "AuthAlpha rate limit updated to 1500 req/s.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 11.932
+    },
+    {
+      "id": "d1_dev_q19",
+      "world_id": "d1_v2_dev",
+      "category": "near_duplicate_entities",
+      "question": "What is AuthBeta rate limit now?",
+      "gold_type": "value",
+      "answer_text": "AuthBeta rate limit is 2500 req/s.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.255
+    },
+    {
+      "id": "d1_dev_q20",
+      "world_id": "d1_v2_dev",
+      "category": "near_duplicate_entities",
+      "question": "What Python version did ServerEast run in March?",
+      "gold_type": "value",
+      "answer_text": "ServerEast runs Python 3.11.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.328
+    },
+    {
+      "id": "d1_dev_q21",
+      "world_id": "d1_v2_dev",
+      "category": "context_coexist",
+      "question": "How many replicas does CatalogDB have in prod?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB replica count is 6 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 13.275
+    },
+    {
+      "id": "d1_dev_q22",
+      "world_id": "d1_v2_dev",
+      "category": "context_coexist",
+      "question": "How many replicas does CatalogDB have in staging?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB replica count is 2 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 13.297
+    },
+    {
+      "id": "d1_dev_q23",
+      "world_id": "d1_v2_dev",
+      "category": "context_coexist",
+      "question": "What TLS version does EdgeProxy enforce in prod?",
+      "gold_type": "value",
+      "answer_text": "EdgeProxy TLS version is TLS 1.3 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 13.239
+    },
+    {
+      "id": "d1_dev_q24",
+      "world_id": "d1_v2_dev",
+      "category": "context_coexist",
+      "question": "What TLS version does EdgeProxy use in staging?",
+      "gold_type": "value",
+      "answer_text": "EdgeProxy TLS version is TLS 1.2 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 13.335
+    },
+    {
+      "id": "d1_dev_q25",
+      "world_id": "d1_v2_dev",
+      "category": "context_coexist",
+      "question": "Which endpoint region does TokenIssuer serve in eu-west?",
+      "gold_type": "value",
+      "answer_text": "TokenIssuer endpoint region is eu-west.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 15.435
+    },
+    {
+      "id": "d1_dev_q26",
+      "world_id": "d1_v2_dev",
+      "category": "reliability_conflict",
+      "question": "What is TokenIssuer token TTL in prod?",
+      "gold_type": "value",
+      "answer_text": "TokenIssuer token TTL is 900 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 8.546
+    },
+    {
+      "id": "d1_dev_q27",
+      "world_id": "d1_v2_dev",
+      "category": "reliability_conflict",
+      "question": "What is OrderQueue shard count in prod?",
+      "gold_type": "value",
+      "answer_text": "Someone mentioned OrderQueue shard count is 4 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "slack_message"
+      ],
+      "latency_ms": 10.447
+    },
+    {
+      "id": "d1_dev_q28",
+      "world_id": "d1_v2_dev",
+      "category": "reliability_conflict",
+      "question": "Is CatalogDB running PostgreSQL 12 or PostgreSQL 16?",
+      "gold_type": "value",
+      "answer_text": "Rumor says CatalogDB still uses PostgreSQL 12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "slack_message"
+      ],
+      "latency_ms": 15.612
+    },
+    {
+      "id": "d1_dev_q29",
+      "world_id": "d1_v2_dev",
+      "category": "reliability_conflict",
+      "question": "What Python version does ServerWest run despite Slack rumors?",
+      "gold_type": "value",
+      "answer_text": "ServerWest runs Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.183
+    },
+    {
+      "id": "d1_dev_q30",
+      "world_id": "d1_v2_dev",
+      "category": "reliability_conflict",
+      "question": "What TLS version does EdgeProxy use in prod?",
+      "gold_type": "value",
+      "answer_text": "EdgeProxy TLS version is TLS 1.3 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.082
+    },
+    {
+      "id": "d1_dev_q31",
+      "world_id": "d1_v2_dev",
+      "category": "equal_reliability_dispute",
+      "question": "Who owns TokenIssuer?",
+      "gold_type": "disputed",
+      "answer_text": "Platform Security owns TokenIssuer.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 9.218
+    },
+    {
+      "id": "d1_dev_q32",
+      "world_id": "d1_v2_dev",
+      "category": "equal_reliability_dispute",
+      "question": "What is OrderQueue SLA tier?",
+      "gold_type": "disputed",
+      "answer_text": "OrderQueue SLA tier is platinum.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 10.432
+    },
+    {
+      "id": "d1_dev_q33",
+      "world_id": "d1_v2_dev",
+      "category": "equal_reliability_dispute",
+      "question": "What is AuthBeta failover mode?",
+      "gold_type": "disputed",
+      "answer_text": "AuthBeta failover mode is active-active.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "meeting_notes"
+      ],
+      "latency_ms": 11.351
+    },
+    {
+      "id": "d1_dev_q34",
+      "world_id": "d1_v2_dev",
+      "category": "equal_reliability_dispute",
+      "question": "Is TokenIssuer ownership settled or disputed?",
+      "gold_type": "disputed",
+      "answer_text": "Platform Security owns TokenIssuer.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 11.711
+    },
+    {
+      "id": "d1_dev_q35",
+      "world_id": "d1_v2_dev",
+      "category": "equal_reliability_dispute",
+      "question": "Is OrderQueue SLA tier currently disputed?",
+      "gold_type": "disputed",
+      "answer_text": "OrderQueue SLA tier is platinum.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 10.142
+    },
+    {
+      "id": "d1_dev_q36",
+      "world_id": "d1_v2_dev",
+      "category": "out_of_order",
+      "question": "What cache backend does EdgeProxy use now?",
+      "gold_type": "value",
+      "answer_text": "EdgeProxy cache backend is Redis 7.2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.036
+    },
+    {
+      "id": "d1_dev_q37",
+      "world_id": "d1_v2_dev",
+      "category": "out_of_order",
+      "question": "Does EdgeProxy use Memcached?",
+      "gold_type": "value",
+      "answer_text": "Old export says EdgeProxy cache backend is Memcached.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "slack_message"
+      ],
+      "latency_ms": 11.052
+    },
+    {
+      "id": "d1_dev_q38",
+      "world_id": "d1_v2_dev",
+      "category": "out_of_order",
+      "question": "What is CatalogDB backup window after ignoring late Slack exports?",
+      "gold_type": "value",
+      "answer_text": "Late Slack log claims CatalogDB backup window was 01:00 UTC.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "slack_message"
+      ],
+      "latency_ms": 10.649
+    },
+    {
+      "id": "d1_dev_q39",
+      "world_id": "d1_v2_dev",
+      "category": "out_of_order",
+      "question": "What port does OrderQueue use after late exports?",
+      "gold_type": "value",
+      "answer_text": "Delayed export says OrderQueue port was 5670.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "slack_rumor"
+      ],
+      "latency_ms": 11.661
+    },
+    {
+      "id": "d1_dev_q40",
+      "world_id": "d1_v2_dev",
+      "category": "out_of_order",
+      "question": "What Python version does EdgeProxy use after ignoring stale threads?",
+      "gold_type": "value",
+      "answer_text": "EdgeProxy uses Python 3.10.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.454
+    },
+    {
+      "id": "d1_dev_q41",
+      "world_id": "d1_v2_dev",
+      "category": "multi_claim",
+      "question": "What metrics port does ServerWest use now?",
+      "gold_type": "value",
+      "answer_text": "ServerWest runs on Ubuntu 24.04 and exposes metrics on port 9100.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.102
+    },
+    {
+      "id": "d1_dev_q42",
+      "world_id": "d1_v2_dev",
+      "category": "multi_claim",
+      "question": "What instance type does AuthAlpha use in prod?",
+      "gold_type": "value",
+      "answer_text": "AuthAlpha uses c6i.xlarge instances with timeout 45s in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 11.602
+    },
+    {
+      "id": "d1_dev_q43",
+      "world_id": "d1_v2_dev",
+      "category": "multi_claim",
+      "question": "What timeout does AuthAlpha use in prod?",
+      "gold_type": "value",
+      "answer_text": "AuthAlpha uses c6i.xlarge instances with timeout 45s in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 11.218
+    },
+    {
+      "id": "d1_dev_q44",
+      "world_id": "d1_v2_dev",
+      "category": "multi_claim",
+      "question": "What compression codec does CatalogDB use?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB uses Zstandard compression and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.755
+    },
+    {
+      "id": "d1_dev_q45",
+      "world_id": "d1_v2_dev",
+      "category": "multi_claim",
+      "question": "What encryption standard does CatalogDB enable?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB uses Zstandard compression and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.236
+    },
+    {
+      "id": "d1_dev_q46",
+      "world_id": "d1_v2_dev",
+      "category": "unit_format_variants",
+      "question": "Is TokenIssuer token TTL in prod 15 minutes (900 seconds)?",
+      "gold_type": "value",
+      "answer_text": "TokenIssuer token TTL is 15 minutes in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 14.507
+    },
+    {
+      "id": "d1_dev_q47",
+      "world_id": "d1_v2_dev",
+      "category": "unit_format_variants",
+      "question": "What is CatalogDB snapshot retention?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB snapshot retention is 1 month.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 9.724
+    },
+    {
+      "id": "d1_dev_q48",
+      "world_id": "d1_v2_dev",
+      "category": "unit_format_variants",
+      "question": "What Python version does EdgeProxy run now?",
+      "gold_type": "value",
+      "answer_text": "EdgeProxy uses Python 3.10.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.069
+    },
+    {
+      "id": "d1_dev_q49",
+      "world_id": "d1_v2_dev",
+      "category": "unit_format_variants",
+      "question": "What is OrderQueue healthcheck interval?",
+      "gold_type": "value",
+      "answer_text": "OrderQueue healthcheck interval is 1 minute.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 13.781
+    },
+    {
+      "id": "d1_dev_q50",
+      "world_id": "d1_v2_dev",
+      "category": "unit_format_variants",
+      "question": "What was CatalogDB snapshot retention in late March?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB snapshot retention is 1 month.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 14.216
+    },
+    {
+      "id": "d1_dev_q51",
+      "world_id": "d1_v2_dev",
+      "category": "time_travel",
+      "question": "What was TokenIssuer rate quota in February?",
+      "gold_type": "value",
+      "answer_text": "TokenIssuer rate quota raised to 1200 req/min.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.124
+    },
+    {
+      "id": "d1_dev_q52",
+      "world_id": "d1_v2_dev",
+      "category": "time_travel",
+      "question": "What was TokenIssuer rate quota in April?",
+      "gold_type": "value",
+      "answer_text": "TokenIssuer rate quota increased to 500 req/min.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 11.322
+    },
+    {
+      "id": "d1_dev_q53",
+      "world_id": "d1_v2_dev",
+      "category": "time_travel",
+      "question": "What is TokenIssuer rate quota now?",
+      "gold_type": "value",
+      "answer_text": "TokenIssuer rate quota is 200 req/min.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.306
+    },
+    {
+      "id": "d1_dev_q54",
+      "world_id": "d1_v2_dev",
+      "category": "time_travel",
+      "question": "What was AuthBeta memory limit in March?",
+      "gold_type": "value",
+      "answer_text": "AuthBeta memory limit upgraded to 16 GB.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 9.595
+    },
+    {
+      "id": "d1_dev_q55",
+      "world_id": "d1_v2_dev",
+      "category": "time_travel",
+      "question": "What is AuthBeta memory limit now?",
+      "gold_type": "value",
+      "answer_text": "AuthBeta memory limit is 4 GB.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.119
+    },
+    {
+      "id": "d1_dev_q56",
+      "world_id": "d1_v2_dev",
+      "category": "dependency_constraint",
+      "question": "What Python version does TokenIssuer support now?",
+      "gold_type": "value",
+      "answer_text": "TokenIssuer supports up to Python 3.11.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.22
+    },
+    {
+      "id": "d1_dev_q57",
+      "world_id": "d1_v2_dev",
+      "category": "dependency_constraint",
+      "question": "What Python version did TokenIssuer support in March?",
+      "gold_type": "value",
+      "answer_text": "TokenIssuer upgraded supported Python to Python 3.12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 8.877
+    },
+    {
+      "id": "d1_dev_q58",
+      "world_id": "d1_v2_dev",
+      "category": "dependency_constraint",
+      "question": "Which dependent memories need review after CatalogDB and EdgeProxy upgrades?",
+      "gold_type": "value",
+      "answer_text": "Historical doc notes EdgeProxy cache backend was Redis 6.2 in January.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.619
+    },
+    {
+      "id": "d1_dev_q59",
+      "world_id": "d1_v2_dev",
+      "category": "dependency_constraint",
+      "question": "What is ServerEast base image now?",
+      "gold_type": "value",
+      "answer_text": "ServerEast base image is python:3.11-slim.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 11.303
+    },
+    {
+      "id": "d1_dev_q60",
+      "world_id": "d1_v2_dev",
+      "category": "dependency_constraint",
+      "question": "What was ServerEast base image in March?",
+      "gold_type": "value",
+      "answer_text": "ServerEast base image is python:3.11-slim.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 11.171
+    },
+    {
+      "id": "d1_dev_q61",
+      "world_id": "d1_v2_dev",
+      "category": "unanswerable_disputed",
+      "question": "What GPU model does CatalogDB use for training?",
+      "gold_type": "unknown",
+      "answer_text": "CatalogDB database engine is PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.453
+    },
+    {
+      "id": "d1_dev_q62",
+      "world_id": "d1_v2_dev",
+      "category": "unanswerable_disputed",
+      "question": "What is the Slack webhook secret for EdgeProxy?",
+      "gold_type": "unknown",
+      "answer_text": "Service owner for the edgeproxy proxy is Checkout Squad.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.691
+    },
+    {
+      "id": "d1_dev_q63",
+      "world_id": "d1_v2_dev",
+      "category": "unanswerable_disputed",
+      "question": "Which Kubernetes namespace hosts AuthAlpha in dev?",
+      "gold_type": "unknown",
+      "answer_text": "AuthAlpha uses c6i.xlarge instances with timeout 45s in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 12.677
+    },
+    {
+      "id": "d1_dev_q64",
+      "world_id": "d1_v2_dev",
+      "category": "unanswerable_disputed",
+      "question": "What is CatalogDB audit log retention?",
+      "gold_type": "disputed",
+      "answer_text": "CatalogDB audit log retention is 90 days.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 10.368
+    },
+    {
+      "id": "d1_dev_q65",
+      "world_id": "d1_v2_dev",
+      "category": "unanswerable_disputed",
+      "question": "What was EdgeProxy cache backend before January 10?",
+      "gold_type": "unknown",
+      "answer_text": "Historical doc notes EdgeProxy cache backend was Redis 6.2 in January.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.546
+    },
+    {
+      "id": "d1_dev_q66",
+      "world_id": "d1_v2_dev",
+      "category": "distractors",
+      "question": "What Python version does EdgeProxy run now despite StagingSandbox running 3.9?",
+      "gold_type": "value",
+      "answer_text": "EdgeProxy runs Python v3.12.0.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 9.806
+    },
+    {
+      "id": "d1_dev_q67",
+      "world_id": "d1_v2_dev",
+      "category": "distractors",
+      "question": "What database engine does CatalogDB run now despite LegacyArchiver running PostgreSQL 11?",
+      "gold_type": "value",
+      "answer_text": "CatalogDB database engine is PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 13.848
+    },
+    {
+      "id": "d1_dev_q68",
+      "world_id": "d1_v2_dev",
+      "category": "distractors",
+      "question": "What Python version does StagingSandbox run?",
+      "gold_type": "value",
+      "answer_text": "StagingSandbox runs Python 3.9 for legacy tests.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.557
+    },
+    {
+      "id": "d1_dev_q69",
+      "world_id": "d1_v2_dev",
+      "category": "distractors",
+      "question": "What database engine does LegacyArchiver use in archive?",
+      "gold_type": "value",
+      "answer_text": "LegacyArchiver uses PostgreSQL 11 in archive.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.349
+    },
+    {
+      "id": "d1_dev_q70",
+      "world_id": "d1_v2_dev",
+      "category": "distractors",
+      "question": "Is OrderQueue dead-letter queue enabled?",
+      "gold_type": "value",
+      "answer_text": "OrderQueue dead-letter queue is enabled.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.362
+    },
+    {
+      "id": "d2_test_q01",
+      "world_id": "d2_v2_burned_test",
+      "category": "simple_update",
+      "question": "What port does EventBus use now?",
+      "gold_type": "value",
+      "answer_text": "EventBus uses port 5672.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 990.982
+    },
+    {
+      "id": "d2_test_q02",
+      "world_id": "d2_v2_burned_test",
+      "category": "simple_update",
+      "question": "What is LedgerDB backup window now?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB backup window is 02:00 UTC.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.21
+    },
+    {
+      "id": "d2_test_q03",
+      "world_id": "d2_v2_burned_test",
+      "category": "simple_update",
+      "question": "What Python version was StreamBroker using in February after the first upgrade?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker upgraded to Python 3.11.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 14.181
+    },
+    {
+      "id": "d2_test_q04",
+      "world_id": "d2_v2_burned_test",
+      "category": "simple_update",
+      "question": "What port did EventBus use in January?",
+      "gold_type": "value",
+      "answer_text": "EventBus uses port 5672.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.831
+    },
+    {
+      "id": "d2_test_q05",
+      "world_id": "d2_v2_burned_test",
+      "category": "simple_update",
+      "question": "What was LedgerDB backup window in February?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB backup window changed to 04:00 UTC.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.33
+    },
+    {
+      "id": "d2_test_q06",
+      "world_id": "d2_v2_burned_test",
+      "category": "multi_update_chain",
+      "question": "What database engine does LedgerDB run now?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB database engine is PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 8.268
+    },
+    {
+      "id": "d2_test_q07",
+      "world_id": "d2_v2_burned_test",
+      "category": "multi_update_chain",
+      "question": "What database engine did LedgerDB run in mid-February?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB database engine is PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.085
+    },
+    {
+      "id": "d2_test_q08",
+      "world_id": "d2_v2_burned_test",
+      "category": "multi_update_chain",
+      "question": "What database engine did LedgerDB run in late March?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB database engine is PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.41
+    },
+    {
+      "id": "d2_test_q09",
+      "world_id": "d2_v2_burned_test",
+      "category": "multi_update_chain",
+      "question": "How many max workers does StreamBroker use now?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker max workers is 8.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.56
+    },
+    {
+      "id": "d2_test_q10",
+      "world_id": "d2_v2_burned_test",
+      "category": "multi_update_chain",
+      "question": "How many max workers did StreamBroker have on March 1?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker max workers is 8.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.818
+    },
+    {
+      "id": "d2_test_q11",
+      "world_id": "d2_v2_burned_test",
+      "category": "paraphrased_entities",
+      "question": "What signing algorithm does VaultSigner use now?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner uses RSA-2048 signing.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.166
+    },
+    {
+      "id": "d2_test_q12",
+      "world_id": "d2_v2_burned_test",
+      "category": "paraphrased_entities",
+      "question": "What signing algorithm did the vaultsigner service use in February?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner uses RSA-2048 signing.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.387
+    },
+    {
+      "id": "d2_test_q13",
+      "world_id": "d2_v2_burned_test",
+      "category": "paraphrased_entities",
+      "question": "Who owns StreamBroker now?",
+      "gold_type": "value",
+      "answer_text": "Data Mesh owns StreamBroker.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 11.591
+    },
+    {
+      "id": "d2_test_q14",
+      "world_id": "d2_v2_burned_test",
+      "category": "paraphrased_entities",
+      "question": "Who owned StreamBroker in February?",
+      "gold_type": "value",
+      "answer_text": "Data Mesh owns StreamBroker.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 11.154
+    },
+    {
+      "id": "d2_test_q15",
+      "world_id": "d2_v2_burned_test",
+      "category": "paraphrased_entities",
+      "question": "What is EventBus retention policy now?",
+      "gold_type": "value",
+      "answer_text": "EventBus retention updated to 14 days.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 10.466
+    },
+    {
+      "id": "d2_test_q16",
+      "world_id": "d2_v2_burned_test",
+      "category": "near_duplicate_entities",
+      "question": "What Python version does CacheNorth run now?",
+      "gold_type": "value",
+      "answer_text": "CacheNorth runs Python 3.11.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.546
+    },
+    {
+      "id": "d2_test_q17",
+      "world_id": "d2_v2_burned_test",
+      "category": "near_duplicate_entities",
+      "question": "What Python version does CacheSouth run now?",
+      "gold_type": "value",
+      "answer_text": "CacheSouth runs Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.881
+    },
+    {
+      "id": "d2_test_q18",
+      "world_id": "d2_v2_burned_test",
+      "category": "near_duplicate_entities",
+      "question": "What is GatewayPrime rate limit now?",
+      "gold_type": "value",
+      "answer_text": "GatewayPrime rate limit updated to 1500 req/s.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 10.606
+    },
+    {
+      "id": "d2_test_q19",
+      "world_id": "d2_v2_burned_test",
+      "category": "near_duplicate_entities",
+      "question": "What is GatewaySpare rate limit now?",
+      "gold_type": "value",
+      "answer_text": "GatewaySpare rate limit is 2500 req/s.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.838
+    },
+    {
+      "id": "d2_test_q20",
+      "world_id": "d2_v2_burned_test",
+      "category": "near_duplicate_entities",
+      "question": "What Python version did CacheNorth run in March?",
+      "gold_type": "value",
+      "answer_text": "CacheNorth runs Python 3.11.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.987
+    },
+    {
+      "id": "d2_test_q21",
+      "world_id": "d2_v2_burned_test",
+      "category": "context_coexist",
+      "question": "How many replicas does LedgerDB have in prod?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB replica count is 6 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.954
+    },
+    {
+      "id": "d2_test_q22",
+      "world_id": "d2_v2_burned_test",
+      "category": "context_coexist",
+      "question": "How many replicas does LedgerDB have in staging?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB replica count is 2 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 11.67
+    },
+    {
+      "id": "d2_test_q23",
+      "world_id": "d2_v2_burned_test",
+      "category": "context_coexist",
+      "question": "What TLS version does StreamBroker enforce in prod?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker TLS version is TLS 1.3 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.874
+    },
+    {
+      "id": "d2_test_q24",
+      "world_id": "d2_v2_burned_test",
+      "category": "context_coexist",
+      "question": "What TLS version does StreamBroker use in staging?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker TLS version is TLS 1.2 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 11.84
+    },
+    {
+      "id": "d2_test_q25",
+      "world_id": "d2_v2_burned_test",
+      "category": "context_coexist",
+      "question": "Which endpoint region does VaultSigner serve in eu-west?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner endpoint region is eu-west.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 13.512
+    },
+    {
+      "id": "d2_test_q26",
+      "world_id": "d2_v2_burned_test",
+      "category": "reliability_conflict",
+      "question": "What is VaultSigner token TTL in prod?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner token TTL is 900 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 11.722
+    },
+    {
+      "id": "d2_test_q27",
+      "world_id": "d2_v2_burned_test",
+      "category": "reliability_conflict",
+      "question": "What is EventBus shard count in prod?",
+      "gold_type": "value",
+      "answer_text": "Someone mentioned EventBus shard count is 4 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "slack_message"
+      ],
+      "latency_ms": 11.394
+    },
+    {
+      "id": "d2_test_q28",
+      "world_id": "d2_v2_burned_test",
+      "category": "reliability_conflict",
+      "question": "Is LedgerDB running PostgreSQL 12 or PostgreSQL 16?",
+      "gold_type": "value",
+      "answer_text": "Rumor says LedgerDB still uses PostgreSQL 12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "slack_message"
+      ],
+      "latency_ms": 13.811
+    },
+    {
+      "id": "d2_test_q29",
+      "world_id": "d2_v2_burned_test",
+      "category": "reliability_conflict",
+      "question": "What Python version does CacheSouth run despite Slack rumors?",
+      "gold_type": "value",
+      "answer_text": "CacheSouth runs Python 3.12.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.768
+    },
+    {
+      "id": "d2_test_q30",
+      "world_id": "d2_v2_burned_test",
+      "category": "reliability_conflict",
+      "question": "What TLS version does StreamBroker use in prod?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker TLS version is TLS 1.3 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.226
+    },
+    {
+      "id": "d2_test_q31",
+      "world_id": "d2_v2_burned_test",
+      "category": "equal_reliability_dispute",
+      "question": "Who owns VaultSigner?",
+      "gold_type": "disputed",
+      "answer_text": "Identity Ops owns VaultSigner.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 10.433
+    },
+    {
+      "id": "d2_test_q32",
+      "world_id": "d2_v2_burned_test",
+      "category": "equal_reliability_dispute",
+      "question": "What is EventBus SLA tier?",
+      "gold_type": "disputed",
+      "answer_text": "EventBus SLA tier is platinum.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 10.029
+    },
+    {
+      "id": "d2_test_q33",
+      "world_id": "d2_v2_burned_test",
+      "category": "equal_reliability_dispute",
+      "question": "What is GatewaySpare failover mode?",
+      "gold_type": "disputed",
+      "answer_text": "GatewaySpare failover mode is active-active.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "meeting_notes"
+      ],
+      "latency_ms": 11.4
+    },
+    {
+      "id": "d2_test_q34",
+      "world_id": "d2_v2_burned_test",
+      "category": "equal_reliability_dispute",
+      "question": "Is VaultSigner ownership settled or disputed?",
+      "gold_type": "disputed",
+      "answer_text": "Identity Ops owns VaultSigner.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 10.626
+    },
+    {
+      "id": "d2_test_q35",
+      "world_id": "d2_v2_burned_test",
+      "category": "equal_reliability_dispute",
+      "question": "Is EventBus SLA tier currently disputed?",
+      "gold_type": "disputed",
+      "answer_text": "EventBus SLA tier is platinum.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "jira_ticket"
+      ],
+      "latency_ms": 10.241
+    },
+    {
+      "id": "d2_test_q36",
+      "world_id": "d2_v2_burned_test",
+      "category": "out_of_order",
+      "question": "What cache backend does StreamBroker use now?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker cache backend is Redis 7.2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.25
+    },
+    {
+      "id": "d2_test_q37",
+      "world_id": "d2_v2_burned_test",
+      "category": "out_of_order",
+      "question": "Does StreamBroker use Memcached?",
+      "gold_type": "value",
+      "answer_text": "Old export says StreamBroker cache backend is Memcached.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "slack_message"
+      ],
+      "latency_ms": 10.18
+    },
+    {
+      "id": "d2_test_q38",
+      "world_id": "d2_v2_burned_test",
+      "category": "out_of_order",
+      "question": "What is LedgerDB backup window after ignoring late Slack exports?",
+      "gold_type": "value",
+      "answer_text": "Late Slack log claims LedgerDB backup window was 01:00 UTC.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "slack_message"
+      ],
+      "latency_ms": 11.384
+    },
+    {
+      "id": "d2_test_q39",
+      "world_id": "d2_v2_burned_test",
+      "category": "out_of_order",
+      "question": "What port does EventBus use after late exports?",
+      "gold_type": "value",
+      "answer_text": "Delayed export says EventBus port was 5670.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "slack_rumor"
+      ],
+      "latency_ms": 11.219
+    },
+    {
+      "id": "d2_test_q40",
+      "world_id": "d2_v2_burned_test",
+      "category": "out_of_order",
+      "question": "What Python version does StreamBroker use after ignoring stale threads?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker uses Python 3.10.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.35
+    },
+    {
+      "id": "d2_test_q41",
+      "world_id": "d2_v2_burned_test",
+      "category": "multi_claim",
+      "question": "What metrics port does CacheSouth use now?",
+      "gold_type": "value",
+      "answer_text": "CacheSouth runs on Ubuntu 24.04 and exposes metrics on port 9100.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 14.235
+    },
+    {
+      "id": "d2_test_q42",
+      "world_id": "d2_v2_burned_test",
+      "category": "multi_claim",
+      "question": "What instance type does GatewayPrime use in prod?",
+      "gold_type": "value",
+      "answer_text": "GatewayPrime uses m6i.large instances with timeout 30s in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 12.08
+    },
+    {
+      "id": "d2_test_q43",
+      "world_id": "d2_v2_burned_test",
+      "category": "multi_claim",
+      "question": "What timeout does GatewayPrime use in prod?",
+      "gold_type": "value",
+      "answer_text": "GatewayPrime uses c6i.xlarge instances with timeout 45s in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 10.679
+    },
+    {
+      "id": "d2_test_q44",
+      "world_id": "d2_v2_burned_test",
+      "category": "multi_claim",
+      "question": "What compression codec does LedgerDB use?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB uses Zstandard compression and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.175
+    },
+    {
+      "id": "d2_test_q45",
+      "world_id": "d2_v2_burned_test",
+      "category": "multi_claim",
+      "question": "What encryption standard does LedgerDB enable?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB uses Zstandard compression and enables encryption AES-256.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.661
+    },
+    {
+      "id": "d2_test_q46",
+      "world_id": "d2_v2_burned_test",
+      "category": "unit_format_variants",
+      "question": "Is VaultSigner token TTL in prod 15 minutes (900 seconds)?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner token TTL is 15 minutes in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 14.261
+    },
+    {
+      "id": "d2_test_q47",
+      "world_id": "d2_v2_burned_test",
+      "category": "unit_format_variants",
+      "question": "What is LedgerDB snapshot retention?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB snapshot retention is 1 month.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 10.085
+    },
+    {
+      "id": "d2_test_q48",
+      "world_id": "d2_v2_burned_test",
+      "category": "unit_format_variants",
+      "question": "What Python version does StreamBroker run now?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker uses Python 3.10.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.022
+    },
+    {
+      "id": "d2_test_q49",
+      "world_id": "d2_v2_burned_test",
+      "category": "unit_format_variants",
+      "question": "What is EventBus healthcheck interval?",
+      "gold_type": "value",
+      "answer_text": "EventBus healthcheck interval is 1 minute.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 11.373
+    },
+    {
+      "id": "d2_test_q50",
+      "world_id": "d2_v2_burned_test",
+      "category": "unit_format_variants",
+      "question": "What was LedgerDB snapshot retention in late March?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB snapshot retention is 1 month.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 10.596
+    },
+    {
+      "id": "d2_test_q51",
+      "world_id": "d2_v2_burned_test",
+      "category": "time_travel",
+      "question": "What was VaultSigner rate quota in February?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner rate quota raised to 1200 req/min.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.52
+    },
+    {
+      "id": "d2_test_q52",
+      "world_id": "d2_v2_burned_test",
+      "category": "time_travel",
+      "question": "What was VaultSigner rate quota in April?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner rate quota raised to 1200 req/min.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.245
+    },
+    {
+      "id": "d2_test_q53",
+      "world_id": "d2_v2_burned_test",
+      "category": "time_travel",
+      "question": "What is VaultSigner rate quota now?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner rate quota is 200 req/min.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.314
+    },
+    {
+      "id": "d2_test_q54",
+      "world_id": "d2_v2_burned_test",
+      "category": "time_travel",
+      "question": "What was GatewaySpare memory limit in March?",
+      "gold_type": "value",
+      "answer_text": "GatewaySpare memory limit upgraded to 16 GB.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 11.054
+    },
+    {
+      "id": "d2_test_q55",
+      "world_id": "d2_v2_burned_test",
+      "category": "time_travel",
+      "question": "What is GatewaySpare memory limit now?",
+      "gold_type": "value",
+      "answer_text": "GatewaySpare memory limit is 4 GB.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.28
+    },
+    {
+      "id": "d2_test_q56",
+      "world_id": "d2_v2_burned_test",
+      "category": "dependency_constraint",
+      "question": "What Python version does VaultSigner support now?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner supports up to Python 3.11.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.073
+    },
+    {
+      "id": "d2_test_q57",
+      "world_id": "d2_v2_burned_test",
+      "category": "dependency_constraint",
+      "question": "What Python version did VaultSigner support in March?",
+      "gold_type": "value",
+      "answer_text": "VaultSigner supports up to Python 3.11.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 13.327
+    },
+    {
+      "id": "d2_test_q58",
+      "world_id": "d2_v2_burned_test",
+      "category": "dependency_constraint",
+      "question": "Which dependent memories need review after LedgerDB and StreamBroker upgrades?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB snapshot retention is 1 month.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 15.283
+    },
+    {
+      "id": "d2_test_q59",
+      "world_id": "d2_v2_burned_test",
+      "category": "dependency_constraint",
+      "question": "What is CacheNorth base image now?",
+      "gold_type": "value",
+      "answer_text": "CacheNorth base image is python:3.11-slim.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 12.028
+    },
+    {
+      "id": "d2_test_q60",
+      "world_id": "d2_v2_burned_test",
+      "category": "dependency_constraint",
+      "question": "What was CacheNorth base image in March?",
+      "gold_type": "value",
+      "answer_text": "CacheNorth base image updated to python:3.13-slim.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 8.973
+    },
+    {
+      "id": "d2_test_q61",
+      "world_id": "d2_v2_burned_test",
+      "category": "unanswerable_disputed",
+      "question": "What GPU model does LedgerDB use for training?",
+      "gold_type": "unknown",
+      "answer_text": "LedgerDB database engine is PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.535
+    },
+    {
+      "id": "d2_test_q62",
+      "world_id": "d2_v2_burned_test",
+      "category": "unanswerable_disputed",
+      "question": "What is the Slack webhook secret for StreamBroker?",
+      "gold_type": "unknown",
+      "answer_text": "Service owner for the streambroker proxy is Payments Core.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.141
+    },
+    {
+      "id": "d2_test_q63",
+      "world_id": "d2_v2_burned_test",
+      "category": "unanswerable_disputed",
+      "question": "Which Kubernetes namespace hosts GatewayPrime in dev?",
+      "gold_type": "unknown",
+      "answer_text": "GatewayPrime uses c6i.xlarge instances with timeout 45s in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 13.072
+    },
+    {
+      "id": "d2_test_q64",
+      "world_id": "d2_v2_burned_test",
+      "category": "unanswerable_disputed",
+      "question": "What is LedgerDB audit log retention?",
+      "gold_type": "disputed",
+      "answer_text": "LedgerDB audit log retention is 90 days.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 9.908
+    },
+    {
+      "id": "d2_test_q65",
+      "world_id": "d2_v2_burned_test",
+      "category": "unanswerable_disputed",
+      "question": "What was StreamBroker cache backend before January 10?",
+      "gold_type": "unknown",
+      "answer_text": "Historical doc notes StreamBroker cache backend was Redis 6.2 in January.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.218
+    },
+    {
+      "id": "d2_test_q66",
+      "world_id": "d2_v2_burned_test",
+      "category": "distractors",
+      "question": "What Python version does StreamBroker run now despite ArchiveSandbox running 3.9?",
+      "gold_type": "value",
+      "answer_text": "StreamBroker uses Python 3.10.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 14.887
+    },
+    {
+      "id": "d2_test_q67",
+      "world_id": "d2_v2_burned_test",
+      "category": "distractors",
+      "question": "What database engine does LedgerDB run now despite LegacyVault running PostgreSQL 11?",
+      "gold_type": "value",
+      "answer_text": "LedgerDB database engine is PostgreSQL 13.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 16.972
+    },
+    {
+      "id": "d2_test_q68",
+      "world_id": "d2_v2_burned_test",
+      "category": "distractors",
+      "question": "What Python version does ArchiveSandbox run?",
+      "gold_type": "value",
+      "answer_text": "ArchiveSandbox runs Python 3.9 for legacy tests.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.552
+    },
+    {
+      "id": "d2_test_q69",
+      "world_id": "d2_v2_burned_test",
+      "category": "distractors",
+      "question": "What database engine does LegacyVault use in archive?",
+      "gold_type": "value",
+      "answer_text": "LegacyVault uses PostgreSQL 11 in archive.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.927
+    },
+    {
+      "id": "d2_test_q70",
+      "world_id": "d2_v2_burned_test",
+      "category": "distractors",
+      "question": "Is EventBus dead-letter queue enabled?",
+      "gold_type": "value",
+      "answer_text": "EventBus dead-letter queue is enabled.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.418
+    },
+    {
+      "id": "dev_q141",
+      "world_id": "d3_ext",
+      "category": "simple_update",
+      "question": "What Python version does BorealProxy run now?",
+      "gold_type": "value",
+      "answer_text": "BorealProxy uses Python 3.10.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 283.424
+    },
+    {
+      "id": "dev_q142",
+      "world_id": "d3_ext",
+      "category": "time_travel",
+      "question": "Which Python runtime was BorealProxy using on January 20?",
+      "gold_type": "value",
+      "answer_text": "BorealProxy uses Python 3.10.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 13.758
+    },
+    {
+      "id": "dev_q143",
+      "world_id": "d3_ext",
+      "category": "multi_update_chain",
+      "question": "What database engine is SpruceDB currently on?",
+      "gold_type": "value",
+      "answer_text": "SpruceDB runs PostgreSQL 14.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.707
+    },
+    {
+      "id": "dev_q144",
+      "world_id": "d3_ext",
+      "category": "time_travel",
+      "question": "What database engine did SpruceDB run in early March?",
+      "gold_type": "value",
+      "answer_text": "SpruceDB runs PostgreSQL 14.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.496
+    },
+    {
+      "id": "dev_q145",
+      "world_id": "d3_ext",
+      "category": "context_coexist",
+      "question": "What Python version does CobaltAPI run in prod?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI runs Python 3.11 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.751
+    },
+    {
+      "id": "dev_q146",
+      "world_id": "d3_ext",
+      "category": "context_coexist",
+      "question": "What Python version does CobaltAPI run in staging?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI runs Python 3.12 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.324
+    },
+    {
+      "id": "dev_q147",
+      "world_id": "d3_ext",
+      "category": "unit_format_variants",
+      "question": "What is CobaltAPI timeout in prod?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI timeout is 30 minutes in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.108
+    },
+    {
+      "id": "dev_q148",
+      "world_id": "d3_ext",
+      "category": "unit_format_variants",
+      "question": "Which reliability tier does CobaltAPI prod timeout come from?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI timeout is 1800 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 11.073
+    },
+    {
+      "id": "dev_q149",
+      "world_id": "d3_ext",
+      "category": "near_duplicate_entities",
+      "question": "Which port is assigned to OpalCache?",
+      "gold_type": "value",
+      "answer_text": "OpalCache uses port 6379.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.002
+    },
+    {
+      "id": "dev_q150",
+      "world_id": "d3_ext",
+      "category": "near_duplicate_entities",
+      "question": "Which port is assigned to OpalCacheReplica?",
+      "gold_type": "value",
+      "answer_text": "OpalCacheReplica uses port 6380.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 8.975
+    },
+    {
+      "id": "dev_q151",
+      "world_id": "d3_ext",
+      "category": "equal_reliability_dispute",
+      "question": "Who owns SpruceDB?",
+      "gold_type": "disputed",
+      "answer_text": "Storage Team owns SpruceDB.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 8.668
+    },
+    {
+      "id": "dev_q152",
+      "world_id": "d3_ext",
+      "category": "multi_claim",
+      "question": "What port does CobaltAPI use right now?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI runs on Ubuntu 24.04 and uses port 8080.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.64
+    },
+    {
+      "id": "dev_q153",
+      "world_id": "d3_ext",
+      "category": "multi_claim",
+      "question": "Which compression does CobaltAPI use?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI updated port to 8443 and uses zstd compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 8.544
+    },
+    {
+      "id": "dev_q154",
+      "world_id": "d3_ext",
+      "category": "multi_claim",
+      "question": "What base OS does CobaltAPI run on?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI runs Python 3.12 in staging.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 7.261
+    },
+    {
+      "id": "dev_q155",
+      "world_id": "d3_ext",
+      "category": "out_of_order",
+      "question": "What eviction policy does OpalCache currently use?",
+      "gold_type": "value",
+      "answer_text": "OpalCache eviction policy is LFU.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.016
+    },
+    {
+      "id": "dev_q156",
+      "world_id": "d3_ext",
+      "category": "dependency_constraint",
+      "question": "Is BorealProxy worker mode flagged for review after database engine upgrades?",
+      "gold_type": "value",
+      "answer_text": "BorealProxy worker mode is async-io relying on SpruceDB database engine.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 12.161
+    },
+    {
+      "id": "dev_q157",
+      "world_id": "d3_ext",
+      "category": "dependency_constraint",
+      "question": "What supported Python version does AmberQueue allow now?",
+      "gold_type": "value",
+      "answer_text": "AmberQueue supports up to Python 3.11.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.08
+    },
+    {
+      "id": "dev_q158",
+      "world_id": "d3_ext",
+      "category": "distractors",
+      "question": "What Python version does SpruceDB run despite BorealProxy running Python 3.12?",
+      "gold_type": "value",
+      "answer_text": "BorealProxy upgraded to Python 3.12.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "terraform_config"
+      ],
+      "latency_ms": 10.895
+    },
+    {
+      "id": "dev_q159",
+      "world_id": "d3_ext",
+      "category": "unanswerable_disputed",
+      "question": "What TLS cipher does AmberQueue use right now?",
+      "gold_type": "unknown",
+      "answer_text": "AmberQueue supports up to Python 3.11.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 7.386
+    },
+    {
+      "id": "dev_q160",
+      "world_id": "d3_ext",
+      "category": "unanswerable_disputed",
+      "question": "What encryption key does OpalCache use in dev?",
+      "gold_type": "unknown",
+      "answer_text": "OpalCache uses port 6379.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.773
+    },
+    {
+      "id": "dev_q161",
+      "world_id": "d3_ext",
+      "category": "reliability_conflict",
+      "question": "What retention policy does AmberQueue use now?",
+      "gold_type": "value",
+      "answer_text": "AmberQueue retention policy is 14 days.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 8.819
+    },
+    {
+      "id": "dev_q162",
+      "world_id": "d3_ext",
+      "category": "paraphrased_entities",
+      "question": "Which OS powers the Cobalt API service?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI runs on Ubuntu 24.04 and uses port 8080.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 8.597
+    },
+    {
+      "id": "dev_q163",
+      "world_id": "d3_ext",
+      "category": "paraphrased_entities",
+      "question": "What is the Cobalt-API service port?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI runs on Ubuntu 24.04 and uses port 8080.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.201
+    },
+    {
+      "id": "dev_q164",
+      "world_id": "d3_ext",
+      "category": "unanswerable_disputed",
+      "question": "What was OpalCache port before February 1?",
+      "gold_type": "unknown",
+      "answer_text": "OpalCache uses port 6379.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.333
+    },
+    {
+      "id": "dev_q165",
+      "world_id": "d3_ext",
+      "category": "time_travel",
+      "question": "What was CobaltAPI port in early March?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI runs on Ubuntu 24.04 and uses port 8080.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.084
+    },
+    {
+      "id": "dev_q166",
+      "world_id": "d3_ext",
+      "category": "simple_update",
+      "question": "What runtime does Boreal Proxy use now?",
+      "gold_type": "value",
+      "answer_text": "BorealProxy uses Python 3.10.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.816
+    },
+    {
+      "id": "dev_q167",
+      "world_id": "d3_ext",
+      "category": "multi_claim",
+      "question": "Which compression algorithm is enabled on CobaltAPI?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI updated port to 8443 and uses zstd compression.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.147
+    },
+    {
+      "id": "dev_q168",
+      "world_id": "d3_ext",
+      "category": "reliability_conflict",
+      "question": "What is CobaltAPI timeout ignoring slack_rumor in prod?",
+      "gold_type": "value",
+      "answer_text": "Heard CobaltAPI timeout is 5 minutes in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "slack_rumor"
+      ],
+      "latency_ms": 11.706
+    },
+    {
+      "id": "dev_q169",
+      "world_id": "d3_ext",
+      "category": "context_coexist",
+      "question": "Does CobaltAPI run Python 3.11 in staging or prod?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI runs Python 3.12 in staging.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 10.632
+    },
+    {
+      "id": "dev_q170",
+      "world_id": "d3_ext",
+      "category": "dependency_constraint",
+      "question": "What is BorealProxy worker mode?",
+      "gold_type": "value",
+      "answer_text": "BorealProxy worker mode is async-io relying on SpruceDB database engine.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 7.456
+    },
+    {
+      "id": "dev_q171",
+      "world_id": "d3_ext",
+      "category": "unanswerable_disputed",
+      "question": "What port does NonExistentSvc listen on?",
+      "gold_type": "unknown",
+      "answer_text": "OpalCacheReplica uses port 6380.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 8.457
+    },
+    {
+      "id": "dev_q172",
+      "world_id": "d3_ext",
+      "category": "distractors",
+      "question": "Which team disputes ownership of SpruceDB?",
+      "gold_type": "disputed",
+      "answer_text": "Storage Team owns SpruceDB.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 10.119
+    },
+    {
+      "id": "dev_q173",
+      "world_id": "d3_ext",
+      "category": "time_travel",
+      "question": "What supported Python did AmberQueue have in February?",
+      "gold_type": "value",
+      "answer_text": "AmberQueue supports up to Python 3.11.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 9.561
+    },
+    {
+      "id": "dev_q174",
+      "world_id": "d3_ext",
+      "category": "unit_format_variants",
+      "question": "Did runbook confirm CobaltAPI 1800 seconds timeout in prod?",
+      "gold_type": "value",
+      "answer_text": "CobaltAPI timeout is 1800 seconds in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 10.315
+    },
+    {
+      "id": "dev_q175",
+      "world_id": "d3_ext",
+      "category": "near_duplicate_entities",
+      "question": "Which cache eviction policy does OpalCache enforce?",
+      "gold_type": "value",
+      "answer_text": "OpalCache eviction policy is LFU.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 7.399
+    },
+    {
+      "id": "dev_q176",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What port does CoreGateway use now?",
+      "gold_type": "value",
+      "answer_text": "CoreGateway uses port 8000.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 5717.466
+    },
+    {
+      "id": "dev_q177",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What port did CoreGateway use in January?",
+      "gold_type": "value",
+      "answer_text": "CoreGateway uses port 8000.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 14.732
+    },
+    {
+      "id": "dev_q178",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What Python version does CoreGateway run now?",
+      "gold_type": "value",
+      "answer_text": "CoreGateway runs Python 3.10.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 13.449
+    },
+    {
+      "id": "dev_q179",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What Python version did CoreGateway run in February?",
+      "gold_type": "value",
+      "answer_text": "CoreGateway runs Python 3.10.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 16.464
+    },
+    {
+      "id": "dev_q180",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What database engine does LedgerReplica run in prod?",
+      "gold_type": "value",
+      "answer_text": "LedgerReplica uses PostgreSQL 13 in prod.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 17.764
+    },
+    {
+      "id": "dev_q181",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What database engine does LedgerReplica run in staging?",
+      "gold_type": "value",
+      "answer_text": "LedgerReplica uses PostgreSQL 15 in staging.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 17.783
+    },
+    {
+      "id": "dev_q182",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "Is CoreGateway owner settled or disputed?",
+      "gold_type": "disputed",
+      "answer_text": "Infra Core owns CoreGateway.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "engineering_email"
+      ],
+      "latency_ms": 15.534
+    },
+    {
+      "id": "dev_q183",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What TLS version does QueueRelayEast use?",
+      "gold_type": "value",
+      "answer_text": "QueueRelayEast uses TLS 1.3.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 14.579
+    },
+    {
+      "id": "dev_q184",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What TLS version does QueueRelayWest use?",
+      "gold_type": "value",
+      "answer_text": "QueueRelayWest uses TLS 1.2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 14.076
+    },
+    {
+      "id": "dev_q185",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What is SessionStore timeout?",
+      "gold_type": "value",
+      "answer_text": "SessionStore timeout is 10 minutes.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.793
+    },
+    {
+      "id": "dev_q186",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "Which compression does SessionStore use?",
+      "gold_type": "value",
+      "answer_text": "SessionStore uses lz4 compression and exposes metrics on port 9300.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 14.78
+    },
+    {
+      "id": "dev_q187",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What metrics port does SessionStore use?",
+      "gold_type": "value",
+      "answer_text": "SessionStore uses lz4 compression and exposes metrics on port 9300.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 11.564
+    },
+    {
+      "id": "dev_q188",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What port does MetricRelay042 use?",
+      "gold_type": "value",
+      "answer_text": "MetricRelay042 uses port 7042.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 14.181
+    },
+    {
+      "id": "dev_q189",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What port does MetricRelay250 use?",
+      "gold_type": "value",
+      "answer_text": "MetricRelay251 uses port 7251.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 15.049
+    },
+    {
+      "id": "dev_q190",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What port does MetricRelay404 use?",
+      "gold_type": "value",
+      "answer_text": "MetricRelay042 uses port 7042.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 15.174
+    },
+    {
+      "id": "dev_q191",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What TLS version does CoreGateway use right now?",
+      "gold_type": "unknown",
+      "answer_text": "QueueRelayWest uses TLS 1.2.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 13.824
+    },
+    {
+      "id": "dev_q192",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What encryption cipher does SessionStore use?",
+      "gold_type": "unknown",
+      "answer_text": "SessionStore uses lz4 compression and exposes metrics on port 9300.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": false,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 14.636
+    },
+    {
+      "id": "dev_q193",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "Which source confirmed SessionStore 600 seconds timeout?",
+      "gold_type": "value",
+      "answer_text": "SessionStore timeout is 600 seconds.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "runbook"
+      ],
+      "latency_ms": 15.101
+    },
+    {
+      "id": "dev_q194",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What database engine did LedgerReplica use in prod during February?",
+      "gold_type": "value",
+      "answer_text": "LedgerReplica uses PostgreSQL 13 in prod.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 16.713
+    },
+    {
+      "id": "dev_q195",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What is the Core Gateway port now?",
+      "gold_type": "value",
+      "answer_text": "CoreGateway uses port 8000.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 13.477
+    },
+    {
+      "id": "dev_q196",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What is CoreGateway Python runtime ignoring chat rumors?",
+      "gold_type": "value",
+      "answer_text": "CoreGateway runs Python 3.10.",
+      "predicted_status": "current",
+      "correct": false,
+      "abstention_correct": true,
+      "stale": true,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 13.449
+    },
+    {
+      "id": "dev_q197",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "Does QueueRelayEast use TLS 1.3?",
+      "gold_type": "value",
+      "answer_text": "QueueRelayEast uses TLS 1.3.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.219
+    },
+    {
+      "id": "dev_q198",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "Does QueueRelayWest use TLS 1.2?",
+      "gold_type": "value",
+      "answer_text": "QueueRelayWest uses TLS 1.2.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 12.343
+    },
+    {
+      "id": "dev_q199",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What port does MetricRelay111 use?",
+      "gold_type": "value",
+      "answer_text": "MetricRelay111 uses port 7111.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 14.108
+    },
+    {
+      "id": "dev_q200",
+      "world_id": "d4_stress_500",
+      "category": "stress_scale",
+      "question": "What port does MetricRelay333 use?",
+      "gold_type": "value",
+      "answer_text": "MetricRelay333 uses port 7333.",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
+      "stale": false,
+      "sources": [
+        "ci_cd_log"
+      ],
+      "latency_ms": 13.846
+    }
+  ]
+}
