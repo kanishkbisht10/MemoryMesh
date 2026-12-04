@@ -5,19 +5,23 @@
   "seed": 42,
   "metrics": {
     "total_questions": 70,
-    "qa_correct": 12,
-    "qa_accuracy": 0.1714,
+    "qa_correct": 29,
+    "qa_accuracy": 0.4143,
+    "qa_ci_95": [
+      0.3063,
+      0.5312
+    ],
     "abstention_total": 10,
     "abstention_correct": 0,
     "abstention_accuracy": 0.0,
-    "staleness_count": 2,
-    "staleness_error": 0.0286,
+    "staleness_count": 24,
+    "staleness_error": 0.3429,
     "retrieval": {
       "total": 65,
-      "hit@1": 0.1846,
-      "hit@3": 0.2462,
-      "hit@5": 0.2769,
-      "mrr": 0.2223
+      "hit@1": 0.4462,
+      "hit@3": 0.8,
+      "hit@5": 0.9077,
+      "mrr": 0.6408
     },
     "extraction": {
       "precision": 0.0,
@@ -33,45 +37,45 @@
       "accuracy": 0.0
     },
     "latency": {
-      "median_ms": 10.52,
-      "p95_ms": 13.74
+      "median_ms": 30.84,
+      "p95_ms": 38.79
     },
     "by_category": {
       "simple_update": {
         "total": 5,
-        "correct": 0,
-        "stale": 0,
-        "accuracy": 0.0
+        "correct": 2,
+        "stale": 3,
+        "accuracy": 0.4
       },
       "multi_update_chain": {
         "total": 5,
-        "correct": 0,
-        "stale": 0,
-        "accuracy": 0.0
+        "correct": 1,
+        "stale": 3,
+        "accuracy": 0.2
       },
       "paraphrased_entities": {
         "total": 5,
-        "correct": 1,
-        "stale": 1,
-        "accuracy": 0.2
+        "correct": 3,
+        "stale": 2,
+        "accuracy": 0.6
       },
       "near_duplicate_entities": {
         "total": 5,
-        "correct": 0,
-        "stale": 0,
-        "accuracy": 0.0
+        "correct": 4,
+        "stale": 1,
+        "accuracy": 0.8
       },
       "context_coexist": {
         "total": 5,
-        "correct": 4,
+        "correct": 5,
         "stale": 0,
-        "accuracy": 0.8
+        "accuracy": 1.0
       },
       "reliability_conflict": {
         "total": 5,
-        "correct": 1,
-        "stale": 1,
-        "accuracy": 0.2
+        "correct": 2,
+        "stale": 2,
+        "accuracy": 0.4
       },
       "equal_reliability_dispute": {
         "total": 5,
@@ -81,33 +85,33 @@
       },
       "out_of_order": {
         "total": 5,
-        "correct": 0,
-        "stale": 0,
-        "accuracy": 0.0
+        "correct": 1,
+        "stale": 4,
+        "accuracy": 0.2
       },
       "multi_claim": {
         "total": 5,
-        "correct": 3,
-        "stale": 0,
-        "accuracy": 0.6
+        "correct": 4,
+        "stale": 1,
+        "accuracy": 0.8
       },
       "unit_format_variants": {
         "total": 5,
-        "correct": 1,
-        "stale": 0,
-        "accuracy": 0.2
+        "correct": 2,
+        "stale": 1,
+        "accuracy": 0.4
       },
       "time_travel": {
         "total": 5,
-        "correct": 0,
-        "stale": 0,
-        "accuracy": 0.0
+        "correct": 1,
+        "stale": 4,
+        "accuracy": 0.2
       },
       "dependency_constraint": {
         "total": 5,
-        "correct": 0,
-        "stale": 0,
-        "accuracy": 0.0
+        "correct": 1,
+        "stale": 3,
+        "accuracy": 0.2
       },
       "unanswerable_disputed": {
         "total": 5,
@@ -117,9 +121,9 @@
       },
       "distractors": {
         "total": 5,
-        "correct": 2,
+        "correct": 3,
         "stale": 0,
-        "accuracy": 0.4
+        "accuracy": 0.6
       }
     }
   },
@@ -133,11 +137,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 1042.39
+      "latency_ms": 3469.33
     },
     {
       "id": "dev_q02",
@@ -148,11 +152,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.021
+      "latency_ms": 33.252
     },
     {
       "id": "dev_q03",
@@ -161,13 +165,13 @@
       "gold_type": "value",
       "answer_text": "EdgeProxy upgraded to Python 3.11.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 10.968
+      "latency_ms": 38.004
     },
     {
       "id": "dev_q04",
@@ -176,13 +180,13 @@
       "gold_type": "value",
       "answer_text": "OrderQueue uses port 5672.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.642
+      "latency_ms": 27.483
     },
     {
       "id": "dev_q05",
@@ -193,11 +197,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 9.518
+      "latency_ms": 30.823
     },
     {
       "id": "dev_q06",
@@ -208,11 +212,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 9.285
+      "latency_ms": 29.314
     },
     {
       "id": "dev_q07",
@@ -223,11 +227,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.019
+      "latency_ms": 32.221
     },
     {
       "id": "dev_q08",
@@ -242,7 +246,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 9.781
+      "latency_ms": 29.113
     },
     {
       "id": "dev_q09",
@@ -253,11 +257,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.508
+      "latency_ms": 22.804
     },
     {
       "id": "dev_q10",
@@ -266,13 +270,13 @@
       "gold_type": "value",
       "answer_text": "EdgeProxy max workers increased to 16.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 10.763
+      "latency_ms": 34.49
     },
     {
       "id": "dev_q11",
@@ -287,7 +291,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 21.334
+      "latency_ms": 30.479
     },
     {
       "id": "dev_q12",
@@ -302,7 +306,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 11.272
+      "latency_ms": 34.463
     },
     {
       "id": "dev_q13",
@@ -311,13 +315,13 @@
       "gold_type": "value",
       "answer_text": "Service owner for the edgeproxy proxy is Checkout Squad.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.151
+      "latency_ms": 25.968
     },
     {
       "id": "dev_q14",
@@ -328,11 +332,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 12.087
+      "latency_ms": 32.326
     },
     {
       "id": "dev_q15",
@@ -341,13 +345,13 @@
       "gold_type": "value",
       "answer_text": "OrderQueue retention updated to 14 days.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "runbook"
       ],
-      "latency_ms": 12.166
+      "latency_ms": 28.373
     },
     {
       "id": "dev_q16",
@@ -358,11 +362,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 11.927
+      "latency_ms": 36.75
     },
     {
       "id": "dev_q17",
@@ -371,13 +375,13 @@
       "gold_type": "value",
       "answer_text": "ServerWest runs Python 3.12.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 11.208
+      "latency_ms": 35.23
     },
     {
       "id": "dev_q18",
@@ -386,13 +390,13 @@
       "gold_type": "value",
       "answer_text": "AuthAlpha rate limit updated to 1500 req/s.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 10.434
+      "latency_ms": 30.435
     },
     {
       "id": "dev_q19",
@@ -401,13 +405,13 @@
       "gold_type": "value",
       "answer_text": "AuthBeta rate limit is 2500 req/s.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 8.87
+      "latency_ms": 29.297
     },
     {
       "id": "dev_q20",
@@ -416,13 +420,13 @@
       "gold_type": "value",
       "answer_text": "ServerEast runs Python 3.11.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 9.63
+      "latency_ms": 33.377
     },
     {
       "id": "dev_q21",
@@ -437,7 +441,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 8.4
+      "latency_ms": 30.852
     },
     {
       "id": "dev_q22",
@@ -452,7 +456,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 11.214
+      "latency_ms": 32.407
     },
     {
       "id": "dev_q23",
@@ -467,7 +471,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.212
+      "latency_ms": 30.645
     },
     {
       "id": "dev_q24",
@@ -482,7 +486,7 @@
       "sources": [
         "ci_cd_log"
       ],
-      "latency_ms": 9.564
+      "latency_ms": 32.954
     },
     {
       "id": "dev_q25",
@@ -491,13 +495,13 @@
       "gold_type": "value",
       "answer_text": "TokenIssuer endpoint region is eu-west.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 13.157
+      "latency_ms": 37.742
     },
     {
       "id": "dev_q26",
@@ -512,7 +516,7 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 10.177
+      "latency_ms": 30.031
     },
     {
       "id": "dev_q27",
@@ -527,7 +531,7 @@
       "sources": [
         "slack_message"
       ],
-      "latency_ms": 10.18
+      "latency_ms": 29.363
     },
     {
       "id": "dev_q28",
@@ -538,11 +542,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "slack_message"
       ],
-      "latency_ms": 12.916
+      "latency_ms": 36.941
     },
     {
       "id": "dev_q29",
@@ -551,13 +555,13 @@
       "gold_type": "value",
       "answer_text": "ServerWest runs Python 3.12.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 9.462
+      "latency_ms": 28.945
     },
     {
       "id": "dev_q30",
@@ -572,7 +576,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 11.097
+      "latency_ms": 39.592
     },
     {
       "id": "dev_q31",
@@ -587,7 +591,7 @@
       "sources": [
         "jira_ticket"
       ],
-      "latency_ms": 9.733
+      "latency_ms": 29.743
     },
     {
       "id": "dev_q32",
@@ -602,7 +606,7 @@
       "sources": [
         "jira_ticket"
       ],
-      "latency_ms": 8.74
+      "latency_ms": 33.835
     },
     {
       "id": "dev_q33",
@@ -617,7 +621,7 @@
       "sources": [
         "meeting_notes"
       ],
-      "latency_ms": 9.635
+      "latency_ms": 29.334
     },
     {
       "id": "dev_q34",
@@ -632,7 +636,7 @@
       "sources": [
         "jira_ticket"
       ],
-      "latency_ms": 7.004
+      "latency_ms": 27.993
     },
     {
       "id": "dev_q35",
@@ -647,7 +651,7 @@
       "sources": [
         "jira_ticket"
       ],
-      "latency_ms": 9.917
+      "latency_ms": 32.554
     },
     {
       "id": "dev_q36",
@@ -656,13 +660,13 @@
       "gold_type": "value",
       "answer_text": "EdgeProxy cache backend is Redis 7.2.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 9.487
+      "latency_ms": 29.639
     },
     {
       "id": "dev_q37",
@@ -673,11 +677,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "slack_message"
       ],
-      "latency_ms": 12.153
+      "latency_ms": 28.529
     },
     {
       "id": "dev_q38",
@@ -688,11 +692,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "slack_message"
       ],
-      "latency_ms": 12.182
+      "latency_ms": 30.699
     },
     {
       "id": "dev_q39",
@@ -703,11 +707,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "slack_rumor"
       ],
-      "latency_ms": 10.032
+      "latency_ms": 31.61
     },
     {
       "id": "dev_q40",
@@ -718,11 +722,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.874
+      "latency_ms": 31.592
     },
     {
       "id": "dev_q41",
@@ -733,11 +737,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.973
+      "latency_ms": 33.285
     },
     {
       "id": "dev_q42",
@@ -752,7 +756,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 10.225
+      "latency_ms": 32.151
     },
     {
       "id": "dev_q43",
@@ -767,7 +771,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 11.59
+      "latency_ms": 32.129
     },
     {
       "id": "dev_q44",
@@ -782,7 +786,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.535
+      "latency_ms": 29.133
     },
     {
       "id": "dev_q45",
@@ -791,13 +795,13 @@
       "gold_type": "value",
       "answer_text": "CatalogDB uses Zstandard compression and enables encryption AES-256.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 9.68
+      "latency_ms": 31.984
     },
     {
       "id": "dev_q46",
@@ -812,7 +816,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 15.457
+      "latency_ms": 41.413
     },
     {
       "id": "dev_q47",
@@ -827,7 +831,7 @@
       "sources": [
         "engineering_email"
       ],
-      "latency_ms": 12.303
+      "latency_ms": 31.78
     },
     {
       "id": "dev_q48",
@@ -838,11 +842,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 13.74
+      "latency_ms": 29.542
     },
     {
       "id": "dev_q49",
@@ -851,13 +855,13 @@
       "gold_type": "value",
       "answer_text": "OrderQueue healthcheck interval is 1 minute.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "runbook"
       ],
-      "latency_ms": 10.361
+      "latency_ms": 31.11
     },
     {
       "id": "dev_q50",
@@ -872,7 +876,7 @@
       "sources": [
         "engineering_email"
       ],
-      "latency_ms": 11.86
+      "latency_ms": 31.016
     },
     {
       "id": "dev_q51",
@@ -883,11 +887,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 12.703
+      "latency_ms": 31.404
     },
     {
       "id": "dev_q52",
@@ -896,13 +900,13 @@
       "gold_type": "value",
       "answer_text": "TokenIssuer rate quota increased to 500 req/min.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 9.752
+      "latency_ms": 30.424
     },
     {
       "id": "dev_q53",
@@ -913,11 +917,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.702
+      "latency_ms": 28.911
     },
     {
       "id": "dev_q54",
@@ -928,11 +932,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 11.358
+      "latency_ms": 31.453
     },
     {
       "id": "dev_q55",
@@ -943,11 +947,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 9.85
+      "latency_ms": 29.066
     },
     {
       "id": "dev_q56",
@@ -958,11 +962,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.675
+      "latency_ms": 29.223
     },
     {
       "id": "dev_q57",
@@ -973,11 +977,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 9.3
+      "latency_ms": 28.765
     },
     {
       "id": "dev_q58",
@@ -992,7 +996,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.329
+      "latency_ms": 38.794
     },
     {
       "id": "dev_q59",
@@ -1003,11 +1007,11 @@
       "predicted_status": "current",
       "correct": false,
       "abstention_correct": true,
-      "stale": false,
+      "stale": true,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 10.446
+      "latency_ms": 28.568
     },
     {
       "id": "dev_q60",
@@ -1016,13 +1020,13 @@
       "gold_type": "value",
       "answer_text": "ServerEast base image is python:3.11-slim.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 20.292
+      "latency_ms": 30.783
     },
     {
       "id": "dev_q61",
@@ -1037,7 +1041,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 11.762
+      "latency_ms": 28.378
     },
     {
       "id": "dev_q62",
@@ -1052,7 +1056,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 9.804
+      "latency_ms": 29.837
     },
     {
       "id": "dev_q63",
@@ -1067,7 +1071,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 10.643
+      "latency_ms": 35.789
     },
     {
       "id": "dev_q64",
@@ -1082,7 +1086,7 @@
       "sources": [
         "engineering_email"
       ],
-      "latency_ms": 7.227
+      "latency_ms": 29.844
     },
     {
       "id": "dev_q65",
@@ -1097,7 +1101,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 8.099
+      "latency_ms": 28.97
     },
     {
       "id": "dev_q66",
@@ -1112,7 +1116,7 @@
       "sources": [
         "ci_cd_log"
       ],
-      "latency_ms": 9.894
+      "latency_ms": 40.036
     },
     {
       "id": "dev_q67",
@@ -1127,7 +1131,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 13.376
+      "latency_ms": 38.515
     },
     {
       "id": "dev_q68",
@@ -1142,7 +1146,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 10.79
+      "latency_ms": 34.018
     },
     {
       "id": "dev_q69",
@@ -1157,7 +1161,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 11.432
+      "latency_ms": 29.751
     },
     {
       "id": "dev_q70",
@@ -1166,13 +1170,13 @@
       "gold_type": "value",
       "answer_text": "OrderQueue dead-letter queue is enabled.",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 11.05
+      "latency_ms": 28.708
     }
   ]
 }
