@@ -1,0 +1,176 @@
+[
+  {
+    "variant": "Full v3 (all flags default)",
+    "flags": {},
+    "qa_correct": 195,
+    "total_questions": 200,
+    "qa_accuracy": 0.975,
+    "abstention_accuracy": 1.0,
+    "staleness_error": 0.0,
+    "hit_at_5": 0.9016,
+    "mrr": 0.8857,
+    "extraction_f1": 0.9753,
+    "decision_accuracy": 1.0,
+    "median_ms": 432.23
+  },
+  {
+    "variant": "No Cross-Encoder Reranker (hybrid)",
+    "flags": {
+      "retrieval_mode": "hybrid"
+    },
+    "qa_correct": 194,
+    "total_questions": 200,
+    "qa_accuracy": 0.97,
+    "abstention_accuracy": 1.0,
+    "staleness_error": 0.0,
+    "hit_at_5": 0.8962,
+    "mrr": 0.8707,
+    "extraction_f1": 0.9753,
+    "decision_accuracy": 1.0,
+    "median_ms": 16.32
+  },
+  {
+    "variant": "Vector Only (no BM25 / no reranker)",
+    "flags": {
+      "retrieval_mode": "vector"
+    },
+    "qa_correct": 195,
+    "total_questions": 200,
+    "qa_accuracy": 0.975,
+    "abstention_accuracy": 1.0,
+    "staleness_error": 0.0,
+    "hit_at_5": 0.9016,
+    "mrr": 0.8934,
+    "extraction_f1": 0.9753,
+    "decision_accuracy": 1.0,
+    "median_ms": 14.19
+  },
+  {
+    "variant": "BM25 Only",
+    "flags": {
+      "retrieval_mode": "bm25"
+    },
+    "qa_correct": 178,
+    "total_questions": 200,
+    "qa_accuracy": 0.89,
+    "abstention_accuracy": 1.0,
+    "staleness_error": 0.0,
+    "hit_at_5": 0.8142,
+    "mrr": 0.7796,
+    "extraction_f1": 0.9753,
+    "decision_accuracy": 1.0,
+    "median_ms": 4.47
+  },
+  {
+    "variant": "Legacy Suffix Entity Guard",
+    "flags": {
+      "entity_guard": "suffix"
+    },
+    "qa_correct": 185,
+    "total_questions": 200,
+    "qa_accuracy": 0.925,
+    "abstention_accuracy": 1.0,
+    "staleness_error": 0.005,
+    "hit_at_5": 0.9016,
+    "mrr": 0.872,
+    "extraction_f1": 0.9753,
+    "decision_accuracy": 0.9958,
+    "median_ms": 550.04
+  },
+  {
+    "variant": "No Value Canonicalizer",
+    "flags": {
+      "enable_canonicalizer": false
+    },
+    "qa_correct": 185,
+    "total_questions": 200,
+    "qa_accuracy": 0.925,
+    "abstention_accuracy": 1.0,
+    "staleness_error": 0.0,
+    "hit_at_5": 0.8579,
+    "mrr": 0.837,
+    "extraction_f1": 0.9753,
+    "decision_accuracy": 0.9888,
+    "median_ms": 336.06
+  },
+  {
+    "variant": "No Per-Attribute Policies",
+    "flags": {
+      "enable_per_attribute_policy": false
+    },
+    "qa_correct": 195,
+    "total_questions": 200,
+    "qa_accuracy": 0.975,
+    "abstention_accuracy": 1.0,
+    "staleness_error": 0.0,
+    "hit_at_5": 0.9016,
+    "mrr": 0.8857,
+    "extraction_f1": 0.9753,
+    "decision_accuracy": 1.0,
+    "median_ms": 349.5
+  },
+  {
+    "variant": "No Multi-Source Consensus",
+    "flags": {
+      "enable_consensus": false
+    },
+    "qa_correct": 195,
+    "total_questions": 200,
+    "qa_accuracy": 0.975,
+    "abstention_accuracy": 1.0,
+    "staleness_error": 0.0,
+    "hit_at_5": 0.9016,
+    "mrr": 0.8857,
+    "extraction_f1": 0.9753,
+    "decision_accuracy": 1.0,
+    "median_ms": 362.41
+  },
+  {
+    "variant": "No Multi-Claim Splitting",
+    "flags": {
+      "enable_multi_claim": false
+    },
+    "qa_correct": 183,
+    "total_questions": 200,
+    "qa_accuracy": 0.915,
+    "abstention_accuracy": 1.0,
+    "staleness_error": 0.0,
+    "hit_at_5": 0.8306,
+    "mrr": 0.8147,
+    "extraction_f1": 0.9505,
+    "decision_accuracy": 0.9818,
+    "median_ms": 373.59
+  },
+  {
+    "variant": "No Answer Synthesis",
+    "flags": {
+      "enable_answer_synthesis": false
+    },
+    "qa_correct": 177,
+    "total_questions": 200,
+    "qa_accuracy": 0.885,
+    "abstention_accuracy": 0.5172,
+    "staleness_error": 0.015,
+    "hit_at_5": 0.9016,
+    "mrr": 0.8857,
+    "extraction_f1": 0.9753,
+    "decision_accuracy": 1.0,
+    "median_ms": 210.84
+  },
+  {
+    "variant": "With Reliability Learning On (cold-start guarded)",
+    "flags": {
+      "enable_reliability_learning": true
+    },
+    "qa_correct": 195,
+    "total_questions": 200,
+    "qa_accuracy": 0.975,
+    "abstention_accuracy": 1.0,
+    "staleness_error": 0.0,
+    "hit_at_5": 0.9016,
+    "mrr": 0.8857,
+    "extraction_f1": 0.9753,
+    "decision_accuracy": 1.0,
+    "median_ms": 353.99
+  }
+]
