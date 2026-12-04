@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import json
 import os
+from pathlib import Path
 from typing import Any, Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from memorymesh.config import CACHE_PATH, DB_PATH
+from memorymesh.config import BASE_DIR, CACHE_PATH, DB_PATH
 from memorymesh.service import MemoryService
 
 
@@ -86,6 +90,27 @@ class ResolveDisputeRequest(BaseModel):
     decision_time: Optional[str] = None
 
 
+class VerifyNodeRequest(BaseModel):
+    node_id: str = Field(..., min_length=1)
+    reviewer: str = Field(..., min_length=1)
+    note: str = Field(..., min_length=1)
+    decision_time: Optional[str] = None
+
+
+class ConstraintCreateRequest(BaseModel):
+    id: str = Field(..., min_length=1)
+    left_subject: str = Field(..., min_length=1)
+    left_attribute: str = Field(..., min_length=1)
+    operator: str = Field(..., min_length=1)
+    right_subject: Optional[str] = None
+    right_attribute: Optional[str] = None
+    right_literal: Optional[str] = None
+    value_type: str = "version"
+    context_scope: str = "global"
+    description: str = ""
+    enabled: bool = True
+
+
 class HealthResponse(BaseModel):
     status: str
     schema_version: int
@@ -103,8 +128,15 @@ def _verify_api_key(x_api_key: Optional[str] = Header(default=None)) -> None:
 def create_app(service: Optional[MemoryService] = None) -> FastAPI:
     app = FastAPI(
         title="MemoryMesh API",
-        version="2.0.0",
+        version="3.1.0",
         description="Conflict-aware long-term AI memory service.",
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=False,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
     app.state.service = service
 
@@ -237,6 +269,139 @@ def create_app(service: Optional[MemoryService] = None) -> FastAPI:
         if context:
             filters["context"] = context
         return svc.diff_between(date_a=date_a, date_b=date_b, filters=filters)
+
+    @app.get("/ask", dependencies=[Depends(_verify_api_key)])
+    def ask(
+        question: str = Query(..., min_length=1),
+        as_of: Optional[str] = Query(default=None),
+        context: Optional[str] = Query(default=None),
+        top_k: int = Query(default=5, ge=1, le=20),
+        svc: MemoryService = Depends(get_svc),
+    ) -> dict[str, Any]:
+        ans = svc.answer_question(question=question, as_of=as_of, context=context, top_k=top_k)
+        hits = svc.retrieve(query=question, as_of=as_of, context=context, top_k=top_k)
+        raw = ans.to_dict()
+        citations = [
+            {
+                **c,
+                "memory_id": c.get("node_id"),
+            }
+            for c in raw.get("citations", [])
+        ]
+        warnings: list[str] = []
+        if ans.needs_review:
+            warnings.append("This fact or an upstream dependency is flagged for human review.")
+        return {
+            **raw,
+            "question": question,
+            "as_of": as_of,
+            "context": context,
+            "answer": ans.answer_text,
+            "citations": citations,
+            "warnings": warnings,
+            "hits": [
+                {
+                    "id": h.node.id,
+                    "subject": h.node.subject,
+                    "attribute": h.node.attribute,
+                    "value": h.node.value,
+                    "context": h.node.context,
+                    "status": h.node.status,
+                    "source": h.node.source,
+                    "source_reliability": h.node.source_reliability,
+                    "confidence": h.node.confidence,
+                    "temporal_confidence": h.temporal_confidence,
+                    "score": h.score,
+                    "valid_from": h.node.valid_from,
+                    "valid_to": h.node.valid_to,
+                    "needs_review": h.node.needs_review,
+                    "review_state": h.node.review_state,
+                    "provenance": h.provenance_summary,
+                }
+                for h in hits
+            ],
+        }
+
+    @app.get("/memories", dependencies=[Depends(_verify_api_key)])
+    def memories(
+        status: Optional[str] = Query(default=None),
+        subject: Optional[str] = Query(default=None),
+        attribute: Optional[str] = Query(default=None),
+        svc: MemoryService = Depends(get_svc),
+    ) -> dict[str, Any]:
+        statuses = [s.strip() for s in status.split(",") if s.strip()] if status else None
+        nodes = svc.list_memories(statuses=statuses, subject=subject, attribute=attribute)
+        edges = svc.list_edges()
+        return {
+            "memories": [n.to_dict() for n in nodes],
+            "edges": edges,
+            "graph_health": svc.get_graph_health(),
+        }
+
+    @app.get("/decisions", dependencies=[Depends(_verify_api_key)])
+    def decisions(svc: MemoryService = Depends(get_svc)) -> dict[str, Any]:
+        return {"decisions": [d.to_dict() for d in svc.list_decisions()]}
+
+    @app.post("/review/verify", response_model=DecisionOut, dependencies=[Depends(_verify_api_key)])
+    def verify_node(req: VerifyNodeRequest, svc: MemoryService = Depends(get_svc)) -> DecisionOut:
+        rec = svc.verify_node(
+            node_id=req.node_id,
+            reviewer=req.reviewer,
+            note=req.note,
+            decision_time=req.decision_time,
+        )
+        return DecisionOut(**rec.to_dict())
+
+    @app.get("/constraints", dependencies=[Depends(_verify_api_key)])
+    def constraints(svc: MemoryService = Depends(get_svc)) -> dict[str, Any]:
+        return {
+            "constraints": [c.to_dict() for c in svc.list_constraints()],
+            "alerts": [a.to_dict() for a in svc.list_constraint_alerts(status=None)],
+        }
+
+    @app.post("/constraints", dependencies=[Depends(_verify_api_key)])
+    def add_constraint(req: ConstraintCreateRequest, svc: MemoryService = Depends(get_svc)) -> dict[str, Any]:
+        rule = svc.add_constraint(req.model_dump())
+        return {"constraint": rule.to_dict()}
+
+    @app.get("/reliability", dependencies=[Depends(_verify_api_key)])
+    def reliability(svc: MemoryService = Depends(get_svc)) -> dict[str, Any]:
+        return {
+            "stats": svc.get_source_reliabilities(),
+            "history": svc.get_reliability_history(),
+        }
+
+    @app.get("/eval/reports", dependencies=[Depends(_verify_api_key)])
+    def eval_reports() -> dict[str, Any]:
+        reports_dir = BASE_DIR / "eval" / "reports"
+        def _load(name: str) -> Any:
+            p = reports_dir / name
+            return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+        return {
+            "benchmark_v3_test": _load("benchmark_v3_test_comparison.json"),
+            "benchmark_v3_dev": _load("benchmark_v3_dev_comparison.json"),
+            "ablations_v3_dev": _load("ablations_benchmark_v3_dev.json"),
+            "longmemeval": _load("longmemeval_public_subset.json"),
+            "legacy_v1": _load("legacy_v1_test_comparison.json"),
+        }
+
+    # Serve built Vite frontend bundle when present without masking API routes.
+    dist_dir = BASE_DIR / "frontend" / "dist"
+    if dist_dir.exists() and (dist_dir / "index.html").exists():
+        assets_dir = dist_dir / "assets"
+        if assets_dir.exists():
+            app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend_assets")
+
+        @app.get("/", include_in_schema=False)
+        def serve_root() -> FileResponse:
+            return FileResponse(str(dist_dir / "index.html"))
+
+        @app.get("/console", include_in_schema=False)
+        @app.get("/benchmarks", include_in_schema=False)
+        @app.get("/how-it-works", include_in_schema=False)
+        def serve_spa_routes() -> FileResponse:
+            return FileResponse(str(dist_dir / "index.html"))
 
     return app
 
