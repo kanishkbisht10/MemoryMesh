@@ -1,4 +1,4 @@
-# MemoryMesh — LinkedIn Post Scripts (v1 + v2 + v3)
+# MemoryMesh — LinkedIn Post Scripts (v1 + v2 + v3 + v3.1)
 
 ---
 
@@ -115,4 +115,31 @@ Across an 8-phase engineering & evaluation overhaul (**Phases 0–8**), **Memory
 Still 100% local, zero paid APIs required, and verifiable end-to-end with one command.
 
 #MemoryMesh #AIEngineering #RAG #Evaluation #KnowledgeGraph #Python #BuildInPublic
+
+---
+
+## MemoryMesh v3.1: Catching My Own Evaluator Bug, Expanding to 400 World-Split Questions & Building a Fair RAG Reader Baseline
+
+Sometimes the most valuable engineering step isn't adding a shiny new feature—it's auditing why your baseline lost by *too much*.
+
+When I reviewed **MemoryMesh v3**'s first benchmark results (`91.4%` vs `20.0%` for `StrongRAG`), one red flag jumped out immediately: how did a BM25 + Dense + Cross-Encoder baseline score `Hit@5 = 27.7%` and `QA = 20.0%` when it literally had the right documents?
+
+An automated failure audit (`scripts/audit_dev_failures.py`) revealed a **silent regex bug in `eval/metrics.py`**: `(?![a-z0-9.])` rejected trailing sentence periods (`"PostgreSQL 16."`, `"5671."`) when grading raw RAG chunks! Once fixed, `StrongRAG`'s true score on `benchmark_v2/dev` jumped from `20.0%` to **47/70 (67.1%)** (`Hit@5 90.8%`).
+
+So in **MemoryMesh v3.1**, I raised the bar on every front:
+1. **Honest Baseline + Fair Reader (`StrongRAGReader`)**: Built an explicit timestamp-, reliability-, and conflict-aware reader over `StrongRAG`'s top-5 retrieved chunks (`strong_rag_reader`), so graph answers compete against an intelligent RAG synthesis pipeline—not bare chunk dumps.
+2. **Expanded 400-Question `benchmark_v3` Split Strictly by World**: Authored `1,306` messages and `400` questions (`200 dev` across 4 worlds / `200` SHA-256 locked `test` across **5 completely fresh worlds**, `15` categories including **520-message enterprise `stress_scale` worlds**) with zero entity or template leakage and **95% Wilson confidence intervals**.
+3. **Targeted Extraction, Scale & Abstention Fixes (Tuned Strictly on `dev`)**: Fixed verb-before-attribute parsing (`updated metrics port to 9200`), region context isolation (`us-east`/`eu-west`), noisy suffix stripping (`for legacy tests`), an **entity-indexed retrieval safety net** for large (`>40`-node) graphs, and stronger `unknown` abstention (`ABSTENTION_MIN_CONFIDENCE`).
+4. **Free Multi-Provider Gemini → Groq Router (`llm_router.py`)**: Added `.env`-aware rate-limited failover (`gemini-2.5-flash` -> `gemini-2.5-flash-lite` -> `llama-3.3-70b-versatile` -> `llama-3.1-8b-instant`), batched claim extraction, content-hash resumable JSON caching, and guarded borderline entity adjudication—while keeping 100% deterministic offline operation when no API keys are set.
+
+**Verified Locked `benchmark_v3/test` Results (200 Unseen Questions Across 5 Worlds — Offline Mode):**
+- **MemoryMesh v3.1:** **188/200 (94.0%) [89.8–96.5%]** · Abstention **97.7%** · Staleness **2.5%** · Extraction F1 **0.993** · Decision Acc **99.3%**
+- **Strong RAG Reader:** **123/200 (61.5%) [54.6–68.0%]** · Abstention **9.1%** · Staleness **4.0%**
+- **Strong RAG (raw chunks):** **106/200 (53.0%) [46.1–59.8%]**
+- **Naive RAG:** **101/200 (50.5%) [43.6–57.4%]** · **BM25 Only:** **75/200 (37.5%)**
+- On the **520-message `stress_scale` world**: **MemoryMesh 39/40 (97.5%)** vs **Strong RAG Reader 18/40 (45.0%)**!
+
+Plus full transparency on **50 LongMemEval open-domain chat instances** (`seed=42`, offline): Strong RAG Reader **32.0%**, MemoryMesh offline deterministic rules **0.0%** with **92.0% clean abstention**—proving exactly where deterministic engineering extractors end and LLM-routed extraction takes over.
+
+#AIEngineering #RAG #Evaluation #MemorySystems #BuildInPublic #Python #KnowledgeGraph
 
