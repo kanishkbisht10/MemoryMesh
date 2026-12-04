@@ -19,7 +19,13 @@ from eval.harness import (
     format_report_markdown,
 )
 from eval.datasets import __init__ as _ds_init  # noqa: F401
-from memorymesh.baselines import BM25System, HybridRAGSystem, NaiveRAGBaselineSystem, StrongRAGSystem
+from memorymesh.baselines import (
+    BM25System,
+    HybridRAGSystem,
+    NaiveRAGBaselineSystem,
+    StrongRAGReaderSystem,
+    StrongRAGSystem,
+)
 from memorymesh.config import CACHE_PATH
 
 
@@ -36,6 +42,8 @@ def build_system(name: str, cache_path: Path = CACHE_PATH):
         return HybridRAGSystem()
     if name == "strong_rag":
         return StrongRAGSystem()
+    if name == "strong_rag_reader":
+        return StrongRAGReaderSystem()
     raise ValueError(f"Unknown system '{name}'")
 
 
