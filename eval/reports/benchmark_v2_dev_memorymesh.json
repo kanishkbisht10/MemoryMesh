@@ -5,36 +5,40 @@
   "seed": 42,
   "metrics": {
     "total_questions": 70,
-    "qa_correct": 63,
-    "qa_accuracy": 0.9,
+    "qa_correct": 69,
+    "qa_accuracy": 0.9857,
+    "qa_ci_95": [
+      0.9234,
+      0.9975
+    ],
     "abstention_total": 10,
-    "abstention_correct": 8,
-    "abstention_accuracy": 0.8,
-    "staleness_count": 1,
-    "staleness_error": 0.0143,
+    "abstention_correct": 10,
+    "abstention_accuracy": 1.0,
+    "staleness_count": 0,
+    "staleness_error": 0.0,
     "retrieval": {
       "total": 65,
-      "hit@1": 0.8462,
-      "hit@3": 0.8462,
-      "hit@5": 0.8615,
-      "mrr": 0.85
+      "hit@1": 0.8769,
+      "hit@3": 0.8923,
+      "hit@5": 0.9077,
+      "mrr": 0.8885
     },
     "extraction": {
-      "precision": 0.9091,
-      "recall": 0.8642,
-      "f1": 0.8861,
-      "tp": 70,
+      "precision": 0.9125,
+      "recall": 0.9012,
+      "f1": 0.9068,
+      "tp": 73,
       "fp": 7,
-      "fn": 11
+      "fn": 8
     },
     "decision": {
       "total": 84,
-      "correct": 80,
-      "accuracy": 0.9524
+      "correct": 84,
+      "accuracy": 1.0
     },
     "latency": {
-      "median_ms": 317.1,
-      "p95_ms": 400.73
+      "median_ms": 330.34,
+      "p95_ms": 526.47
     },
     "by_category": {
       "simple_update": {
@@ -63,9 +67,9 @@
       },
       "context_coexist": {
         "total": 5,
-        "correct": 4,
+        "correct": 5,
         "stale": 0,
-        "accuracy": 0.8
+        "accuracy": 1.0
       },
       "reliability_conflict": {
         "total": 5,
@@ -75,9 +79,9 @@
       },
       "equal_reliability_dispute": {
         "total": 5,
-        "correct": 4,
+        "correct": 5,
         "stale": 0,
-        "accuracy": 0.8
+        "accuracy": 1.0
       },
       "out_of_order": {
         "total": 5,
@@ -87,9 +91,9 @@
       },
       "multi_claim": {
         "total": 5,
-        "correct": 4,
-        "stale": 1,
-        "accuracy": 0.8
+        "correct": 5,
+        "stale": 0,
+        "accuracy": 1.0
       },
       "unit_format_variants": {
         "total": 5,
@@ -111,15 +115,15 @@
       },
       "unanswerable_disputed": {
         "total": 5,
-        "correct": 4,
+        "correct": 5,
         "stale": 0,
-        "accuracy": 0.8
+        "accuracy": 1.0
       },
       "distractors": {
         "total": 5,
-        "correct": 3,
+        "correct": 5,
         "stale": 0,
-        "accuracy": 0.6
+        "accuracy": 1.0
       }
     }
   },
@@ -137,7 +141,7 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 1152.67
+      "latency_ms": 1230.914
     },
     {
       "id": "dev_q02",
@@ -152,7 +156,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 361.472
+      "latency_ms": 402.18
     },
     {
       "id": "dev_q03",
@@ -167,7 +171,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 355.502
+      "latency_ms": 366.324
     },
     {
       "id": "dev_q04",
@@ -182,7 +186,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 191.538
+      "latency_ms": 153.729
     },
     {
       "id": "dev_q05",
@@ -197,7 +201,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 259.491
+      "latency_ms": 221.878
     },
     {
       "id": "dev_q06",
@@ -212,7 +216,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 380.287
+      "latency_ms": 478.201
     },
     {
       "id": "dev_q07",
@@ -227,7 +231,7 @@
       "sources": [
         "ci_cd_log"
       ],
-      "latency_ms": 241.675
+      "latency_ms": 268.022
     },
     {
       "id": "dev_q08",
@@ -242,7 +246,7 @@
       "sources": [
         "incident_postmortem"
       ],
-      "latency_ms": 400.727
+      "latency_ms": 426.131
     },
     {
       "id": "dev_q09",
@@ -257,7 +261,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 382.817
+      "latency_ms": 479.847
     },
     {
       "id": "dev_q10",
@@ -272,7 +276,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 327.085
+      "latency_ms": 323.849
     },
     {
       "id": "dev_q11",
@@ -287,7 +291,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 355.263
+      "latency_ms": 537.251
     },
     {
       "id": "dev_q12",
@@ -302,7 +306,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 173.541
+      "latency_ms": 193.481
     },
     {
       "id": "dev_q13",
@@ -317,7 +321,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 345.915
+      "latency_ms": 454.435
     },
     {
       "id": "dev_q14",
@@ -332,7 +336,7 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 194.022
+      "latency_ms": 270.936
     },
     {
       "id": "dev_q15",
@@ -347,7 +351,7 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 290.894
+      "latency_ms": 454.112
     },
     {
       "id": "dev_q16",
@@ -362,7 +366,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 409.774
+      "latency_ms": 435.391
     },
     {
       "id": "dev_q17",
@@ -377,7 +381,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 316.179
+      "latency_ms": 442.711
     },
     {
       "id": "dev_q18",
@@ -392,7 +396,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 326.103
+      "latency_ms": 413.302
     },
     {
       "id": "dev_q19",
@@ -407,7 +411,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 318.024
+      "latency_ms": 470.952
     },
     {
       "id": "dev_q20",
@@ -422,7 +426,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 324.18
+      "latency_ms": 324.241
     },
     {
       "id": "dev_q21",
@@ -437,7 +441,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 390.874
+      "latency_ms": 528.506
     },
     {
       "id": "dev_q22",
@@ -452,7 +456,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 361.234
+      "latency_ms": 362.526
     },
     {
       "id": "dev_q23",
@@ -467,7 +471,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 411.12
+      "latency_ms": 530.115
     },
     {
       "id": "dev_q24",
@@ -482,22 +486,22 @@
       "sources": [
         "ci_cd_log"
       ],
-      "latency_ms": 384.41
+      "latency_ms": 415.558
     },
     {
       "id": "dev_q25",
       "category": "context_coexist",
       "question": "Which endpoint region does TokenIssuer serve in eu-west?",
       "gold_type": "value",
-      "answer_text": "Disputed for TokenIssuer endpoint_region [global]: eu-west (source: official_doc, conf=0.62) | us-east (source: official_doc, conf=0.62) (status: disputed).",
-      "predicted_status": "disputed",
-      "correct": false,
+      "answer_text": "TokenIssuer region: eu-west [eu-west] (status: current, valid: 2026-02-17T10:00:00 to present, sources: official_doc)",
+      "predicted_status": "current",
+      "correct": true,
       "abstention_correct": true,
       "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 370.889
+      "latency_ms": 401.931
     },
     {
       "id": "dev_q26",
@@ -513,7 +517,7 @@
         "official_doc",
         "runbook"
       ],
-      "latency_ms": 394.019
+      "latency_ms": 419.091
     },
     {
       "id": "dev_q27",
@@ -528,7 +532,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 390.804
+      "latency_ms": 424.834
     },
     {
       "id": "dev_q28",
@@ -543,7 +547,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 558.925
+      "latency_ms": 526.469
     },
     {
       "id": "dev_q29",
@@ -558,7 +562,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 347.907
+      "latency_ms": 326.816
     },
     {
       "id": "dev_q30",
@@ -573,7 +577,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 380.192
+      "latency_ms": 358.646
     },
     {
       "id": "dev_q31",
@@ -589,7 +593,7 @@
         "jira_ticket",
         "engineering_email"
       ],
-      "latency_ms": 326.003
+      "latency_ms": 288.715
     },
     {
       "id": "dev_q32",
@@ -605,7 +609,7 @@
         "jira_ticket",
         "engineering_email"
       ],
-      "latency_ms": 344.008
+      "latency_ms": 342.591
     },
     {
       "id": "dev_q33",
@@ -621,20 +625,23 @@
         "slack_lead",
         "meeting_notes"
       ],
-      "latency_ms": 376.676
+      "latency_ms": 380.72
     },
     {
       "id": "dev_q34",
       "category": "equal_reliability_dispute",
       "question": "Is TokenIssuer ownership settled or disputed?",
       "gold_type": "disputed",
-      "answer_text": "unknown: no verified memory found matching this query and time/context filter.",
-      "predicted_status": "unknown",
-      "correct": false,
-      "abstention_correct": false,
+      "answer_text": "Disputed for TokenIssuer owner [global]: Platform Security (source: jira_ticket, conf=0.53) | Core Routing (source: engineering_email, conf=0.52) (status: disputed).",
+      "predicted_status": "disputed",
+      "correct": true,
+      "abstention_correct": true,
       "stale": false,
-      "sources": [],
-      "latency_ms": 367.044
+      "sources": [
+        "jira_ticket",
+        "engineering_email"
+      ],
+      "latency_ms": 300.989
     },
     {
       "id": "dev_q35",
@@ -650,7 +657,7 @@
         "jira_ticket",
         "engineering_email"
       ],
-      "latency_ms": 319.208
+      "latency_ms": 319.353
     },
     {
       "id": "dev_q36",
@@ -665,7 +672,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 348.555
+      "latency_ms": 360.684
     },
     {
       "id": "dev_q37",
@@ -678,7 +685,7 @@
       "abstention_correct": false,
       "stale": false,
       "sources": [],
-      "latency_ms": 374.203
+      "latency_ms": 315.244
     },
     {
       "id": "dev_q38",
@@ -693,7 +700,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 383.004
+      "latency_ms": 351.961
     },
     {
       "id": "dev_q39",
@@ -708,7 +715,7 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 363.492
+      "latency_ms": 348.94
     },
     {
       "id": "dev_q40",
@@ -724,22 +731,22 @@
         "official_doc",
         "ci_cd_log"
       ],
-      "latency_ms": 287.249
+      "latency_ms": 358.789
     },
     {
       "id": "dev_q41",
       "category": "multi_claim",
       "question": "What metrics port does ServerWest use now?",
       "gold_type": "value",
-      "answer_text": "ServerWest metrics_port: 9100 [global] (status: current, valid: 2026-03-18T10:00:00 to present, sources: official_doc)",
+      "answer_text": "ServerWest metrics_port: 9200 [global] (status: current, valid: 2026-04-24T10:00:00 to present, sources: official_doc)",
       "predicted_status": "current",
-      "correct": false,
+      "correct": true,
       "abstention_correct": true,
-      "stale": true,
+      "stale": false,
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 261.65
+      "latency_ms": 296.401
     },
     {
       "id": "dev_q42",
@@ -754,7 +761,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 250.321
+      "latency_ms": 313.137
     },
     {
       "id": "dev_q43",
@@ -769,7 +776,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 280.998
+      "latency_ms": 323.431
     },
     {
       "id": "dev_q44",
@@ -784,7 +791,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 302.404
+      "latency_ms": 330.121
     },
     {
       "id": "dev_q45",
@@ -799,7 +806,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 276.934
+      "latency_ms": 315.648
     },
     {
       "id": "dev_q46",
@@ -815,7 +822,7 @@
         "official_doc",
         "runbook"
       ],
-      "latency_ms": 322.155
+      "latency_ms": 401.059
     },
     {
       "id": "dev_q47",
@@ -831,7 +838,7 @@
         "official_doc",
         "engineering_email"
       ],
-      "latency_ms": 214.959
+      "latency_ms": 352.845
     },
     {
       "id": "dev_q48",
@@ -847,7 +854,7 @@
         "official_doc",
         "ci_cd_log"
       ],
-      "latency_ms": 250.55
+      "latency_ms": 305.344
     },
     {
       "id": "dev_q49",
@@ -862,7 +869,7 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 231.524
+      "latency_ms": 287.232
     },
     {
       "id": "dev_q50",
@@ -878,7 +885,7 @@
         "official_doc",
         "engineering_email"
       ],
-      "latency_ms": 244.382
+      "latency_ms": 272.632
     },
     {
       "id": "dev_q51",
@@ -893,7 +900,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 93.467
+      "latency_ms": 96.632
     },
     {
       "id": "dev_q52",
@@ -908,7 +915,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 250.249
+      "latency_ms": 263.326
     },
     {
       "id": "dev_q53",
@@ -923,7 +930,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 225.887
+      "latency_ms": 298.796
     },
     {
       "id": "dev_q54",
@@ -938,7 +945,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 279.788
+      "latency_ms": 252.127
     },
     {
       "id": "dev_q55",
@@ -953,7 +960,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 252.329
+      "latency_ms": 285.4
     },
     {
       "id": "dev_q56",
@@ -968,7 +975,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 268.763
+      "latency_ms": 341.505
     },
     {
       "id": "dev_q57",
@@ -983,7 +990,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 226.996
+      "latency_ms": 244.991
     },
     {
       "id": "dev_q58",
@@ -998,7 +1005,7 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 1.078
+      "latency_ms": 2.275
     },
     {
       "id": "dev_q59",
@@ -1013,7 +1020,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 238.547
+      "latency_ms": 302.516
     },
     {
       "id": "dev_q60",
@@ -1028,7 +1035,7 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 246.903
+      "latency_ms": 257.641
     },
     {
       "id": "dev_q61",
@@ -1041,7 +1048,7 @@
       "abstention_correct": true,
       "stale": false,
       "sources": [],
-      "latency_ms": 274.972
+      "latency_ms": 369.819
     },
     {
       "id": "dev_q62",
@@ -1054,7 +1061,7 @@
       "abstention_correct": true,
       "stale": false,
       "sources": [],
-      "latency_ms": 294.571
+      "latency_ms": 339.297
     },
     {
       "id": "dev_q63",
@@ -1067,7 +1074,7 @@
       "abstention_correct": true,
       "stale": false,
       "sources": [],
-      "latency_ms": 282.091
+      "latency_ms": 282.176
     },
     {
       "id": "dev_q64",
@@ -1083,22 +1090,20 @@
         "engineering_email",
         "jira_ticket"
       ],
-      "latency_ms": 196.658
+      "latency_ms": 299.919
     },
     {
       "id": "dev_q65",
       "category": "unanswerable_disputed",
       "question": "What was EdgeProxy cache backend before January 10?",
       "gold_type": "unknown",
-      "answer_text": "EdgeProxy python_version: Python 3.10 [global] (status: historical, valid: 2026-01-05T10:00:00 to 2026-02-10T10:00:00, sources: official_doc)",
-      "predicted_status": "historical",
-      "correct": false,
-      "abstention_correct": false,
+      "answer_text": "unknown: no verified memory found matching this query and time/context filter.",
+      "predicted_status": "unknown",
+      "correct": true,
+      "abstention_correct": true,
       "stale": false,
-      "sources": [
-        "official_doc"
-      ],
-      "latency_ms": 38.523
+      "sources": [],
+      "latency_ms": 44.782
     },
     {
       "id": "dev_q66",
@@ -1114,7 +1119,7 @@
         "official_doc",
         "ci_cd_log"
       ],
-      "latency_ms": 339.309
+      "latency_ms": 330.555
     },
     {
       "id": "dev_q67",
@@ -1129,33 +1134,37 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 362.276
+      "latency_ms": 349.537
     },
     {
       "id": "dev_q68",
       "category": "distractors",
       "question": "What Python version does StagingSandbox run?",
       "gold_type": "value",
-      "answer_text": "unknown: no verified memory found matching this query and time/context filter.",
-      "predicted_status": "unknown",
-      "correct": false,
-      "abstention_correct": false,
+      "answer_text": "StagingSandbox python_version: Python 3.9 [global] (status: current, valid: 2026-03-15T10:00:00 to present, sources: official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
       "stale": false,
-      "sources": [],
-      "latency_ms": 229.801
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 259.109
     },
     {
       "id": "dev_q69",
       "category": "distractors",
       "question": "What database engine does LegacyArchiver use in archive?",
       "gold_type": "value",
-      "answer_text": "unknown: no verified memory found matching this query and time/context filter.",
-      "predicted_status": "unknown",
-      "correct": false,
-      "abstention_correct": false,
+      "answer_text": "LegacyArchiver database_engine: PostgreSQL 11 [archive] (status: current, valid: 2026-04-04T10:00:00 to present, sources: official_doc)",
+      "predicted_status": "current",
+      "correct": true,
+      "abstention_correct": true,
       "stale": false,
-      "sources": [],
-      "latency_ms": 253.581
+      "sources": [
+        "official_doc"
+      ],
+      "latency_ms": 281.224
     },
     {
       "id": "dev_q70",
@@ -1170,7 +1179,7 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 222.11
+      "latency_ms": 328.326
     }
   ]
 }
