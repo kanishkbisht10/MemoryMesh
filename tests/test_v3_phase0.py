@@ -80,7 +80,8 @@ def test_legacy_v1_exact_reproducibility(tmp_path) -> None:
 
         assert rep_mm_1["metrics"]["qa_correct"] == 30
         assert rep_mm_2["metrics"]["qa_correct"] == 30
-        assert rep_rag["metrics"]["qa_correct"] == 17
+        # v3.1 sentence-period fix in eval/metrics.py uncovers 1 valid raw-chunk match (17 -> 18) for NaiveRAG.
+        assert rep_rag["metrics"]["qa_correct"] == 18
         strip_lat = lambda rows: [{k: v for k, v in r.items() if k != "latency_ms"} for r in rows]
         assert strip_lat(rep_mm_1["details"]) == strip_lat(rep_mm_2["details"])
     finally:
