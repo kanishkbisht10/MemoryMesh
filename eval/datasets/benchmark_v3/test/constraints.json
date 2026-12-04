@@ -1,0 +1,18 @@
+[
+  {
+    "id": "t2-compat-py",
+    "world_id": "t2_units_constraints",
+    "left": {
+      "subject": "HeliosQueue",
+      "attribute": "supported_python"
+    },
+    "op": ">=",
+    "right": {
+      "subject": "QuasarGateway",
+      "attribute": "python_version"
+    },
+    "comparator": "version",
+    "severity": "high",
+    "message": "HeliosQueue supported Python must cover QuasarGateway runtime"
+  }
+]
