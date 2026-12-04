@@ -11,10 +11,29 @@ import type {
   ReviewItem,
 } from './types'
 
-const API_BASE =
-  typeof window !== 'undefined' && window.location.port === '5173'
-    ? '/api'
-    : ''
+declare global {
+  interface Window {
+    __MEMORYMESH_CONFIG__?: {
+      API_BASE_URL?: string
+    }
+  }
+}
+
+function resolveApiBase(): string {
+  if (typeof window !== 'undefined' && window.__MEMORYMESH_CONFIG__?.API_BASE_URL) {
+    return window.__MEMORYMESH_CONFIG__.API_BASE_URL.replace(/\/+$/, '')
+  }
+  const envUrl = (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_API_BASE_URL
+  if (envUrl && envUrl.trim()) {
+    return envUrl.trim().replace(/\/+$/, '')
+  }
+  if (typeof window !== 'undefined' && window.location.port === '5173') {
+    return '/api'
+  }
+  return ''
+}
+
+const API_BASE = resolveApiBase()
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
