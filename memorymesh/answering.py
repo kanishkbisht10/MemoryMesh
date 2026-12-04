@@ -11,7 +11,7 @@ from typing import Any, Optional
 
 import httpx
 
-from memorymesh.config import CACHE_PATH, GEMINI_MODEL
+from memorymesh.config import ABSTENTION_MIN_CONFIDENCE, CACHE_PATH, GEMINI_MODEL
 from memorymesh.retriever import MemoryRetriever, RetrievedMemory
 from memorymesh.schema import MemoryNode
 
@@ -86,8 +86,9 @@ def verify_grounded_output(rendered_text: str, facts: list[MemoryNode], question
 
 
 def _extract_query_entities(question: str) -> list[str]:
-    # Ignore leading question word if capitalized
-    words = re.findall(r"[A-Za-z0-9_-]+", question)
+    # Strip contrasting clauses ("despite ...", "ignoring ...") so distractor entities aren't treated as the target
+    focus_q = re.split(r"\b(?:despite|ignoring)\b", question, maxsplit=1, flags=re.IGNORECASE)[0]
+    words = re.findall(r"[A-Za-z0-9_-]+", focus_q)
     entities: list[str] = []
     for idx, w in enumerate(words):
         if idx == 0 and w.lower() in {"what", "which", "who", "when", "where", "how", "is", "does", "did"}:
@@ -98,15 +99,27 @@ def _extract_query_entities(question: str) -> list[str]:
     return entities
 
 
+def _token_stem_overlap(q_tokens: set[str], target_tokens: set[str]) -> bool:
+    if q_tokens & target_tokens:
+        return True
+    aliases = {"owns": "owner", "owned": "owner", "ownership": "owner"}
+    mapped_q = {aliases.get(t, t) for t in q_tokens}
+    if mapped_q & target_tokens:
+        return True
+    for qt in mapped_q:
+        for tt in target_tokens:
+            if len(qt) >= 5 and len(tt) >= 5 and qt[:5] == tt[:5]:
+                return True
+    return False
+
+
 def _is_relevant_hit(question: str, hit: RetrievedMemory, explicit_context: Optional[str]) -> bool:
     node = hit.node
     q_lower = question.lower()
 
     # 1. Explicit context mismatch -> abstain if only global fallback exists and query asks about a specific env
     if explicit_context and node.context != explicit_context:
-        # Allow global facts only if attribute/subject strongly matches AND query isn't asking for env-scoped missing fact
-        if explicit_context in {"dev", "archive"} and node.context == "global":
-            # Check if query asks specifically "in dev" for an attribute not stored in dev
+        if explicit_context in {"dev", "archive", "us-east", "eu-west"} and node.context == "global":
             if f"in {explicit_context}" in q_lower and hit.semantic_score < 0.72:
                 return False
 
@@ -119,16 +132,15 @@ def _is_relevant_hit(question: str, hit: RetrievedMemory, explicit_context: Opti
 
     # 3. Attribute/content overlap check to catch unknown attributes on a known entity
     q_tokens = {t for t in re.findall(r"[a-z0-9]+", q_lower) if len(t) >= 3 and t not in _STOPWORDS}
-    # Remove entity tokens from q_tokens so we test attribute/concept match
     subj_tokens = set(re.findall(r"[a-z0-9]+", node.subject.lower()))
     attr_tokens = set(re.findall(r"[a-z0-9]+", node.attribute.lower()))
     val_tokens = set(re.findall(r"[a-z0-9]+", node.value.lower()))
-    q_attr_tokens = q_tokens - subj_tokens - {"january", "february", "march", "april", "may", "june"}
+    q_attr_tokens = q_tokens - subj_tokens - {"january", "february", "march", "april", "may", "june", "settled"}
 
     if q_attr_tokens:
-        overlap = q_attr_tokens & (attr_tokens | val_tokens)
-        if not overlap and hit.semantic_score < 0.58:
-            return False
+        if not _token_stem_overlap(q_attr_tokens, attr_tokens | val_tokens):
+            if hit.semantic_score < 0.76:
+                return False
 
     return True
 
@@ -210,12 +222,28 @@ class AnswerSynthesizer:
             query=question,
             as_of=as_of,
             context=context,
-            top_k=top_k,
+            top_k=max(top_k, 15),
             include_disputed=True,
         )
         relevant = [h for h in hits if _is_relevant_hit(question, h, context)]
 
-        if not relevant:
+        # Value-verification fallback (e.g. "Does EdgeProxy use Memcached?"):
+        # if a mentioned historical/rejected value maps to an attribute on that entity, return current value for that attribute.
+        if not relevant and hits:
+            q_lower = question.lower()
+            q_entities = _extract_query_entities(question)
+            q_vals = {t for t in re.findall(r"[a-z0-9_.-]+", q_lower) if len(t) >= 4 and t not in _STOPWORDS}
+            if q_entities and q_vals:
+                matched_attrs: set[tuple[str, str]] = set()
+                for m in self.retriever.store.list_memories():
+                    if any(e.lower() in m.subject.lower() for e in q_entities):
+                        m_val_tokens = set(re.findall(r"[a-z0-9_.-]+", m.value.lower()))
+                        if q_vals & m_val_tokens:
+                            matched_attrs.add((m.subject, m.attribute))
+                if matched_attrs:
+                    relevant = [h for h in hits if (h.node.subject, h.node.attribute) in matched_attrs]
+
+        if not relevant or (relevant[0].node.status != "disputed" and relevant[0].temporal_confidence < ABSTENTION_MIN_CONFIDENCE):
             return SynthesizedAnswer(
                 question=question,
                 answer_text="unknown: no verified memory found matching this query and time/context filter.",
