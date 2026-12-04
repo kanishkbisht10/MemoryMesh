@@ -712,30 +712,47 @@ def main() -> None:
             st.dataframe(pd.DataFrame(eval_data["details"]), width="stretch", hide_index=True)
 
     with tab_eval:
-        st.subheader("MemoryMesh v3 Evaluation Dashboard & Ablation Reports")
+        st.subheader("MemoryMesh v3.1 Evaluation Dashboard & Ablation Reports")
         reports_dir = Path(__file__).resolve().parent / "eval" / "reports"
-        test_comp_path = reports_dir / "benchmark_v2_test_comparison.json"
-        ablation_path = reports_dir / "ablations_benchmark_v2_dev.json"
+        v3_test_path = reports_dir / "benchmark_v3_test_comparison.json"
+        v2_test_path = reports_dir / "benchmark_v2_test_comparison.json"
+        v3_ablation_path = reports_dir / "ablations_benchmark_v3_dev.json"
+        v2_ablation_path = reports_dir / "ablations_benchmark_v2_dev.json"
         public_path = reports_dir / "longmemeval_public_subset.json"
 
+        test_comp_path = v3_test_path if v3_test_path.exists() else v2_test_path
+        ablation_path = v3_ablation_path if v3_ablation_path.exists() else v2_ablation_path
+
         if test_comp_path.exists():
-            st.markdown("#### Locked `benchmark_v2/test` Split Results (14 Categories, 70 Questions)")
+            if test_comp_path == v3_test_path:
+                st.markdown("#### Locked `benchmark_v3/test` Split Results (15 Categories, 200 Unseen Questions, 5 Worlds)")
+            else:
+                st.markdown("#### Locked `benchmark_v2/test` Split Results (14 Categories, 70 Questions)")
             test_reps = json.loads(test_comp_path.read_text(encoding="utf-8"))
-            summary_rows = [
-                {
-                    "System": r["system"],
-                    "QA Correct": f"{r['metrics']['qa_correct']}/{r['metrics']['total_questions']}",
-                    "QA Accuracy (%)": round(r["metrics"]["qa_accuracy"] * 100.0, 1),
-                    "Abstention (%)": round((r["metrics"].get("abstention_accuracy") or 0.0) * 100.0, 1),
-                    "Staleness (%)": round(r["metrics"]["staleness_error"] * 100.0, 1),
-                    "Hit@5 (%)": round(r["metrics"]["retrieval"]["hit@5"] * 100.0, 1),
-                    "MRR": round(r["metrics"]["retrieval"]["mrr"], 3),
-                    "Extraction F1": round((r["metrics"].get("extraction") or {}).get("f1", 0.0), 3),
-                    "Decision Acc (%)": round(((r["metrics"].get("decision") or {}).get("accuracy", 0.0)) * 100.0, 1),
-                    "Median (ms)": round(r["metrics"]["latency"]["median_ms"], 2),
-                }
-                for r in test_reps
-            ]
+            summary_rows = []
+            for r in test_reps:
+                ci = r["metrics"].get("qa_ci_95")
+                if isinstance(ci, (list, tuple)) and len(ci) == 2:
+                    ci_str = f"[{ci[0] * 100:.1f}–{ci[1] * 100:.1f}%]"
+                elif isinstance(ci, dict):
+                    ci_str = f"[{ci['low'] * 100:.1f}–{ci['high'] * 100:.1f}%]"
+                else:
+                    ci_str = ""
+                summary_rows.append(
+                    {
+                        "System": r["system"],
+                        "QA Correct": f"{r['metrics']['qa_correct']}/{r['metrics']['total_questions']}",
+                        "QA Accuracy (%)": round(r["metrics"]["qa_accuracy"] * 100.0, 1),
+                        "95% CI": ci_str,
+                        "Abstention (%)": round((r["metrics"].get("abstention_accuracy") or 0.0) * 100.0, 1),
+                        "Staleness (%)": round(r["metrics"]["staleness_error"] * 100.0, 1),
+                        "Hit@5 (%)": round(r["metrics"]["retrieval"]["hit@5"] * 100.0, 1),
+                        "MRR": round(r["metrics"]["retrieval"]["mrr"], 3),
+                        "Extraction F1": round((r["metrics"].get("extraction") or {}).get("f1", 0.0), 3),
+                        "Decision Acc (%)": round(((r["metrics"].get("decision") or {}).get("accuracy", 0.0)) * 100.0, 1),
+                        "Median (ms)": round(r["metrics"]["latency"]["median_ms"], 2),
+                    }
+                )
             st.dataframe(pd.DataFrame(summary_rows), width="stretch", hide_index=True)
 
             cat_chart_rows = []
@@ -760,11 +777,12 @@ def main() -> None:
                 fig_cat.update_layout(height=420, xaxis_tickangle=-35)
                 st.plotly_chart(fig_cat, width="stretch")
         else:
-            st.info("No locked test comparison saved yet in `eval/reports/benchmark_v2_test_comparison.json`.")
+            st.info("No locked test comparison saved yet in `eval/reports/benchmark_v3_test_comparison.json`.")
 
         if ablation_path.exists():
-            st.markdown("#### Ablation Study (`benchmark_v2/dev`)")
+            st.markdown(f"#### Ablation Study (`{'benchmark_v3/dev' if ablation_path == v3_ablation_path else 'benchmark_v2/dev'}`)")
             abl_rows = json.loads(ablation_path.read_text(encoding="utf-8"))
+            base_acc = abl_rows[0]["qa_accuracy"] * 100.0 if abl_rows else 0.0
             st.dataframe(
                 pd.DataFrame(
                     [
@@ -772,6 +790,7 @@ def main() -> None:
                             "Variant": a["variant"],
                             "QA Correct": f"{a['qa_correct']}/{a['total_questions']}",
                             "QA Acc (%)": round(a["qa_accuracy"] * 100.0, 1),
+                            "Delta (%)": f"{round((a['qa_accuracy'] * 100.0) - base_acc, 1):+.1f}%",
                             "Abstention (%)": round((a.get("abstention_accuracy") or 0.0) * 100.0, 1),
                             "Staleness (%)": round(a["staleness_error"] * 100.0, 1),
                             "Hit@5 (%)": round(a["hit_at_5"] * 100.0, 1),
@@ -787,8 +806,9 @@ def main() -> None:
             )
 
         if public_path.exists():
-            st.markdown("#### Public Subset: LongMemEval (`knowledge-update` & `temporal-reasoning`)")
             pub = json.loads(public_path.read_text(encoding="utf-8"))
+            n_pub = pub.get("total_questions", pub.get("reports", [{}])[0].get("total_questions", 50))
+            st.markdown(f"#### Public Subset: LongMemEval ({n_pub} Instances: `knowledge-update` & `temporal-reasoning`)")
             st.dataframe(
                 pd.DataFrame(
                     [
