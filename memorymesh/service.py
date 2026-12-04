@@ -22,6 +22,7 @@ from memorymesh.config import (
     EVAL_RESULTS_PATH,
     QUESTIONS_PATH,
     RETRIEVAL_MODE,
+    get_runtime_settings,
 )
 from memorymesh.consolidation import ConsolidationEngine
 from memorymesh.constraints import ConstraintAlert, ConstraintEngine, ConstraintRule
@@ -38,11 +39,11 @@ class MemoryService:
 
     def __init__(
         self,
-        db_path: Path | str = DB_PATH,
-        cache_path: Path | str = CACHE_PATH,
-        enable_nli: bool = True,
+        db_path: Path | str | None = None,
+        cache_path: Path | str | None = None,
+        enable_nli: Optional[bool] = None,
         use_live_api: bool = True,
-        retrieval_mode: str = RETRIEVAL_MODE,
+        retrieval_mode: Optional[str] = None,
         entity_guard: str = ENTITY_GUARD,
         enable_multi_claim: bool = ENABLE_MULTI_CLAIM,
         enable_canonicalizer: bool = ENABLE_CANONICALIZER,
@@ -50,10 +51,20 @@ class MemoryService:
         enable_consensus: bool = ENABLE_CONSENSUS,
         enable_reliability_learning: bool = ENABLE_RELIABILITY_LEARNING,
     ):
+        cfg = get_runtime_settings()
+        resolved_db = Path(db_path) if db_path is not None else cfg["db_path"]
+        resolved_cache = Path(cache_path) if cache_path is not None else cfg["cache_path"]
+        resolved_nli = (not cfg["lite_mode"]) if enable_nli is None else enable_nli
+        resolved_mode = (
+            ("hybrid" if cfg["lite_mode"] else RETRIEVAL_MODE)
+            if retrieval_mode is None
+            else retrieval_mode
+        )
+        self.lite_mode = cfg["lite_mode"]
         self.pipeline = MemoryMeshPipeline(
-            db_path=db_path,
-            cache_path=cache_path,
-            enable_nli=enable_nli,
+            db_path=resolved_db,
+            cache_path=resolved_cache,
+            enable_nli=resolved_nli,
             use_live_api=use_live_api,
             entity_guard=entity_guard,
             enable_multi_claim=enable_multi_claim,
@@ -67,7 +78,7 @@ class MemoryService:
         self.retriever = MemoryRetriever(
             self.store,
             self.pipeline.normalizer,
-            retrieval_mode=retrieval_mode,
+            retrieval_mode=resolved_mode,
         )
         self.baseline = NaiveRAGBaseline(self.pipeline.normalizer)
         self.review_manager = ReviewQueueManager(
