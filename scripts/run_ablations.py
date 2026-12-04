@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 from typing import Any
@@ -24,13 +25,18 @@ CONFIGS: list[tuple[str, dict[str, Any]]] = [
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset", default="benchmark_v3")
+    args = parser.parse_args()
+    ds = args.dataset
+
     results: list[dict[str, Any]] = []
     for label, kwargs in CONFIGS:
         sys = MemoryMeshSystem(system_name=label, **kwargs)
         try:
             rep = evaluate_dataset(
                 system=sys,
-                dataset="benchmark_v2",
+                dataset=ds,
                 split="dev",
                 seed=42,
                 from_tuning=True,
@@ -57,13 +63,13 @@ def main() -> None:
             sys.close()
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    json_path = REPORTS_DIR / "ablations_benchmark_v2_dev.json"
-    md_path = REPORTS_DIR / "ablations_benchmark_v2_dev.md"
+    json_path = REPORTS_DIR / f"ablations_{ds}_dev.json"
+    md_path = REPORTS_DIR / f"ablations_{ds}_dev.md"
     json_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
 
     base_acc = results[0]["qa_accuracy"] if results else 0.0
     lines = [
-        "# MemoryMesh v3 Ablation Study (`benchmark_v2/dev`)",
+        f"# MemoryMesh v3.1 Ablation Study (`{ds}/dev`)",
         "",
         "| Variant | QA Correct | QA Acc | Delta vs Full | Abstention | Staleness | Hit@5 | MRR | Extraction F1 | Decision Acc | Median (ms) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
