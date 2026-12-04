@@ -1,5 +1,15 @@
 # Changelog
 
+## v3.1.0 — Evaluator Audit, 400-Question Benchmark v3, Fair Reader & Free LLM Router
+
+### Added & Fixed
+- **Evaluator Sentence-Period Fix & 95% Wilson CIs (`eval/metrics.py`, `eval/harness.py`, `scripts/audit_dev_failures.py`)**: Fixed trailing sentence-period rejection (`(?![a-z0-9]|\.\d)`) in `contains_term` so valid answers at sentence ends (`"PostgreSQL 16."`, `"5671."`) grade accurately across raw RAG chunks; added `wilson_ci_95` and multi-world evaluation grouping (`world_id`).
+- **400-Question World-Split Benchmark (`eval/datasets/benchmark_v3/`, `scripts/generate_benchmark_v3.py`, `scripts/validate_benchmark.py`)**: Expanded from 140 to **400 questions** (`1,306` messages, `15` categories, `dev` 200q across 4 worlds / locked `test` 200q across 5 fresh worlds, including 520-message `stress_scale` worlds) with zero entity/template overlap between `dev` and SHA-256 locked `test`.
+- **Fair Reader Baseline (`memorymesh/baselines/strong_rag_reader.py`)**: Added `StrongRAGReaderSystem` (`strong_rag_reader`) pairing hybrid+cross-encoder top-5 retrieval with a timestamp/source/conflict-aware answer reader (cached `FreeLLMRouter` when keys are configured, deterministic reader fallback offline).
+- **Free Gemini -> Groq Router (`memorymesh/llm_router.py`, `memorymesh/config.py`, `memorymesh/normalizer.py`, `memorymesh/extractor.py`)**: Implemented `FreeLLMRouter` with `.env` auto-loading, per-provider `RPM`/`RPD` sliding-window rate limits, exponential backoff failover across free Gemini & Groq models, batched claim extraction, content-hash resumable JSON caching, JSON repair retries, cross-provider judging, and borderline entity-merge adjudication.
+- **Dev-Driven Accuracy & Scale Upgrades (`memorymesh/extractor.py`, `memorymesh/retriever.py`, `memorymesh/answering.py`)**: Added verb-before-attribute parsing, `"for legacy/integration tests"` stripping, region context extraction (`us-east`/`eu-west`), SQL DB shorthand, entity-indexed retrieval safety net for large (`>40`-node) graphs, ownership/stem matching, and stricter `unknown` abstention (`ABSTENTION_MIN_CONFIDENCE`), verified with **0 regressions on `legacy_v1` (`30/30`)**.
+- **50-Instance LongMemEval Check & Updated UI (`scripts/download_longmemeval_subset.py`, `app.py`)**: Expanded LongMemEval subset evaluation to `50` stratified questions offline and updated the Streamlit **📈 Evaluation** tab to display `benchmark_v3` locked test results, 95% CIs, ablations, and 50-question public subset metrics.
+
 ## v3.0.0 — Accuracy, Evaluation & Credibility Release (Phases 0–8)
 
 ### Schema Migrations (`PRAGMA user_version`)
