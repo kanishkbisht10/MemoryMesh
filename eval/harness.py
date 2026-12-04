@@ -415,45 +415,63 @@ def evaluate_dataset(
         _log_test_split_access(dataset, system.name, seed)
 
     messages, questions, constraints = _load_dataset_split(dataset, split)
-    ingest_res = system.ingest(messages, constraints=constraints)
+    worlds = list(dict.fromkeys(m.get("world_id", "default") for m in messages)) or ["default"]
 
     rows: list[dict[str, Any]] = []
     retrieved_lists: list[list[dict[str, Any]]] = []
     latencies: list[float] = []
+    ordered_questions: list[dict[str, Any]] = []
+    ordered_messages: list[dict[str, Any]] = []
+    all_pred_claims: list[Any] = []
+    all_pred_decisions: list[str] = []
 
-    for q in questions:
-        res = system.answer(q)
-        gold_type = q.get("gold_type", "disputed" if q.get("expect_disputed") else "value")
-        ok, abst_ok, stale = check_qa_match(
-            res["answer_text"],
-            q.get("expected_keywords", []),
-            q.get("forbidden_keywords", []),
-            gold_type=gold_type,
-            predicted_status=res["status"],
-        )
+    for w_id in worlds:
+        w_msgs = [m for m in messages if m.get("world_id", "default") == w_id]
+        w_qs = [q for q in questions if q.get("world_id", "default") == w_id]
+        w_cons = [c for c in constraints if c.get("world_id", "default") == w_id]
+        if not w_msgs and not w_qs:
+            continue
 
-        rows.append(
-            {
-                "id": q["id"],
-                "category": q["category"],
-                "question": q["question"],
-                "gold_type": gold_type,
-                "answer_text": res["answer_text"],
-                "predicted_status": res["status"],
-                "correct": ok,
-                "abstention_correct": abst_ok,
-                "stale": stale,
-                "sources": res.get("sources", []),
-                "latency_ms": res["latency_ms"],
-            }
-        )
-        retrieved_lists.append(res.get("retrieved", []))
-        latencies.append(res["latency_ms"])
+        ingest_res = system.ingest(w_msgs, constraints=w_cons)
+        ordered_messages.extend(w_msgs)
+        all_pred_claims.extend(ingest_res.get("claims", [[] for _ in w_msgs]))
+        all_pred_decisions.extend(ingest_res.get("decisions", ["NONE" for _ in w_msgs]))
 
-    gold_claims = [m.get("gold_claims", []) for m in messages]
-    gold_decisions = [m["gold_decision"] for m in messages if "gold_decision" in m]
+        for q in w_qs:
+            res = system.answer(q)
+            gold_type = q.get("gold_type", "disputed" if q.get("expect_disputed") else "value")
+            ok, abst_ok, stale = check_qa_match(
+                res["answer_text"],
+                q.get("expected_keywords", []),
+                q.get("forbidden_keywords", []),
+                gold_type=gold_type,
+                predicted_status=res["status"],
+            )
+
+            rows.append(
+                {
+                    "id": q["id"],
+                    "world_id": w_id,
+                    "category": q["category"],
+                    "question": q["question"],
+                    "gold_type": gold_type,
+                    "answer_text": res["answer_text"],
+                    "predicted_status": res["status"],
+                    "correct": ok,
+                    "abstention_correct": abst_ok,
+                    "stale": stale,
+                    "sources": res.get("sources", []),
+                    "latency_ms": res["latency_ms"],
+                }
+            )
+            retrieved_lists.append(res.get("retrieved", []))
+            latencies.append(res["latency_ms"])
+            ordered_questions.append(q)
+
+    gold_claims = [m.get("gold_claims", []) for m in ordered_messages]
+    gold_decisions = [m["gold_decision"] for m in ordered_messages if "gold_decision" in m]
     pred_decisions = (
-        [d for m, d in zip(messages, ingest_res["decisions"]) if "gold_decision" in m]
+        [d for m, d in zip(ordered_messages, all_pred_decisions) if "gold_decision" in m]
         if gold_decisions
         else None
     )
@@ -461,9 +479,9 @@ def evaluate_dataset(
     metrics = compute_all_metrics(
         question_rows=rows,
         retrieved_lists=retrieved_lists,
-        questions=questions,
+        questions=ordered_questions,
         latencies_ms=latencies,
-        predicted_claims_per_msg=ingest_res.get("claims"),
+        predicted_claims_per_msg=all_pred_claims if all_pred_claims else None,
         gold_claims_per_msg=gold_claims if any(gold_claims) else None,
         predicted_decisions=pred_decisions,
         gold_decisions=gold_decisions or None,
@@ -491,12 +509,14 @@ def format_report_markdown(reports: list[dict[str, Any]]) -> str:
     lines = [
         "# MemoryMesh v3 Evaluation Report",
         "",
-        "| System | Dataset | Split | QA Accuracy | Abstention | Staleness | Hit@5 | MRR | Extraction F1 | Decision Acc | Median (ms) |",
-        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| System | Dataset | Split | QA Accuracy (95% CI) | Abstention | Staleness | Hit@5 | MRR | Extraction F1 | Decision Acc | Median (ms) |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for rep in reports:
         m = rep["metrics"]
-        qa = f"{m['qa_correct']}/{m['total_questions']} ({m['qa_accuracy']*100:.1f}%)"
+        ci = m.get("qa_ci_95")
+        ci_str = f" [{ci[0]*100:.1f}–{ci[1]*100:.1f}%]" if ci else ""
+        qa = f"{m['qa_correct']}/{m['total_questions']} ({m['qa_accuracy']*100:.1f}%){ci_str}"
         abst = f"{m['abstention_accuracy']*100:.1f}%" if m["abstention_accuracy"] is not None else "n/a"
         stale = f"{m['staleness_error']*100:.1f}%"
         hit5 = f"{m['retrieval']['hit@5']*100:.1f}%"
