@@ -12,6 +12,7 @@ from typing import Any, Optional
 import httpx
 
 from memorymesh.config import CACHE_PATH, ENABLE_MULTI_CLAIM, GEMINI_MODEL, GROQ_MODEL
+from memorymesh.llm_router import FreeLLMRouter
 from memorymesh.schema import ExtractedClaim
 
 EXTRACTION_SYSTEM_PROMPT = """You extract structured factual claims from engineering/DevOps messages.
@@ -51,11 +52,13 @@ class ClaimExtractor:
         cache_path: Path | str = CACHE_PATH,
         enable_multi_claim: bool = ENABLE_MULTI_CLAIM,
         enable_ollama: bool = False,
+        llm_router: Optional[FreeLLMRouter] = None,
     ):
         self.cache_path = Path(cache_path)
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
         self.enable_multi_claim = enable_multi_claim
         self.enable_ollama = enable_ollama
+        self.llm_router = llm_router
         self.cache: dict[str, list[dict[str, Any]]] = self._load_cache()
 
     def _load_cache(self) -> dict[str, list[dict[str, Any]]]:
@@ -207,6 +210,17 @@ class ClaimExtractor:
     def _extract_context_and_strip(text: str) -> tuple[str, str]:
         context = "global"
         cleaned = text.strip().rstrip(".")
+        if re.search(
+            r"\s+for\s+(?:compatibility|legacy|integration|regression)\s+(?:testing|tests)\s*$",
+            cleaned,
+            flags=re.IGNORECASE,
+        ):
+            cleaned = re.sub(
+                r"\s+for\s+(?:compatibility|legacy|integration|regression)\s+(?:testing|tests)\s*$",
+                "",
+                cleaned,
+                flags=re.IGNORECASE,
+            ).strip()
         m_ctx = re.search(
             r"\s+in\s+(global|prod|production|staging|stage|dev|development|archive|us-east|eu-west)(?:\s+(?:infrastructure|environment|cluster|env|cache))?\s*$",
             cleaned,
@@ -223,8 +237,6 @@ class ClaimExtractor:
             else:
                 context = raw_ctx
             cleaned = cleaned[: m_ctx.start()].strip()
-        elif re.search(r"\bfor\s+compatibility\s+testing\b", cleaned, flags=re.IGNORECASE):
-            cleaned = re.sub(r"\s+for\s+compatibility\s+testing\b", "", cleaned, flags=re.IGNORECASE).strip()
         return cleaned, context
 
     @staticmethod
@@ -345,7 +357,7 @@ class ClaimExtractor:
                 }
             ]
 
-        # 4. Base OS / metrics port / instance type / timeout / compression / encryption
+        # 4. Base OS / DB engine / metrics port / instance type / timeout / compression / encryption
         m_os = re.match(rf"^({subj_pat})\s+(?:runs\s+on|uses)\s+(Ubuntu\s+[0-9.]+(?:\s+LTS)?)$", s, flags=re.IGNORECASE)
         if m_os:
             return [
@@ -353,6 +365,25 @@ class ClaimExtractor:
                     "subject": cls._clean_subject_phrase(m_os.group(1)),
                     "attribute": "base_os",
                     "value": m_os.group(2).strip(),
+                    "time": timestamp,
+                    "context": context,
+                    "certainty": 0.9,
+                    "depends_on": deps,
+                }
+            ]
+
+        m_db = re.match(
+            rf"^({subj_pat})\s+(?:uses|runs|migrated\s+to|upgraded\s+to|is\s+on)\s+"
+            r"((?:PostgreSQL|Postgres|MySQL|SQLite|MariaDB|MongoDB|DynamoDB)(?:\s+[0-9.]+)?)$",
+            s,
+            flags=re.IGNORECASE,
+        )
+        if m_db:
+            return [
+                {
+                    "subject": cls._clean_subject_phrase(m_db.group(1)),
+                    "attribute": "database_engine",
+                    "value": m_db.group(2).strip(),
                     "time": timestamp,
                     "context": context,
                     "certainty": 0.9,
@@ -473,6 +504,40 @@ class ClaimExtractor:
                 }
             ]
 
+        # Verb-before-attribute updates: "<Subj> updated metrics port to 9200"
+        m_upd_attr = re.match(
+            rf"^({subj_pat})\s+(?:updated|changed|upgraded|migrated|set|raised|switched)\s+"
+            r"(?:the\s+|its\s+)?([a-zA-Z][a-zA-Z0-9_ -]{1,35}?)\s+to\s+(.+)$",
+            s,
+            flags=re.IGNORECASE,
+        )
+        if m_upd_attr:
+            raw_attr = m_upd_attr.group(2).strip().lower().replace(" ", "_")
+            val = re.sub(
+                r"\s+in\s+(?:January|February|March|April|May|June)\s*$",
+                "",
+                m_upd_attr.group(3).strip(),
+                flags=re.IGNORECASE,
+            )
+            claim_ctx = context
+            if raw_attr in {"region", "endpoint_region"} and claim_ctx == "global" and re.match(
+                r"^(?:us|eu|ap)-(?:east|west|central|south|north)(?:-\d+)?$",
+                val.strip(),
+                flags=re.IGNORECASE,
+            ):
+                claim_ctx = val.strip().lower()
+            return [
+                {
+                    "subject": cls._clean_subject_phrase(m_upd_attr.group(1)),
+                    "attribute": raw_attr,
+                    "value": val.strip(),
+                    "time": timestamp,
+                    "context": claim_ctx,
+                    "certainty": 0.88,
+                    "depends_on": deps,
+                }
+            ]
+
         # General "<Subj> <attr> <action_verb> <value>"
         m_gen = re.match(
             rf"^({subj_pat})\s+([a-zA-Z][a-zA-Z0-9_ -]{{1,35}}?)\s+"
@@ -485,13 +550,20 @@ class ClaimExtractor:
             raw_attr = m_gen.group(2).strip().lower().replace(" ", "_")
             # Remove filler like "in January" from trailing value
             val = re.sub(r"\s+in\s+(?:January|February|March|April|May|June)\s*$", "", m_gen.group(3).strip(), flags=re.IGNORECASE)
+            claim_ctx = context
+            if raw_attr in {"region", "endpoint_region"} and claim_ctx == "global" and re.match(
+                r"^(?:us|eu|ap)-(?:east|west|central|south|north)(?:-\d+)?$",
+                val.strip(),
+                flags=re.IGNORECASE,
+            ):
+                claim_ctx = val.strip().lower()
             return [
                 {
                     "subject": cls._clean_subject_phrase(m_gen.group(1)),
                     "attribute": raw_attr,
                     "value": val.strip(),
                     "time": timestamp,
-                    "context": context,
+                    "context": claim_ctx,
                     "certainty": 0.85,
                     "depends_on": deps,
                 }
@@ -576,9 +648,16 @@ class ClaimExtractor:
         raw_claims: Optional[list[dict[str, Any]]] = None
 
         if use_live_api:
+            if self.llm_router is not None:
+                prompt = f"{EXTRACTION_SYSTEM_PROMPT}\n\nMessage timestamp: {timestamp}\nMessage text: {text}"
+                r_out = self.llm_router.complete_json(prompt=prompt, task="single_extract")
+                if r_out.get("ok") and r_out.get("data") is not None:
+                    data = r_out["data"]
+                    raw_claims = data if isinstance(data, list) else data.get("claims", [data])
+                    backend = f"router:{r_out.get('provider', 'llm')}"
             gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
             groq_key = os.getenv("GROQ_API_KEY", "").strip()
-            if gemini_key:
+            if raw_claims is None and gemini_key:
                 try:
                     raw_claims = self._call_gemini(text, timestamp, gemini_key)
                     backend = "gemini"
