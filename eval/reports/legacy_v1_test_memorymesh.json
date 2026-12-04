@@ -7,6 +7,10 @@
     "total_questions": 30,
     "qa_correct": 30,
     "qa_accuracy": 1.0,
+    "qa_ci_95": [
+      0.8865,
+      1.0
+    ],
     "abstention_total": 1,
     "abstention_correct": 1,
     "abstention_accuracy": 1.0,
@@ -22,8 +26,8 @@
     "extraction": null,
     "decision": null,
     "latency": {
-      "median_ms": 258.64,
-      "p95_ms": 313.12
+      "median_ms": 485.43,
+      "p95_ms": 690.51
     },
     "by_category": {
       "current_state": {
@@ -67,6 +71,7 @@
   "details": [
     {
       "id": "q01",
+      "world_id": "default",
       "category": "current_state",
       "question": "What Python version does ServerA use now?",
       "gold_type": "value",
@@ -79,10 +84,11 @@
         "terraform_config",
         "official_doc"
       ],
-      "latency_ms": 649.232
+      "latency_ms": 1074.871
     },
     {
       "id": "q02",
+      "world_id": "default",
       "category": "time_travel",
       "question": "What Python version did ServerA use in January 2026?",
       "gold_type": "value",
@@ -95,10 +101,11 @@
         "official_doc",
         "runbook"
       ],
-      "latency_ms": 73.634
+      "latency_ms": 119.316
     },
     {
       "id": "q03",
+      "world_id": "default",
       "category": "time_travel",
       "question": "What Python version did ServerA use in March 2026?",
       "gold_type": "value",
@@ -111,10 +118,11 @@
         "ci_cd_log",
         "official_doc"
       ],
-      "latency_ms": 262.279
+      "latency_ms": 417.598
     },
     {
       "id": "q04",
+      "world_id": "default",
       "category": "current_state",
       "question": "What database engine does PaymentsDB run now?",
       "gold_type": "value",
@@ -126,10 +134,11 @@
       "sources": [
         "incident_postmortem"
       ],
-      "latency_ms": 310.695
+      "latency_ms": 463.155
     },
     {
       "id": "q05",
+      "world_id": "default",
       "category": "time_travel",
       "question": "What database engine did PaymentsDB run in February 2026?",
       "gold_type": "value",
@@ -141,10 +150,11 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 169.948
+      "latency_ms": 280.951
     },
     {
       "id": "q06",
+      "world_id": "default",
       "category": "time_travel",
       "question": "What database engine did PaymentsDB run in April 2026?",
       "gold_type": "value",
@@ -156,10 +166,11 @@
       "sources": [
         "incident_postmortem"
       ],
-      "latency_ms": 260.185
+      "latency_ms": 535.986
     },
     {
       "id": "q07",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What Python version does ServerB use in prod?",
       "gold_type": "value",
@@ -171,10 +182,11 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 240.705
+      "latency_ms": 434.549
     },
     {
       "id": "q08",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What Python version does ServerB use in staging?",
       "gold_type": "value",
@@ -186,10 +198,11 @@
       "sources": [
         "ci_cd_log"
       ],
-      "latency_ms": 211.411
+      "latency_ms": 481.17
     },
     {
       "id": "q09",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "How many replicas does PaymentsDB have in prod?",
       "gold_type": "value",
@@ -201,10 +214,11 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 249.515
+      "latency_ms": 481.628
     },
     {
       "id": "q10",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "How many replicas does PaymentsDB have in staging?",
       "gold_type": "value",
@@ -216,10 +230,11 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 200.099
+      "latency_ms": 467.662
     },
     {
       "id": "q11",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What TLS version does IngressGateway use in prod?",
       "gold_type": "value",
@@ -231,10 +246,11 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 265.261
+      "latency_ms": 568.847
     },
     {
       "id": "q12",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What TLS version does IngressGateway use in staging?",
       "gold_type": "value",
@@ -246,10 +262,11 @@
       "sources": [
         "ci_cd_log"
       ],
-      "latency_ms": 256.332
+      "latency_ms": 489.235
     },
     {
       "id": "q13",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What Redis version does CacheCluster use in prod?",
       "gold_type": "value",
@@ -261,10 +278,11 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 283.88
+      "latency_ms": 523.029
     },
     {
       "id": "q14",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What Redis version does CacheCluster use in staging?",
       "gold_type": "value",
@@ -276,10 +294,11 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 234.85
+      "latency_ms": 389.897
     },
     {
       "id": "q15",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What is WorkerPool concurrency in prod?",
       "gold_type": "value",
@@ -291,10 +310,11 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 221.306
+      "latency_ms": 448.722
     },
     {
       "id": "q16",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What is WorkerPool concurrency in staging?",
       "gold_type": "value",
@@ -306,10 +326,11 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 200.561
+      "latency_ms": 417.314
     },
     {
       "id": "q17",
+      "world_id": "default",
       "category": "current_state",
       "question": "Who owns SearchService?",
       "gold_type": "value",
@@ -322,10 +343,11 @@
         "jira_ticket",
         "official_doc"
       ],
-      "latency_ms": 276.695
+      "latency_ms": 501.593
     },
     {
       "id": "q18",
+      "world_id": "default",
       "category": "refinement",
       "question": "What port and exporter does MetricsCollector use?",
       "gold_type": "value",
@@ -338,10 +360,11 @@
         "official_doc",
         "engineering_email"
       ],
-      "latency_ms": 320.557
+      "latency_ms": 575.002
     },
     {
       "id": "q19",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What SMTP relay does NotificationService use in prod?",
       "gold_type": "value",
@@ -353,10 +376,11 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 257.462
+      "latency_ms": 411.587
     },
     {
       "id": "q20",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What SMTP relay does NotificationService use in staging?",
       "gold_type": "value",
@@ -368,10 +392,11 @@
       "sources": [
         "ci_cd_log"
       ],
-      "latency_ms": 232.556
+      "latency_ms": 499.617
     },
     {
       "id": "q21",
+      "world_id": "default",
       "category": "dispute",
       "question": "Who owns AuthService?",
       "gold_type": "disputed",
@@ -384,10 +409,11 @@
         "engineering_email",
         "jira_ticket"
       ],
-      "latency_ms": 312.886
+      "latency_ms": 511.681
     },
     {
       "id": "q22",
+      "world_id": "default",
       "category": "current_state",
       "question": "Who owns BillingAPI now after official architecture confirmation?",
       "gold_type": "value",
@@ -400,10 +426,11 @@
         "meeting_notes",
         "official_doc"
       ],
-      "latency_ms": 313.117
+      "latency_ms": 524.943
     },
     {
       "id": "q23",
+      "world_id": "default",
       "category": "current_state",
       "question": "What is the IngressGateway rate limit in prod now?",
       "gold_type": "value",
@@ -415,10 +442,11 @@
       "sources": [
         "terraform_config"
       ],
-      "latency_ms": 259.821
+      "latency_ms": 497.045
     },
     {
       "id": "q24",
+      "world_id": "default",
       "category": "time_travel",
       "question": "What was the IngressGateway rate limit in prod on April 16, 2026?",
       "gold_type": "value",
@@ -430,10 +458,11 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 286.494
+      "latency_ms": 739.341
     },
     {
       "id": "q25",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What is BackupVault retention policy in prod?",
       "gold_type": "value",
@@ -445,10 +474,11 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 233.218
+      "latency_ms": 474.992
     },
     {
       "id": "q26",
+      "world_id": "default",
       "category": "context_coexist",
       "question": "What is BackupVault retention policy in staging?",
       "gold_type": "value",
@@ -460,10 +490,11 @@
       "sources": [
         "runbook"
       ],
-      "latency_ms": 238.989
+      "latency_ms": 306.056
     },
     {
       "id": "q27",
+      "world_id": "default",
       "category": "current_state",
       "question": "What is CacheCluster eviction policy in prod now?",
       "gold_type": "value",
@@ -475,10 +506,11 @@
       "sources": [
         "incident_postmortem"
       ],
-      "latency_ms": 264.605
+      "latency_ms": 602.03
     },
     {
       "id": "q28",
+      "world_id": "default",
       "category": "time_travel",
       "question": "What was CacheCluster eviction policy in prod on May 2, 2026?",
       "gold_type": "value",
@@ -490,10 +522,11 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 283.645
+      "latency_ms": 690.508
     },
     {
       "id": "q29",
+      "world_id": "default",
       "category": "current_state",
       "question": "What is AnalyticsJob batch schedule now?",
       "gold_type": "value",
@@ -505,10 +538,11 @@
       "sources": [
         "official_doc"
       ],
-      "latency_ms": 299.175
+      "latency_ms": 554.3
     },
     {
       "id": "q30",
+      "world_id": "default",
       "category": "dependency_flag",
       "question": "Which dependent memories need review after PaymentsDB and ServerA updates?",
       "gold_type": "value",
@@ -521,7 +555,7 @@
         "runbook",
         "terraform_config"
       ],
-      "latency_ms": 1.066
+      "latency_ms": 1.471
     }
   ]
 }
