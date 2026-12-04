@@ -1,0 +1,3191 @@
+[
+  {
+    "id": "test_q001",
+    "world_id": "t1_core",
+    "category": "multi_update_chain",
+    "question": "At this point, which Python release powers AtlasProxy?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.10",
+      "Python 3.11",
+      "Python 3.8"
+    ]
+  },
+  {
+    "id": "test_q002",
+    "world_id": "t1_core",
+    "category": "time_travel",
+    "question": "During late January, what Python version ran on AtlasProxy?",
+    "as_of": "2026-01-25T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.10"
+    ],
+    "forbidden_keywords": [
+      "Python 3.11",
+      "Python 3.12"
+    ]
+  },
+  {
+    "id": "test_q003",
+    "world_id": "t1_core",
+    "category": "time_travel",
+    "question": "As of March 1, which Python version did AtlasProxy run?",
+    "as_of": "2026-03-01T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.11"
+    ],
+    "forbidden_keywords": [
+      "Python 3.10",
+      "Python 3.12"
+    ]
+  },
+  {
+    "id": "test_q004",
+    "world_id": "t1_core",
+    "category": "reliability_conflict",
+    "question": "Ignoring Slack rumors, which Python build is active on AtlasProxy?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.8"
+    ]
+  },
+  {
+    "id": "test_q005",
+    "world_id": "t1_core",
+    "category": "multi_update_chain",
+    "question": "Currently, which PostgreSQL version runs on KestrelDB?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 16"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 13",
+      "PostgreSQL 14"
+    ]
+  },
+  {
+    "id": "test_q006",
+    "world_id": "t1_core",
+    "category": "time_travel",
+    "question": "What PostgreSQL release was active on KestrelDB on March 5?",
+    "as_of": "2026-03-05T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 14"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 13",
+      "PostgreSQL 16"
+    ]
+  },
+  {
+    "id": "test_q007",
+    "world_id": "t1_core",
+    "category": "time_travel",
+    "question": "What database engine was deployed on KestrelDB back in January?",
+    "as_of": "2026-01-20T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 13"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 14",
+      "PostgreSQL 16"
+    ]
+  },
+  {
+    "id": "test_q008",
+    "world_id": "t1_core",
+    "category": "context_coexist",
+    "question": "In prod, which signing algorithm is active on PolarisAuth?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Ed25519"
+    ],
+    "forbidden_keywords": [
+      "RSA-2048"
+    ]
+  },
+  {
+    "id": "test_q009",
+    "world_id": "t1_core",
+    "category": "time_travel",
+    "question": "What signing algorithm was PolarisAuth using in prod on February 1?",
+    "as_of": "2026-02-01T10:00:00",
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "RSA-2048"
+    ],
+    "forbidden_keywords": [
+      "Ed25519"
+    ]
+  },
+  {
+    "id": "test_q010",
+    "world_id": "t1_core",
+    "category": "context_coexist",
+    "question": "In staging, which signing algorithm does PolarisAuth run?",
+    "as_of": null,
+    "context": "staging",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Ed25519"
+    ],
+    "forbidden_keywords": [
+      "RSA-2048"
+    ]
+  },
+  {
+    "id": "test_q011",
+    "world_id": "t1_core",
+    "category": "simple_update",
+    "question": "Which network port is VortexCache currently bound to?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6382"
+    ],
+    "forbidden_keywords": [
+      "6381"
+    ]
+  },
+  {
+    "id": "test_q012",
+    "world_id": "t1_core",
+    "category": "time_travel",
+    "question": "Before March, what port number did VortexCache use?",
+    "as_of": "2026-02-15T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6381"
+    ],
+    "forbidden_keywords": [
+      "6382"
+    ]
+  },
+  {
+    "id": "test_q013",
+    "world_id": "t1_core",
+    "category": "simple_update",
+    "question": "Today, what rate limit applies to AtlasProxy?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "2000 req/s"
+    ],
+    "forbidden_keywords": [
+      "400 req/s"
+    ]
+  },
+  {
+    "id": "test_q014",
+    "world_id": "t1_core",
+    "category": "time_travel",
+    "question": "On February 10, what was AtlasProxy rate limit?",
+    "as_of": "2026-02-10T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "400 req/s"
+    ],
+    "forbidden_keywords": [
+      "2000 req/s"
+    ]
+  },
+  {
+    "id": "test_q015",
+    "world_id": "t1_core",
+    "category": "context_coexist",
+    "question": "How many replicas does KestrelDB keep in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "5"
+    ],
+    "forbidden_keywords": [
+      "2",
+      "1"
+    ]
+  },
+  {
+    "id": "test_q016",
+    "world_id": "t1_core",
+    "category": "context_coexist",
+    "question": "How many replicas does KestrelDB keep in staging?",
+    "as_of": null,
+    "context": "staging",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "1"
+    ],
+    "forbidden_keywords": [
+      "5",
+      "2"
+    ]
+  },
+  {
+    "id": "test_q017",
+    "world_id": "t1_core",
+    "category": "simple_update",
+    "question": "Which runtime mode is configured for VortexCache?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "cluster-v2"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q018",
+    "world_id": "t1_core",
+    "category": "reliability_conflict",
+    "question": "Which TLS standard is verified on AtlasProxy?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.3"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q019",
+    "world_id": "t1_core",
+    "category": "reliability_conflict",
+    "question": "Did deployment runbook corroborate AtlasProxy TLS 1.3?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "official_doc",
+      "runbook"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q020",
+    "world_id": "t1_core",
+    "category": "paraphrased_entities",
+    "question": "Which port is active on the Vortex-Cache service?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6382"
+    ],
+    "forbidden_keywords": [
+      "6381"
+    ]
+  },
+  {
+    "id": "test_q021",
+    "world_id": "t1_core",
+    "category": "paraphrased_entities",
+    "question": "What Python runtime powers the Atlas Proxy service?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.10",
+      "Python 3.8"
+    ]
+  },
+  {
+    "id": "test_q022",
+    "world_id": "t1_core",
+    "category": "paraphrased_entities",
+    "question": "Which DB engine is currently serving Kestrel DB?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 16"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 13",
+      "PostgreSQL 14"
+    ]
+  },
+  {
+    "id": "test_q023",
+    "world_id": "t1_core",
+    "category": "time_travel",
+    "question": "As of March 1, how many prod replicas did KestrelDB run?",
+    "as_of": "2026-03-01T10:00:00",
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "2"
+    ],
+    "forbidden_keywords": [
+      "5"
+    ]
+  },
+  {
+    "id": "test_q024",
+    "world_id": "t1_core",
+    "category": "unanswerable_disputed",
+    "question": "What backup retention policy does AtlasProxy follow?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q025",
+    "world_id": "t1_core",
+    "category": "unanswerable_disputed",
+    "question": "What port did KestrelDB use before January 1?",
+    "as_of": "2025-12-20T10:00:00",
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q026",
+    "world_id": "t1_core",
+    "category": "context_coexist",
+    "question": "In dev, which port does PolarisAuth bind?",
+    "as_of": null,
+    "context": "dev",
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q027",
+    "world_id": "t1_core",
+    "category": "simple_update",
+    "question": "Is AtlasProxy running Python 3.12 right now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.8"
+    ]
+  },
+  {
+    "id": "test_q028",
+    "world_id": "t1_core",
+    "category": "simple_update",
+    "question": "Does KestrelDB currently run PostgreSQL 16?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 16"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 13"
+    ]
+  },
+  {
+    "id": "test_q029",
+    "world_id": "t1_core",
+    "category": "paraphrased_entities",
+    "question": "Which signing algorithm does Polaris Auth enforce in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Ed25519"
+    ],
+    "forbidden_keywords": [
+      "RSA-2048"
+    ]
+  },
+  {
+    "id": "test_q030",
+    "world_id": "t1_core",
+    "category": "unanswerable_disputed",
+    "question": "What compression method does PolarisAuth enable?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q031",
+    "world_id": "t1_core",
+    "category": "context_coexist",
+    "question": "Between prod and staging, what is KestrelDB prod replica count?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "5"
+    ],
+    "forbidden_keywords": [
+      "1"
+    ]
+  },
+  {
+    "id": "test_q032",
+    "world_id": "t1_core",
+    "category": "time_travel",
+    "question": "What was AtlasProxy rate limit as of January 20?",
+    "as_of": "2026-01-20T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "400 req/s"
+    ],
+    "forbidden_keywords": [
+      "2000 req/s"
+    ]
+  },
+  {
+    "id": "test_q033",
+    "world_id": "t1_core",
+    "category": "time_travel",
+    "question": "In February, what port was configured on VortexCache?",
+    "as_of": "2026-02-20T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6381"
+    ],
+    "forbidden_keywords": [
+      "6382"
+    ]
+  },
+  {
+    "id": "test_q034",
+    "world_id": "t1_core",
+    "category": "simple_update",
+    "question": "Has VortexCache updated its port away from 6381?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6382"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q035",
+    "world_id": "t1_core",
+    "category": "simple_update",
+    "question": "What is the current throughput cap for AtlasProxy?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "2000 req/s"
+    ],
+    "forbidden_keywords": [
+      "400 req/s"
+    ]
+  },
+  {
+    "id": "test_q036",
+    "world_id": "t1_core",
+    "category": "unanswerable_disputed",
+    "question": "What encryption scheme is configured on AtlasProxy?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q037",
+    "world_id": "t1_core",
+    "category": "paraphrased_entities",
+    "question": "What TLS version is enforced by the Atlas-Proxy gateway?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.3"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q038",
+    "world_id": "t1_core",
+    "category": "multi_update_chain",
+    "question": "How many times did KestrelDB upgrade before reaching PostgreSQL 16?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 16"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 14"
+    ]
+  },
+  {
+    "id": "test_q039",
+    "world_id": "t1_core",
+    "category": "context_coexist",
+    "question": "Which replica count applies to KestrelDB staging?",
+    "as_of": null,
+    "context": "staging",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "1"
+    ],
+    "forbidden_keywords": [
+      "5"
+    ]
+  },
+  {
+    "id": "test_q040",
+    "world_id": "t1_core",
+    "category": "unanswerable_disputed",
+    "question": "Who is the owner of PolarisAuth right now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q041",
+    "world_id": "t2_units_constraints",
+    "category": "dependency_constraint",
+    "question": "Which Python release does QuasarGateway execute now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.11"
+    ]
+  },
+  {
+    "id": "test_q042",
+    "world_id": "t2_units_constraints",
+    "category": "dependency_constraint",
+    "question": "Which Python versions are currently supported by HeliosQueue?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.11"
+    ]
+  },
+  {
+    "id": "test_q043",
+    "world_id": "t2_units_constraints",
+    "category": "time_travel",
+    "question": "Before March, what Python runtime did QuasarGateway use?",
+    "as_of": "2026-02-20T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.11"
+    ],
+    "forbidden_keywords": [
+      "Python 3.12"
+    ]
+  },
+  {
+    "id": "test_q044",
+    "world_id": "t2_units_constraints",
+    "category": "dependency_constraint",
+    "question": "Was HeliosQueue sdk dependency flagged for review after QuasarGateway upgraded?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": true,
+    "expected_keywords": [
+      "HeliosQueue",
+      "needs_review"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q045",
+    "world_id": "t2_units_constraints",
+    "category": "unit_format_variants",
+    "question": "What timeout is configured on NebulaStore in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "45 minutes"
+    ],
+    "forbidden_keywords": [
+      "2 minutes"
+    ]
+  },
+  {
+    "id": "test_q046",
+    "world_id": "t2_units_constraints",
+    "category": "unit_format_variants",
+    "question": "Which reliable sources agree on NebulaStore prod timeout?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "official_doc",
+      "runbook"
+    ],
+    "forbidden_keywords": [
+      "slack_rumor"
+    ]
+  },
+  {
+    "id": "test_q047",
+    "world_id": "t2_units_constraints",
+    "category": "unit_format_variants",
+    "question": "Does NebulaStore prod timeout equal 2700 seconds / 45 minutes?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "45 minutes"
+    ],
+    "forbidden_keywords": [
+      "2 minutes"
+    ]
+  },
+  {
+    "id": "test_q048",
+    "world_id": "t2_units_constraints",
+    "category": "multi_claim",
+    "question": "What base operating system does BorealWorker currently run?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Ubuntu 24.04"
+    ],
+    "forbidden_keywords": [
+      "Ubuntu 22.04"
+    ]
+  },
+  {
+    "id": "test_q049",
+    "world_id": "t2_units_constraints",
+    "category": "multi_claim",
+    "question": "Which metrics port is exposed by BorealWorker now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9500"
+    ],
+    "forbidden_keywords": [
+      "9400"
+    ]
+  },
+  {
+    "id": "test_q050",
+    "world_id": "t2_units_constraints",
+    "category": "time_travel",
+    "question": "What metrics port did BorealWorker use back in February?",
+    "as_of": "2026-02-20T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9400"
+    ],
+    "forbidden_keywords": [
+      "9500"
+    ]
+  },
+  {
+    "id": "test_q051",
+    "world_id": "t2_units_constraints",
+    "category": "time_travel",
+    "question": "What base OS ran on BorealWorker on March 1?",
+    "as_of": "2026-03-01T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Ubuntu 22.04"
+    ],
+    "forbidden_keywords": [
+      "Ubuntu 24.04"
+    ]
+  },
+  {
+    "id": "test_q052",
+    "world_id": "t2_units_constraints",
+    "category": "reliability_conflict",
+    "question": "Which encryption standard does NebulaStore enforce?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "AES-256"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q053",
+    "world_id": "t2_units_constraints",
+    "category": "context_coexist",
+    "question": "Which endpoint region does QuasarGateway serve in us-east?",
+    "as_of": null,
+    "context": "us-east",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "us-east"
+    ],
+    "forbidden_keywords": [
+      "eu-west"
+    ]
+  },
+  {
+    "id": "test_q054",
+    "world_id": "t2_units_constraints",
+    "category": "context_coexist",
+    "question": "Which endpoint region does QuasarGateway serve in eu-west?",
+    "as_of": null,
+    "context": "eu-west",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "eu-west"
+    ],
+    "forbidden_keywords": [
+      "us-east"
+    ]
+  },
+  {
+    "id": "test_q055",
+    "world_id": "t2_units_constraints",
+    "category": "multi_claim",
+    "question": "How long is BorealWorker current retention policy?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "90 days"
+    ],
+    "forbidden_keywords": [
+      "30 days"
+    ]
+  },
+  {
+    "id": "test_q056",
+    "world_id": "t2_units_constraints",
+    "category": "multi_claim",
+    "question": "Which compression algorithm is active on BorealWorker?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "lz4"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q057",
+    "world_id": "t2_units_constraints",
+    "category": "time_travel",
+    "question": "In mid-March, what retention policy applied to BorealWorker?",
+    "as_of": "2026-03-20T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "30 days"
+    ],
+    "forbidden_keywords": [
+      "90 days"
+    ]
+  },
+  {
+    "id": "test_q058",
+    "world_id": "t2_units_constraints",
+    "category": "paraphrased_entities",
+    "question": "Which encryption protects Nebula Store?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "AES-256"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q059",
+    "world_id": "t2_units_constraints",
+    "category": "paraphrased_entities",
+    "question": "What is the metrics port of the Boreal Worker node?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9500"
+    ],
+    "forbidden_keywords": [
+      "9400"
+    ]
+  },
+  {
+    "id": "test_q060",
+    "world_id": "t2_units_constraints",
+    "category": "unanswerable_disputed",
+    "question": "What port does HeliosQueue listen on?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q061",
+    "world_id": "t2_units_constraints",
+    "category": "unanswerable_disputed",
+    "question": "What database engine powers QuasarGateway?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q062",
+    "world_id": "t2_units_constraints",
+    "category": "unanswerable_disputed",
+    "question": "What TLS version did NebulaStore enforce in January?",
+    "as_of": "2026-01-20T10:00:00",
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q063",
+    "world_id": "t2_units_constraints",
+    "category": "time_travel",
+    "question": "As of March 1, what Python version was supported by HeliosQueue?",
+    "as_of": "2026-03-01T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.11"
+    ],
+    "forbidden_keywords": [
+      "Python 3.12"
+    ]
+  },
+  {
+    "id": "test_q064",
+    "world_id": "t2_units_constraints",
+    "category": "dependency_constraint",
+    "question": "Which SDK dependency package does HeliosQueue use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "py312-client"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q065",
+    "world_id": "t2_units_constraints",
+    "category": "paraphrased_entities",
+    "question": "Which OS does Boreal-Worker execute on today?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Ubuntu 24.04"
+    ],
+    "forbidden_keywords": [
+      "Ubuntu 22.04"
+    ]
+  },
+  {
+    "id": "test_q066",
+    "world_id": "t2_units_constraints",
+    "category": "paraphrased_entities",
+    "question": "What timeout is applied to Nebula-Store in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "45 minutes"
+    ],
+    "forbidden_keywords": [
+      "2 minutes"
+    ]
+  },
+  {
+    "id": "test_q067",
+    "world_id": "t2_units_constraints",
+    "category": "reliability_conflict",
+    "question": "Is NebulaStore AES-256 encryption corroborated by runbook?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "official_doc",
+      "runbook"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q068",
+    "world_id": "t2_units_constraints",
+    "category": "unit_format_variants",
+    "question": "Does NebulaStore use 2700 seconds (45 minutes) in prod ignoring Slack rumors?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "45 minutes"
+    ],
+    "forbidden_keywords": [
+      "2 minutes"
+    ]
+  },
+  {
+    "id": "test_q069",
+    "world_id": "t2_units_constraints",
+    "category": "simple_update",
+    "question": "Has BorealWorker retention policy increased from 30 days to 90 days?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "90 days"
+    ],
+    "forbidden_keywords": [
+      "30 days"
+    ]
+  },
+  {
+    "id": "test_q070",
+    "world_id": "t2_units_constraints",
+    "category": "unanswerable_disputed",
+    "question": "Who owns BorealWorker right now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q071",
+    "world_id": "t2_units_constraints",
+    "category": "context_coexist",
+    "question": "Is QuasarGateway active in us-east?",
+    "as_of": null,
+    "context": "us-east",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "us-east"
+    ],
+    "forbidden_keywords": [
+      "eu-west"
+    ]
+  },
+  {
+    "id": "test_q072",
+    "world_id": "t2_units_constraints",
+    "category": "context_coexist",
+    "question": "Is QuasarGateway active in eu-west?",
+    "as_of": null,
+    "context": "eu-west",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "eu-west"
+    ],
+    "forbidden_keywords": [
+      "us-east"
+    ]
+  },
+  {
+    "id": "test_q073",
+    "world_id": "t2_units_constraints",
+    "category": "simple_update",
+    "question": "What Ubuntu release is BorealWorker using today?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Ubuntu 24.04"
+    ],
+    "forbidden_keywords": [
+      "Ubuntu 22.04"
+    ]
+  },
+  {
+    "id": "test_q074",
+    "world_id": "t2_units_constraints",
+    "category": "time_travel",
+    "question": "On April 1, what Python version did HeliosQueue support?",
+    "as_of": "2026-04-01T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.11"
+    ],
+    "forbidden_keywords": [
+      "Python 3.12"
+    ]
+  },
+  {
+    "id": "test_q075",
+    "world_id": "t2_units_constraints",
+    "category": "unanswerable_disputed",
+    "question": "What instance type is configured on NebulaStore?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q076",
+    "world_id": "t2_units_constraints",
+    "category": "paraphrased_entities",
+    "question": "What retention policy does the Boreal Worker use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "90 days"
+    ],
+    "forbidden_keywords": [
+      "30 days"
+    ]
+  },
+  {
+    "id": "test_q077",
+    "world_id": "t2_units_constraints",
+    "category": "multi_claim",
+    "question": "Which compression codec does BorealWorker currently use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "lz4"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q078",
+    "world_id": "t2_units_constraints",
+    "category": "dependency_constraint",
+    "question": "Did QuasarGateway move off Python 3.11 to Python 3.12?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.11"
+    ]
+  },
+  {
+    "id": "test_q079",
+    "world_id": "t2_units_constraints",
+    "category": "unit_format_variants",
+    "question": "What value is stored for NebulaStore prod timeout?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "45 minutes"
+    ],
+    "forbidden_keywords": [
+      "2 minutes"
+    ]
+  },
+  {
+    "id": "test_q080",
+    "world_id": "t2_units_constraints",
+    "category": "unanswerable_disputed",
+    "question": "What owner maintains HeliosQueue?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q081",
+    "world_id": "t3_disputes",
+    "category": "equal_reliability_dispute",
+    "question": "Who owns OrchidIndex?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Vector Search Squad",
+      "Retrieval Core"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q082",
+    "world_id": "t3_disputes",
+    "category": "equal_reliability_dispute",
+    "question": "Is OrchidIndex ownership settled or disputed?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Vector Search Squad",
+      "Retrieval Core"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q083",
+    "world_id": "t3_disputes",
+    "category": "equal_reliability_dispute",
+    "question": "What is TitanBroker SLA tier?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "enterprise",
+      "standard"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q084",
+    "world_id": "t3_disputes",
+    "category": "equal_reliability_dispute",
+    "question": "Is TitanBroker SLA tier currently disputed?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "enterprise",
+      "standard"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q085",
+    "world_id": "t3_disputes",
+    "category": "reliability_conflict",
+    "question": "After official documentation arrived, what eviction policy does NimbusRouter use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "LFU"
+    ],
+    "forbidden_keywords": [
+      "LRU"
+    ]
+  },
+  {
+    "id": "test_q086",
+    "world_id": "t3_disputes",
+    "category": "out_of_order",
+    "question": "What cache backend does SaffronVault run today?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Redis 7.2"
+    ],
+    "forbidden_keywords": [
+      "Memcached"
+    ]
+  },
+  {
+    "id": "test_q087",
+    "world_id": "t3_disputes",
+    "category": "out_of_order",
+    "question": "Which source backed SaffronVault Redis 7.2?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "official_doc"
+    ],
+    "forbidden_keywords": [
+      "slack_message"
+    ]
+  },
+  {
+    "id": "test_q088",
+    "world_id": "t3_disputes",
+    "category": "reliability_conflict",
+    "question": "Which compression method does TitanBroker use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "zstd"
+    ],
+    "forbidden_keywords": [
+      "gzip"
+    ]
+  },
+  {
+    "id": "test_q089",
+    "world_id": "t3_disputes",
+    "category": "distractors",
+    "question": "What Python runtime does SaffronVault use despite OrchidIndex running Python 3.12?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.9"
+    ],
+    "forbidden_keywords": [
+      "Python 3.12"
+    ]
+  },
+  {
+    "id": "test_q090",
+    "world_id": "t3_disputes",
+    "category": "distractors",
+    "question": "What Python runtime does OrchidIndex use ignoring SaffronVault compatibility tests?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.9"
+    ]
+  },
+  {
+    "id": "test_q091",
+    "world_id": "t3_disputes",
+    "category": "context_coexist",
+    "question": "What port is configured on TitanBroker in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9092"
+    ],
+    "forbidden_keywords": [
+      "9094"
+    ]
+  },
+  {
+    "id": "test_q092",
+    "world_id": "t3_disputes",
+    "category": "context_coexist",
+    "question": "What port is configured on TitanBroker in staging?",
+    "as_of": null,
+    "context": "staging",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9094"
+    ],
+    "forbidden_keywords": [
+      "9092"
+    ]
+  },
+  {
+    "id": "test_q093",
+    "world_id": "t3_disputes",
+    "category": "distractors",
+    "question": "What database engine does OrchidIndex run in archive?",
+    "as_of": null,
+    "context": "archive",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 15"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q094",
+    "world_id": "t3_disputes",
+    "category": "reliability_conflict",
+    "question": "What retention policy does SaffronVault currently use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "30 days"
+    ],
+    "forbidden_keywords": [
+      "7 days"
+    ]
+  },
+  {
+    "id": "test_q095",
+    "world_id": "t3_disputes",
+    "category": "unanswerable_disputed",
+    "question": "What was SaffronVault cache backend as of January 10?",
+    "as_of": "2026-01-10T10:00:00",
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q096",
+    "world_id": "t3_disputes",
+    "category": "unanswerable_disputed",
+    "question": "What TLS version does TitanBroker enforce?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q097",
+    "world_id": "t3_disputes",
+    "category": "unanswerable_disputed",
+    "question": "What port does NimbusRouter bind?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q098",
+    "world_id": "t3_disputes",
+    "category": "unanswerable_disputed",
+    "question": "What encryption cipher protects OrchidIndex?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q099",
+    "world_id": "t3_disputes",
+    "category": "unanswerable_disputed",
+    "question": "Who owns TitanBroker?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q100",
+    "world_id": "t3_disputes",
+    "category": "unanswerable_disputed",
+    "question": "Who owns SaffronVault right now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q101",
+    "world_id": "t3_disputes",
+    "category": "paraphrased_entities",
+    "question": "Which cache backend runs on Saffron Vault?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Redis 7.2"
+    ],
+    "forbidden_keywords": [
+      "Memcached"
+    ]
+  },
+  {
+    "id": "test_q102",
+    "world_id": "t3_disputes",
+    "category": "paraphrased_entities",
+    "question": "Which eviction policy applies to the Nimbus Router service?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "LFU"
+    ],
+    "forbidden_keywords": [
+      "LRU"
+    ]
+  },
+  {
+    "id": "test_q103",
+    "world_id": "t3_disputes",
+    "category": "paraphrased_entities",
+    "question": "What compression does the Titan-Broker service enforce?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "zstd"
+    ],
+    "forbidden_keywords": [
+      "gzip"
+    ]
+  },
+  {
+    "id": "test_q104",
+    "world_id": "t3_disputes",
+    "category": "paraphrased_entities",
+    "question": "Who is listed as owner for Orchid-Index?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Vector Search Squad",
+      "Retrieval Core"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q105",
+    "world_id": "t3_disputes",
+    "category": "time_travel",
+    "question": "Before March 15, was NimbusRouter eviction policy disputed?",
+    "as_of": "2026-03-05T10:00:00",
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "LFU",
+      "LRU"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q106",
+    "world_id": "t3_disputes",
+    "category": "distractors",
+    "question": "Does OrchidIndex run in archive with PostgreSQL 15?",
+    "as_of": null,
+    "context": "archive",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 15"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q107",
+    "world_id": "t3_disputes",
+    "category": "distractors",
+    "question": "Did Slack expense reminders change TitanBroker port in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9092"
+    ],
+    "forbidden_keywords": [
+      "9094"
+    ]
+  },
+  {
+    "id": "test_q108",
+    "world_id": "t3_disputes",
+    "category": "unanswerable_disputed",
+    "question": "What instance type does OrchidIndex use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q109",
+    "world_id": "t3_disputes",
+    "category": "unanswerable_disputed",
+    "question": "What rate limit applies to SaffronVault?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q110",
+    "world_id": "t3_disputes",
+    "category": "unanswerable_disputed",
+    "question": "What backup window applies to NimbusRouter?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q111",
+    "world_id": "t3_disputes",
+    "category": "simple_update",
+    "question": "What is TitanBroker active compression codec?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "zstd"
+    ],
+    "forbidden_keywords": [
+      "gzip"
+    ]
+  },
+  {
+    "id": "test_q112",
+    "world_id": "t3_disputes",
+    "category": "simple_update",
+    "question": "What is SaffronVault active retention period?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "30 days"
+    ],
+    "forbidden_keywords": [
+      "7 days"
+    ]
+  },
+  {
+    "id": "test_q113",
+    "world_id": "t3_disputes",
+    "category": "context_coexist",
+    "question": "Does TitanBroker use 9092 in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9092"
+    ],
+    "forbidden_keywords": [
+      "9094"
+    ]
+  },
+  {
+    "id": "test_q114",
+    "world_id": "t3_disputes",
+    "category": "context_coexist",
+    "question": "Does TitanBroker use 9094 in staging?",
+    "as_of": null,
+    "context": "staging",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9094"
+    ],
+    "forbidden_keywords": [
+      "9092"
+    ]
+  },
+  {
+    "id": "test_q115",
+    "world_id": "t3_disputes",
+    "category": "distractors",
+    "question": "Despite Slack coffee chatter, what Python version runs on SaffronVault?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.9"
+    ],
+    "forbidden_keywords": [
+      "Python 3.12"
+    ]
+  },
+  {
+    "id": "test_q116",
+    "world_id": "t3_disputes",
+    "category": "distractors",
+    "question": "Ignoring SaffronVault, which Python runtime runs on OrchidIndex?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.9"
+    ]
+  },
+  {
+    "id": "test_q117",
+    "world_id": "t3_disputes",
+    "category": "reliability_conflict",
+    "question": "Did vendor_feed or official_doc set SaffronVault 30 days retention?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "official_doc"
+    ],
+    "forbidden_keywords": [
+      "vendor_feed"
+    ]
+  },
+  {
+    "id": "test_q118",
+    "world_id": "t3_disputes",
+    "category": "unanswerable_disputed",
+    "question": "What port does TitanBroker use in dev?",
+    "as_of": null,
+    "context": "dev",
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q119",
+    "world_id": "t3_disputes",
+    "category": "unanswerable_disputed",
+    "question": "What Python version did OrchidIndex run in February?",
+    "as_of": "2026-02-20T10:00:00",
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q120",
+    "world_id": "t3_disputes",
+    "category": "out_of_order",
+    "question": "Did old Slack claims override SaffronVault Redis 7.2 backend?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Redis 7.2"
+    ],
+    "forbidden_keywords": [
+      "Memcached"
+    ]
+  },
+  {
+    "id": "test_q121",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "What port does RegionNorth use now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "4011"
+    ],
+    "forbidden_keywords": [
+      "4002",
+      "4001"
+    ]
+  },
+  {
+    "id": "test_q122",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "What port does RegionSouth use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "4002"
+    ],
+    "forbidden_keywords": [
+      "4011",
+      "4001"
+    ]
+  },
+  {
+    "id": "test_q123",
+    "world_id": "t4_near_dup",
+    "category": "time_travel",
+    "question": "What port did RegionNorth use in February?",
+    "as_of": "2026-02-15T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "4001"
+    ],
+    "forbidden_keywords": [
+      "4011",
+      "4002"
+    ]
+  },
+  {
+    "id": "test_q124",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "Which TLS version does IngressPrime run?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.3"
+    ],
+    "forbidden_keywords": [
+      "TLS 1.2"
+    ]
+  },
+  {
+    "id": "test_q125",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "Which TLS version does IngressSpare run?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.2"
+    ],
+    "forbidden_keywords": [
+      "TLS 1.3"
+    ]
+  },
+  {
+    "id": "test_q126",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "What Python version does ShardAlpha run now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.10",
+      "Python 3.11"
+    ]
+  },
+  {
+    "id": "test_q127",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "What Python version does ShardBeta run?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.10"
+    ],
+    "forbidden_keywords": [
+      "Python 3.12",
+      "Python 3.11"
+    ]
+  },
+  {
+    "id": "test_q128",
+    "world_id": "t4_near_dup",
+    "category": "time_travel",
+    "question": "As of March 1, what Python version did ShardAlpha run?",
+    "as_of": "2026-03-01T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.11"
+    ],
+    "forbidden_keywords": [
+      "Python 3.12",
+      "Python 3.10"
+    ]
+  },
+  {
+    "id": "test_q129",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "Which instance type does NodeOne run?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "c6i.large"
+    ],
+    "forbidden_keywords": [
+      "c6i.xlarge"
+    ]
+  },
+  {
+    "id": "test_q130",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "Which instance type does NodeTwo run?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "c6i.xlarge"
+    ],
+    "forbidden_keywords": [
+      "c6i.large"
+    ]
+  },
+  {
+    "id": "test_q131",
+    "world_id": "t4_near_dup",
+    "category": "simple_update",
+    "question": "What database engine does FalconSearch run right now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 16"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 15"
+    ]
+  },
+  {
+    "id": "test_q132",
+    "world_id": "t4_near_dup",
+    "category": "time_travel",
+    "question": "In late February, what database engine powered FalconSearch?",
+    "as_of": "2026-02-25T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 15"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 16"
+    ]
+  },
+  {
+    "id": "test_q133",
+    "world_id": "t4_near_dup",
+    "category": "unit_format_variants",
+    "question": "What timeout is set on OrionLedger in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "20 minutes"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q134",
+    "world_id": "t4_near_dup",
+    "category": "unit_format_variants",
+    "question": "Which sources corroborate OrionLedger 1200 seconds prod timeout?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "official_doc",
+      "runbook"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q135",
+    "world_id": "t4_near_dup",
+    "category": "multi_claim",
+    "question": "What base OS runs on OrionLedger?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Ubuntu 24.04"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q136",
+    "world_id": "t4_near_dup",
+    "category": "multi_claim",
+    "question": "What encryption cipher protects OrionLedger?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "AES-256"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q137",
+    "world_id": "t4_near_dup",
+    "category": "multi_claim",
+    "question": "Which metrics port is exposed by FalconSearch?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9600"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q138",
+    "world_id": "t4_near_dup",
+    "category": "multi_claim",
+    "question": "Which compression algorithm is used by FalconSearch?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "snappy"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q139",
+    "world_id": "t4_near_dup",
+    "category": "paraphrased_entities",
+    "question": "What port is configured for the Region North node?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "4011"
+    ],
+    "forbidden_keywords": [
+      "4002"
+    ]
+  },
+  {
+    "id": "test_q140",
+    "world_id": "t4_near_dup",
+    "category": "paraphrased_entities",
+    "question": "What database powers the Falcon Search engine?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 16"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 15"
+    ]
+  },
+  {
+    "id": "test_q141",
+    "world_id": "t4_near_dup",
+    "category": "paraphrased_entities",
+    "question": "What OS does the Orion Ledger service run on?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Ubuntu 24.04"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q142",
+    "world_id": "t4_near_dup",
+    "category": "paraphrased_entities",
+    "question": "Which TLS standard runs on the Ingress Prime node?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.3"
+    ],
+    "forbidden_keywords": [
+      "TLS 1.2"
+    ]
+  },
+  {
+    "id": "test_q143",
+    "world_id": "t4_near_dup",
+    "category": "unanswerable_disputed",
+    "question": "What Python version does RegionNorth use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q144",
+    "world_id": "t4_near_dup",
+    "category": "unanswerable_disputed",
+    "question": "What port does ShardAlpha listen on?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q145",
+    "world_id": "t4_near_dup",
+    "category": "unanswerable_disputed",
+    "question": "Who owns OrionLedger?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q146",
+    "world_id": "t4_near_dup",
+    "category": "unanswerable_disputed",
+    "question": "What metrics port did FalconSearch expose in February?",
+    "as_of": "2026-02-20T10:00:00",
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q147",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "Does ShardAlpha run Python 3.12 despite ShardBeta running Python 3.10?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.10"
+    ]
+  },
+  {
+    "id": "test_q148",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "Does NodeOne use c6i.large despite NodeTwo using c6i.xlarge?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "c6i.large"
+    ],
+    "forbidden_keywords": [
+      "c6i.xlarge"
+    ]
+  },
+  {
+    "id": "test_q149",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "Does IngressSpare run TLS 1.2 despite IngressPrime running TLS 1.3?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.2"
+    ],
+    "forbidden_keywords": [
+      "TLS 1.3"
+    ]
+  },
+  {
+    "id": "test_q150",
+    "world_id": "t4_near_dup",
+    "category": "near_duplicate_entities",
+    "question": "Does RegionSouth still run port 4002 despite RegionNorth moving to 4011?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "4002"
+    ],
+    "forbidden_keywords": [
+      "4011"
+    ]
+  },
+  {
+    "id": "test_q151",
+    "world_id": "t4_near_dup",
+    "category": "paraphrased_entities",
+    "question": "What encryption protects Orion-Ledger?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "AES-256"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q152",
+    "world_id": "t4_near_dup",
+    "category": "paraphrased_entities",
+    "question": "Which compression does the Falcon-Search service use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "snappy"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q153",
+    "world_id": "t4_near_dup",
+    "category": "time_travel",
+    "question": "What Python version did ShardBeta run as of March 15?",
+    "as_of": "2026-03-15T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.10"
+    ],
+    "forbidden_keywords": [
+      "Python 3.12"
+    ]
+  },
+  {
+    "id": "test_q154",
+    "world_id": "t4_near_dup",
+    "category": "time_travel",
+    "question": "What base OS did OrionLedger run on March 1?",
+    "as_of": "2026-03-01T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Ubuntu 24.04"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q155",
+    "world_id": "t4_near_dup",
+    "category": "unanswerable_disputed",
+    "question": "What backup window applies to RegionSouth?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q156",
+    "world_id": "t4_near_dup",
+    "category": "unanswerable_disputed",
+    "question": "What port does OrionLedger use in staging?",
+    "as_of": null,
+    "context": "staging",
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q157",
+    "world_id": "t4_near_dup",
+    "category": "simple_update",
+    "question": "What is the current metrics port of FalconSearch?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9600"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q158",
+    "world_id": "t4_near_dup",
+    "category": "simple_update",
+    "question": "Is RegionNorth currently bound to port 4011?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "4011"
+    ],
+    "forbidden_keywords": [
+      "4001"
+    ]
+  },
+  {
+    "id": "test_q159",
+    "world_id": "t4_near_dup",
+    "category": "paraphrased_entities",
+    "question": "What timeout value is set for the Orion-Ledger service in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "20 minutes"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q160",
+    "world_id": "t4_near_dup",
+    "category": "unanswerable_disputed",
+    "question": "What owner maintains IngressPrime?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q161",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Which port is active on TitanBrokerCluster now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9102"
+    ],
+    "forbidden_keywords": [
+      "9101"
+    ]
+  },
+  {
+    "id": "test_q162",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "In January, what port did TitanBrokerCluster use?",
+    "as_of": "2026-01-20T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9101"
+    ],
+    "forbidden_keywords": [
+      "9102"
+    ]
+  },
+  {
+    "id": "test_q163",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What Python runtime does AstraAPI use in prod?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.10",
+      "Python 3.8"
+    ]
+  },
+  {
+    "id": "test_q164",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What Python runtime did AstraAPI use in prod in February?",
+    "as_of": "2026-02-20T10:00:00",
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.10"
+    ],
+    "forbidden_keywords": [
+      "Python 3.12",
+      "Python 3.8"
+    ]
+  },
+  {
+    "id": "test_q165",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What Python runtime does AstraAPI run in staging?",
+    "as_of": null,
+    "context": "staging",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.11"
+    ],
+    "forbidden_keywords": [
+      "Python 3.12",
+      "Python 3.8"
+    ]
+  },
+  {
+    "id": "test_q166",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Which PostgreSQL version does NovaStorage run right now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 16"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 14"
+    ]
+  },
+  {
+    "id": "test_q167",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "In February, what database engine ran on NovaStorage?",
+    "as_of": "2026-02-20T10:00:00",
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 14"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 16"
+    ]
+  },
+  {
+    "id": "test_q168",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Is NovaStorage ownership settled or disputed?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Mesh Team",
+      "Storage Core"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q169",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Which TLS standard does EdgeRelayNorth enforce?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.3"
+    ],
+    "forbidden_keywords": [
+      "TLS 1.2"
+    ]
+  },
+  {
+    "id": "test_q170",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Which TLS standard does EdgeRelaySouth enforce?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.2"
+    ],
+    "forbidden_keywords": [
+      "TLS 1.3"
+    ]
+  },
+  {
+    "id": "test_q171",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What timeout is configured for NovaStorage?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "25 minutes"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q172",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Which sources corroborate NovaStorage 1500 seconds timeout?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "official_doc",
+      "runbook"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q173",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Which encryption scheme is enabled on AstraAPI?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "AES-256"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q174",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Which compression method does AstraAPI use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "zstd"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q175",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port does RelayUnit025 use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6025"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q176",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port does RelayUnit151 use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6151"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q177",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port does RelayUnit377 use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6377"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q178",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port does RelayUnit499 use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6499"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q179",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port does RelayUnit212 use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6212"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q180",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port does RelayUnit404 use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6404"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q181",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What TLS version does TitanBrokerCluster use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q182",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What base OS does NovaStorage run on?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q183",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Who owns AstraAPI right now?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q184",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port does EdgeRelayNorth use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q185",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What encryption protects TitanBrokerCluster?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q186",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port is active on the Titan Broker Cluster?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9102"
+    ],
+    "forbidden_keywords": [
+      "9101"
+    ]
+  },
+  {
+    "id": "test_q187",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What compression is used on the Astra-API service?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "zstd"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q188",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Which team owns the Nova Storage service?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "disputed",
+    "expect_disputed": true,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Mesh Team",
+      "Storage Core"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q189",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What Python runtime runs on AstraAPI in prod despite Slack rumors?",
+    "as_of": null,
+    "context": "prod",
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "Python 3.12"
+    ],
+    "forbidden_keywords": [
+      "Python 3.8",
+      "Python 3.10"
+    ]
+  },
+  {
+    "id": "test_q190",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Does EdgeRelayNorth enforce TLS 1.3 despite EdgeRelaySouth running TLS 1.2?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.3"
+    ],
+    "forbidden_keywords": [
+      "TLS 1.2"
+    ]
+  },
+  {
+    "id": "test_q191",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Does EdgeRelaySouth enforce TLS 1.2 despite EdgeRelayNorth running TLS 1.3?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "TLS 1.2"
+    ],
+    "forbidden_keywords": [
+      "TLS 1.3"
+    ]
+  },
+  {
+    "id": "test_q192",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What timeout applies to NovaStorage (25 minutes / 1500 seconds)?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "25 minutes"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q193",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port does RelayUnit088 use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6088"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q194",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port does RelayUnit266 use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6266"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q195",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port does RelayUnit444 use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6444"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q196",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What port does RelayUnit007 use?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "6007"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q197",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "What encryption cipher did AstraAPI use before April 1?",
+    "as_of": "2026-03-15T10:00:00",
+    "context": null,
+    "gold_type": "unknown",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q198",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Did RelayUnit distractor telemetry change NovaStorage database engine?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "PostgreSQL 16"
+    ],
+    "forbidden_keywords": [
+      "PostgreSQL 14"
+    ]
+  },
+  {
+    "id": "test_q199",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Which encryption standard does AstraAPI enforce?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "AES-256"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "test_q200",
+    "world_id": "t5_stress_500",
+    "category": "stress_scale",
+    "question": "Has TitanBrokerCluster updated from port 9101 to 9102?",
+    "as_of": null,
+    "context": null,
+    "gold_type": "value",
+    "expect_disputed": false,
+    "expect_needs_review": false,
+    "expected_keywords": [
+      "9102"
+    ],
+    "forbidden_keywords": [
+      "9101"
+    ]
+  }
+]
