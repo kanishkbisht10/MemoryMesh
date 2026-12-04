@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dev-compat-runtime",
+    "left": {
+      "subject": "TokenIssuer",
+      "attribute": "supported_python"
+    },
+    "op": ">=",
+    "right": {
+      "subject": "EdgeProxy",
+      "attribute": "python_version"
+    },
+    "comparator": "version",
+    "severity": "high",
+    "message": "TokenIssuer must support the Python version EdgeProxy runs",
+    "world_id": "d1_v2_dev"
+  },
+  {
+    "id": "test-compat-runtime",
+    "left": {
+      "subject": "VaultSigner",
+      "attribute": "supported_python"
+    },
+    "op": ">=",
+    "right": {
+      "subject": "StreamBroker",
+      "attribute": "python_version"
+    },
+    "comparator": "version",
+    "severity": "high",
+    "message": "VaultSigner must support the Python version StreamBroker runs",
+    "world_id": "d2_v2_burned_test"
+  },
+  {
+    "id": "d3-compat-py",
+    "world_id": "d3_ext",
+    "left": {
+      "subject": "AmberQueue",
+      "attribute": "supported_python"
+    },
+    "op": ">=",
+    "right": {
+      "subject": "BorealProxy",
+      "attribute": "python_version"
+    },
+    "comparator": "version",
+    "severity": "high",
+    "message": "AmberQueue must support BorealProxy Python runtime"
+  }
+]
