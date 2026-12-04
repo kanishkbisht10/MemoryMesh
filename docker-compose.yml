@@ -1,0 +1,42 @@
+services:
+  memorymesh:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: memorymesh-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      DB_PATH: "/app/data/memorymesh.db"
+      DEMO_DB_PATH: "/app/seed/demo.db"
+      CACHE_PATH: "/app/data/extraction_cache.json"
+      MODEL_CACHE_DIR: "/app/.cache/huggingface"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - memorymesh_data:/app/data
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: memorymesh-caddy
+    restart: unless-stopped
+    depends_on:
+      memorymesh:
+        condition: service_healthy
+    environment:
+      DOMAIN: "${DOMAIN:-:80}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  memorymesh_data:
+  caddy_data:
+  caddy_config:
