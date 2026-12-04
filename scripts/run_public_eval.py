@@ -8,7 +8,7 @@ from pathlib import Path
 
 from eval.adapters.longmemeval import evaluate_longmemeval_subset
 from eval.harness import MemoryMeshSystem, NaiveRAGSystem, REPORTS_DIR
-from memorymesh.baselines import StrongRAGSystem
+from memorymesh.baselines import StrongRAGReaderSystem, StrongRAGSystem
 
 DEFAULT_SAMPLE_PATH = (
     Path(__file__).resolve().parent.parent
@@ -22,10 +22,10 @@ DEFAULT_SAMPLE_PATH = (
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate on public LongMemEval subset.")
     parser.add_argument("--path", default=str(DEFAULT_SAMPLE_PATH))
-    parser.add_argument("--limit", type=int, default=16)
+    parser.add_argument("--limit", type=int, default=50)
     args = parser.parse_args()
 
-    systems = [MemoryMeshSystem(), StrongRAGSystem(), NaiveRAGSystem()]
+    systems = [MemoryMeshSystem(), StrongRAGReaderSystem(), StrongRAGSystem(), NaiveRAGSystem()]
     try:
         out = evaluate_longmemeval_subset(
             path=args.path,
@@ -46,8 +46,8 @@ def main() -> None:
     lines = [
         "# LongMemEval Public Subset Evaluation (Phase 7)",
         "",
-        "Seeded stratified sample (`seed=42`, 8 `knowledge-update` + 8 `temporal-reasoning`) from `xiaowu0162/longmemeval-cleaned/longmemeval_oracle.json`.",
-        "Note: Evaluated offline without live LLM extraction — conversational user turns expose the exact domain boundary between MemoryMesh's offline technical extractor (which abstains cleanly rather than guessing) and full-text RAG.",
+        f"Seeded stratified sample (`seed=42`, `{out['instances']}` instances across `knowledge-update` & `temporal-reasoning`) from `xiaowu0162/longmemeval-cleaned/longmemeval_oracle.json`.",
+        "Note: Evaluated offline without live LLM extraction — conversational user turns expose the exact domain boundary between MemoryMesh's offline technical extractor (which abstains cleanly rather than guessing) and full-text RAG. Provide `GEMINI_API_KEY` / `GROQ_API_KEY` in `.env` and run with live router caching to evaluate conversational LLM extraction.",
         "",
         "| System | Correct / Total | QA Accuracy | Abstention Rate | Median Latency (ms) |",
         "|---|---:|---:|---:|---:|",
