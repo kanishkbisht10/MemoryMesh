@@ -1,30 +1,30 @@
 {
-  "instances": 16,
+  "instances": 50,
   "reports": [
     {
       "system": "memorymesh",
       "dataset": "longmemeval_public_subset",
-      "total_questions": 16,
+      "total_questions": 50,
       "qa_correct": 0,
       "qa_accuracy": 0.0,
-      "abstention_rate": 0.9375,
+      "abstention_rate": 0.92,
       "by_category": {
         "knowledge-update": {
-          "total": 8,
+          "total": 25,
           "correct": 0,
-          "abstained": 8,
+          "abstained": 23,
           "accuracy": 0.0
         },
         "temporal-reasoning": {
-          "total": 8,
+          "total": 25,
           "correct": 0,
-          "abstained": 7,
+          "abstained": 23,
           "accuracy": 0.0
         }
       },
       "latency": {
-        "median_ms": 0.08,
-        "p95_ms": 0.15
+        "median_ms": 0.11,
+        "p95_ms": 78.38
       },
       "rows": [
         {
@@ -37,7 +37,7 @@
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.148
+          "latency_ms": 0.326
         },
         {
           "id": "07741c44",
@@ -49,7 +49,7 @@
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.091
+          "latency_ms": 0.093
         },
         {
           "id": "6aeb4375",
@@ -61,7 +61,7 @@
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.082
+          "latency_ms": 0.144
         },
         {
           "id": "618f13b2",
@@ -73,7 +73,7 @@
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.109
+          "latency_ms": 0.139
         },
         {
           "id": "5c40ec5b",
@@ -85,7 +85,7 @@
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.084
+          "latency_ms": 0.071
         },
         {
           "id": "26bdc477",
@@ -97,7 +97,7 @@
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.052
+          "latency_ms": 0.096
         },
         {
           "id": "1cea1afa",
@@ -109,7 +109,7 @@
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.058
+          "latency_ms": 0.109
         },
         {
           "id": "184da446",
@@ -121,7 +121,223 @@
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.096
+          "latency_ms": 0.11
+        },
+        {
+          "id": "ba61f0b9",
+          "category": "knowledge-update",
+          "question": "How many women are on the team led by my former manager Rachel?",
+          "gold_answer": "6",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.098
+        },
+        {
+          "id": "06db6396",
+          "category": "knowledge-update",
+          "question": "How many projects have I completed since starting painting classes?",
+          "gold_answer": "5",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.087
+        },
+        {
+          "id": "031748ae",
+          "category": "knowledge-update",
+          "question": "How many engineers do I lead when I just started my new role as Senior Software Engineer? How many engineers do I lead now?",
+          "gold_answer": "When you just started your new role as Senior Software Engineer, you led 4 engineers. Now, you lead 5 engineers",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.106
+        },
+        {
+          "id": "08e075c7",
+          "category": "knowledge-update",
+          "question": "How long have I been using my Fitbit Charge 3?",
+          "gold_answer": "9 months",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.074
+        },
+        {
+          "id": "e493bb7c",
+          "category": "knowledge-update",
+          "question": "Where is the painting 'Ethereal Dreams' by Emma Taylor currently hanging?",
+          "gold_answer": "in my bedroom",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.082
+        },
+        {
+          "id": "f9e8c073",
+          "category": "knowledge-update",
+          "question": "How many sessions of the bereavement support group did I attend?",
+          "gold_answer": "five",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.073
+        },
+        {
+          "id": "69fee5aa",
+          "category": "knowledge-update",
+          "question": "How many pre-1920 American coins do I have in my collection?",
+          "gold_answer": "38",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.072
+        },
+        {
+          "id": "7401057b",
+          "category": "knowledge-update",
+          "question": "How many free night's stays can I redeem at any Hilton property with my accumulated points?",
+          "gold_answer": "Two",
+          "predicted": "My budget: around $200-300 per night. I'm open to different locations, but would prefer something relatively central. For amenities, I'm looking for a hotel with a fitness center and breakfast included [global] (status: current, valid: 2023-05-28T09:25:00 to present, sources: user_chat)",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 28232.572
+        },
+        {
+          "id": "d7c942c3",
+          "category": "knowledge-update",
+          "question": "Is my mom using the same grocery list method as me?",
+          "gold_answer": "Yes.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.133
+        },
+        {
+          "id": "ed4ddc30",
+          "category": "knowledge-update",
+          "question": "How many dozen eggs do we currently have stocked up in our refrigerator?",
+          "gold_answer": "20",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.103
+        },
+        {
+          "id": "18bc8abd",
+          "category": "knowledge-update",
+          "question": "What brand of BBQ sauce am I currently obsessed with?",
+          "gold_answer": "Kansas City Masterpiece",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.217
+        },
+        {
+          "id": "8fb83627",
+          "category": "knowledge-update",
+          "question": "How many issues of National Geographic have I finished reading?",
+          "gold_answer": "Five",
+          "predicted": "Rolling stone: another magazine I've been reading a lot lately, especially their online content [global] (status: current, valid: 2023-04-20T01:29:00 to present, sources: user_chat)",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 78.378
+        },
+        {
+          "id": "830ce83f",
+          "category": "knowledge-update",
+          "question": "Where did Rachel move to after her recent relocation?",
+          "gold_answer": "the suburbs",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.068
+        },
+        {
+          "id": "89941a94",
+          "category": "knowledge-update",
+          "question": "Before I purchased the gravel bike, do I have other bikes in addition to my mountain bike and my commuter bike?",
+          "gold_answer": "Yes. (You have a road bike too.)",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.086
+        },
+        {
+          "id": "6a27ffc2",
+          "category": "knowledge-update",
+          "question": "How many videos of Corey Schafer's Python programming series have I completed so far?",
+          "gold_answer": "30",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.142
+        },
+        {
+          "id": "59524333",
+          "category": "knowledge-update",
+          "question": "What time do I usually go to the gym?",
+          "gold_answer": "6:00 pm",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.093
+        },
+        {
+          "id": "cc5ded98",
+          "category": "knowledge-update",
+          "question": "How much time do I dedicate to coding exercises each day?",
+          "gold_answer": "about two hours",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.132
+        },
+        {
+          "id": "gpt4_2d58bcd6",
+          "category": "temporal-reasoning",
+          "question": "Which book did I finish reading first, 'The Hate U Give' or 'The Nightingale'?",
+          "gold_answer": "'The Hate U Give'",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.068
         },
         {
           "id": "gpt4_61e13b3c",
@@ -133,7 +349,103 @@
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.079
+          "latency_ms": 0.088
+        },
+        {
+          "id": "cc6d1ec1",
+          "category": "temporal-reasoning",
+          "question": "How long had I been bird watching when I attended the bird watching workshop?",
+          "gold_answer": "Two months",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.125
+        },
+        {
+          "id": "gpt4_a2d1d1f6",
+          "category": "temporal-reasoning",
+          "question": "How many days ago did I harvest my first batch of fresh herbs from the herb garden kit?",
+          "gold_answer": "3 days ago. 4 days (including the last day) is also acceptable.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.144
+        },
+        {
+          "id": "gpt4_d31cdae3",
+          "category": "temporal-reasoning",
+          "question": "Which trip did the narrator take first, the solo trip to Europe or the family road trip across the American Southwest?",
+          "gold_answer": "The family road trip across the American Southwest",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.151
+        },
+        {
+          "id": "08f4fc43",
+          "category": "temporal-reasoning",
+          "question": "How many days had passed between the Sunday mass at St. Mary's Church and the Ash Wednesday service at the cathedral?",
+          "gold_answer": "30 days. 31 days (including the last day) is also acceptable.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.144
+        },
+        {
+          "id": "gpt4_8e165409",
+          "category": "temporal-reasoning",
+          "question": "How many days passed between the day I repotted the previous spider plant and the day I gave my neighbor, Mrs. Johnson, a few cuttings from my spider plant?",
+          "gold_answer": "14 days. 15 days (including the last day) is also acceptable.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.095
+        },
+        {
+          "id": "gpt4_f49edff3",
+          "category": "temporal-reasoning",
+          "question": "Which three events happened in the order from first to last: the day I helped my friend prepare the nursery, the day I helped my cousin pick out stuff for her baby shower, and the day I ordered a customized phone case for my friend's birthday?",
+          "gold_answer": "First, I helped my friend prepare the nursery, then I helped my cousin pick out stuff for her baby shower, and lastly, I ordered a customized phone case for my friend's birthday.",
+          "predicted": "My sister: really into fashion, and my brother loves playing video games [global] (status: current, valid: 2023-02-20T06:34:00 to present, sources: user_chat)",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 115.335
+        },
+        {
+          "id": "982b5123",
+          "category": "temporal-reasoning",
+          "question": "How many months ago did I book the Airbnb in San Francisco?",
+          "gold_answer": "Five months ago",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.103
+        },
+        {
+          "id": "gpt4_7ddcf75f",
+          "category": "temporal-reasoning",
+          "question": "How many days ago did I go on a whitewater rafting trip in the Oregon mountains?",
+          "gold_answer": "3 days ago. 4 days (including the last day) is also acceptable.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.103
         },
         {
           "id": "gpt4_2487a7cb",
@@ -145,43 +457,43 @@
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.09
+          "latency_ms": 0.097
         },
         {
-          "id": "0db4c65d",
+          "id": "gpt4_0b2f1d21",
           "category": "temporal-reasoning",
-          "question": "How many days had passed since I finished reading 'The Seven Husbands of Evelyn Hugo' when I attended the book reading event at the local library, where the author of 'The Silent Patient' is discussing her latest thriller novel?",
-          "gold_answer": "18 days. 19 days (including the last day) is also acceptable.",
+          "question": "Which event happened first, the purchase of the coffee maker or the malfunction of the stand mixer?",
+          "gold_answer": "The malfunction of the stand mixer",
           "predicted": "unknown: no verified memory found matching this query and time/context filter.",
           "status": "unknown",
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.049
+          "latency_ms": 0.132
         },
         {
-          "id": "0bc8ad93",
+          "id": "gpt4_fa19884c",
           "category": "temporal-reasoning",
-          "question": "I mentioned visiting a museum two months ago. Did I visit with a friend or not?",
-          "gold_answer": "No, you did not visit with a friend.",
+          "question": "How many days passed between the day I started playing along to my favorite songs on my old keyboard and the day I discovered a bluegrass band?",
+          "gold_answer": "6 days. 7 days (including the last day) is also acceptable.",
           "predicted": "unknown: no verified memory found matching this query and time/context filter.",
           "status": "unknown",
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.079
+          "latency_ms": 0.126
         },
         {
-          "id": "4dfccbf8",
+          "id": "8c18457d",
           "category": "temporal-reasoning",
-          "question": "What did I do with Rachel on the Wednesday two months ago?",
-          "gold_answer": "I started taking ukulele lessons with Rachel.",
-          "predicted": "My budget_for_the_new_keyboard: around $1,000. I mostly play classical and jazz, so I'm looking for a keyboard with a good piano sound. I've been thinking about a keyboard with weighted keys, but I'm not sure if it's necessary [global] (status: current, valid: 2023-02-25T15:30:00 to present, sources: user_chat)",
-          "status": "current",
+          "question": "How many days had passed between the day I bought a gift for my brother's graduation ceremony and the day I bought a birthday gift for my best friend?",
+          "gold_answer": "7 days. 8 days (including the last day) is also acceptable.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
           "correct": false,
-          "abstention_correct": true,
+          "abstention_correct": false,
           "stale": false,
-          "latency_ms": 13544.662
+          "latency_ms": 0.173
         },
         {
           "id": "b29f3365",
@@ -193,58 +505,154 @@
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.074
+          "latency_ms": 0.077
         },
         {
-          "id": "b46e15ee",
+          "id": "gpt4_ec93e27f",
           "category": "temporal-reasoning",
-          "question": "What charity event did I participate in a month ago?",
-          "gold_answer": "the 'Walk for Hunger' charity event",
+          "question": "Which mode of transport did I use most recently, a bus or a train?",
+          "gold_answer": "train",
           "predicted": "unknown: no verified memory found matching this query and time/context filter.",
           "status": "unknown",
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.075
+          "latency_ms": 0.15
         },
         {
-          "id": "gpt4_483dd43c",
+          "id": "gpt4_e061b84f",
           "category": "temporal-reasoning",
-          "question": "Which show did I start watching first, 'The Crown' or 'Game of Thrones'?",
-          "gold_answer": "'Game of Thrones'",
+          "question": "What is the order of the three sports events I participated in during the past month, from earliest to latest?",
+          "gold_answer": "I first completed the Spring Sprint Triathlon, then took part in the Midsummer 5K Run, and finally participated in the company's annual charity soccer tournament.",
           "predicted": "unknown: no verified memory found matching this query and time/context filter.",
           "status": "unknown",
           "correct": false,
           "abstention_correct": false,
           "stale": false,
-          "latency_ms": 0.071
+          "latency_ms": 0.132
+        },
+        {
+          "id": "6613b389",
+          "category": "temporal-reasoning",
+          "question": "How many months before my anniversary did Rachel get engaged?",
+          "gold_answer": "2",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.121
+        },
+        {
+          "id": "4dfccbf8",
+          "category": "temporal-reasoning",
+          "question": "What did I do with Rachel on the Wednesday two months ago?",
+          "gold_answer": "I started taking ukulele lessons with Rachel.",
+          "predicted": "My budget_for_the_new_keyboard: around $1,000. I mostly play classical and jazz, so I'm looking for a keyboard with a good piano sound. I've been thinking about a keyboard with weighted keys, but I'm not sure if it's necessary [global] (status: current, valid: 2023-02-25T15:30:00 to present, sources: user_chat)",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 94.429
+        },
+        {
+          "id": "gpt4_1d80365e",
+          "category": "temporal-reasoning",
+          "question": "How many days did I spend on my solo camping trip to Yosemite National Park?",
+          "gold_answer": "2 days. 3 days (including the last day) is also acceptable.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.101
+        },
+        {
+          "id": "5e1b23de",
+          "category": "temporal-reasoning",
+          "question": "How many months ago did I attend the photography workshop?",
+          "gold_answer": "3",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.095
+        },
+        {
+          "id": "gpt4_1916e0ea",
+          "category": "temporal-reasoning",
+          "question": "How many days passed between the day I cancelled my FarmFresh subscription and the day I did my online grocery shopping from Instacart?",
+          "gold_answer": "54 days. 55 days (including the last day) is also acceptable.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.095
+        },
+        {
+          "id": "gpt4_18c2b244",
+          "category": "temporal-reasoning",
+          "question": "What is the order of the three events: 'I signed up for the rewards program at ShopRite', 'I used a Buy One Get One Free coupon on Luvs diapers at Walmart', and 'I redeemed $12 cashback for a $10 Amazon gift card from Ibotta'?",
+          "gold_answer": "First, I used a Buy One Get One Free coupon on Luvs diapers at Walmart. Then, I redeemed $12 cashback for a $10 Amazon gift card from Ibotta. Finally, I signed up for the rewards program at ShopRite.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.136
+        },
+        {
+          "id": "gpt4_68e94287",
+          "category": "temporal-reasoning",
+          "question": "Which event happened first, my participation in the #PlankChallenge or my post about vegan chili recipe?",
+          "gold_answer": "You posted a recipe for vegan chili on Instagram using the hashtag #FoodieAdventures first.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.086
+        },
+        {
+          "id": "c8090214",
+          "category": "temporal-reasoning",
+          "question": "How many days before I bought the iPhone 13 Pro did I attend the Holiday Market?",
+          "gold_answer": "7 days. 8 days (including the last day) is also acceptable.",
+          "predicted": "unknown: no verified memory found matching this query and time/context filter.",
+          "status": "unknown",
+          "correct": false,
+          "abstention_correct": false,
+          "stale": false,
+          "latency_ms": 0.107
         }
       ]
     },
     {
-      "system": "strong_rag",
+      "system": "strong_rag_reader",
       "dataset": "longmemeval_public_subset",
-      "total_questions": 16,
-      "qa_correct": 5,
-      "qa_accuracy": 0.3125,
+      "total_questions": 50,
+      "qa_correct": 16,
+      "qa_accuracy": 0.32,
       "abstention_rate": 0.0,
       "by_category": {
         "knowledge-update": {
-          "total": 8,
-          "correct": 5,
+          "total": 25,
+          "correct": 15,
           "abstained": 0,
-          "accuracy": 0.625
+          "accuracy": 0.6
         },
         "temporal-reasoning": {
-          "total": 8,
-          "correct": 0,
+          "total": 25,
+          "correct": 1,
           "abstained": 0,
-          "accuracy": 0.0
+          "accuracy": 0.04
         }
       },
       "latency": {
-        "median_ms": 271.32,
-        "p95_ms": 489.37
+        "median_ms": 717.03,
+        "p95_ms": 1293.15
       },
       "rows": [
         {
@@ -257,7 +665,7 @@
           "correct": true,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 489.367
+          "latency_ms": 541.121
         },
         {
           "id": "07741c44",
@@ -269,7 +677,7 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 180.813
+          "latency_ms": 249.012
         },
         {
           "id": "6aeb4375",
@@ -281,7 +689,7 @@
           "correct": true,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 195.974
+          "latency_ms": 255.239
         },
         {
           "id": "618f13b2",
@@ -293,7 +701,7 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 223.978
+          "latency_ms": 367.504
         },
         {
           "id": "5c40ec5b",
@@ -305,7 +713,7 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 163.24
+          "latency_ms": 255.971
         },
         {
           "id": "26bdc477",
@@ -317,7 +725,7 @@
           "correct": true,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 158.265
+          "latency_ms": 258.141
         },
         {
           "id": "1cea1afa",
@@ -329,7 +737,7 @@
           "correct": true,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 294.99
+          "latency_ms": 445.96
         },
         {
           "id": "184da446",
@@ -341,7 +749,223 @@
           "correct": true,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 487.917
+          "latency_ms": 1179.456
+        },
+        {
+          "id": "ba61f0b9",
+          "category": "knowledge-update",
+          "question": "How many women are on the team led by my former manager Rachel?",
+          "gold_answer": "6",
+          "predicted": "I'm looking for some information on companies that are doing a good job of promoting gender diversity in the workplace. Do you have any examples or resources you can share? By the way, it's interesting to think about this in the context of my own experiences - for instance, my former manager Rachel's team is a great example of a diverse team, with 6 women out of 10 people.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 705.846
+        },
+        {
+          "id": "06db6396",
+          "category": "knowledge-update",
+          "question": "How many projects have I completed since starting painting classes?",
+          "gold_answer": "5",
+          "predicted": "I'm looking for some inspiration for my next painting project. I've been stuck on what to paint next and was wondering if you could suggest some ideas or themes. By the way, I just finished my 5th project since starting painting classes, and I'm feeling pretty accomplished!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 629.274
+        },
+        {
+          "id": "031748ae",
+          "category": "knowledge-update",
+          "question": "How many engineers do I lead when I just started my new role as Senior Software Engineer? How many engineers do I lead now?",
+          "gold_answer": "When you just started your new role as Senior Software Engineer, you led 4 engineers. Now, you lead 5 engineers",
+          "predicted": "That's a great list! I think I'll go with the group hike option. Do you know if there are any nearby parks or nature reserves that are suitable for a 6-person group? And by the way, I've been enjoying my role as Senior Software Engineer for a while, especially the part where I now lead a team of five engineers - it's been a great experience so far, and I'm excited to see how they'll grow under my guidance.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1023.259
+        },
+        {
+          "id": "08e075c7",
+          "category": "knowledge-update",
+          "question": "How long have I been using my Fitbit Charge 3?",
+          "gold_answer": "9 months",
+          "predicted": "I've already been working on establishing a consistent bedtime routine and creating a sleep-conducive environment, but I think I need to focus on limiting stimulating activities before bed. I've been watching TV shows before bed, and I think that might be affecting my sleep. By the way, speaking of tracking my health, I just realized I've been using my Fitbit Charge 3 for 9 months now - it's crazy how time flies!",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1405.08
+        },
+        {
+          "id": "e493bb7c",
+          "category": "knowledge-update",
+          "question": "Where is the painting 'Ethereal Dreams' by Emma Taylor currently hanging?",
+          "gold_answer": "in my bedroom",
+          "predicted": "I'm actually planning to work on a piece that incorporates a figure in a dreamlike environment. I've been inspired by the \"Moonlit Ocean\" print in my bedroom, and I think I can use some of the techniques you mentioned to create a sense of atmosphere and mood. By the way, speaking of my bedroom, I recently moved the \"Ethereal Dreams\" painting by Emma Taylor above my bed, and it adds a nice touch to the space.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 952.041
+        },
+        {
+          "id": "f9e8c073",
+          "category": "knowledge-update",
+          "question": "How many sessions of the bereavement support group did I attend?",
+          "gold_answer": "five",
+          "predicted": "I think I'll start with \"Wild: From Lost to Found on the Pacific Crest Trail\" by Cheryl Strayed. I've heard great things about it and I've always been interested in memoirs. I'm also curious about the self-help books you mentioned, especially \"Daring Greatly\" by Bren\u00e9 Brown. I've heard her TED talks and found them really inspiring. I'll probably check out her book as well. By the way, I was thinking about the bereavement support group I attended last year. I remember attending five sessions and finding it really helpful in processing my emotions.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1293.155
+        },
+        {
+          "id": "69fee5aa",
+          "category": "knowledge-update",
+          "question": "How many pre-1920 American coins do I have in my collection?",
+          "gold_answer": "38",
+          "predicted": "I'm looking to learn more about error coins, specifically ones with misprinted dates. Can you tell me about some notable examples, and how I can identify them? By the way, I just added a new coin to my collection of pre-1920 American coins - a 1915-S Barber quarter.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 192.772
+        },
+        {
+          "id": "7401057b",
+          "category": "knowledge-update",
+          "question": "How many free night's stays can I redeem at any Hilton property with my accumulated points?",
+          "gold_answer": "Two",
+          "predicted": "I'm planning a trip to Europe in November and considering hotels in Paris with an Eiffel Tower view. Can you help me find some options within my budget? By the way, I've accumulated enough points for two free night's stays at any Hilton property, so I might use that for a separate trip to Las Vegas.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 223.35
+        },
+        {
+          "id": "d7c942c3",
+          "category": "knowledge-update",
+          "question": "Is my mom using the same grocery list method as me?",
+          "gold_answer": "Yes.",
+          "predicted": "By the way, I was just thinking, my mom is actually using the same grocery list app as me now, so we can easily share lists and keep track of what we need. Anyway, thanks for the fajita tips, I think I'm all set for tonight's dinner!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 260.047
+        },
+        {
+          "id": "ed4ddc30",
+          "category": "knowledge-update",
+          "question": "How many dozen eggs do we currently have stocked up in our refrigerator?",
+          "gold_answer": "20",
+          "predicted": "I think I'll try the spinach and feta variation, sounds delicious. By the way, I was thinking of using some of our fresh eggs from the coop - we've got 20 dozen stocked up in the fridge right now. Do you have any tips on how to store eggs properly to keep them fresh for a longer period?",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 208.534
+        },
+        {
+          "id": "18bc8abd",
+          "category": "knowledge-update",
+          "question": "What brand of BBQ sauce am I currently obsessed with?",
+          "gold_answer": "Kansas City Masterpiece",
+          "predicted": "I'm thinking of hosting another backyard BBQ soon and I want to try out some new recipes. Can you give me some tips on how to make smoked brisket? By the way, I've been loving my new Weber gas grill for quick weeknight dinners, and I'm currently obsessed with Kansas City Masterpiece BBQ sauce on my ribs.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 215.26
+        },
+        {
+          "id": "8fb83627",
+          "category": "knowledge-update",
+          "question": "How many issues of National Geographic have I finished reading?",
+          "gold_answer": "Five",
+          "predicted": "That's really helpful, thanks for the suggestions! I've actually been reading a lot about the Amazon rainforest lately, especially in National Geographic - I've finished five issues so far and they've all had great articles on the region. Do you have any recommendations for documentaries or films about the Amazon that I can watch to supplement my reading?",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 227.754
+        },
+        {
+          "id": "830ce83f",
+          "category": "knowledge-update",
+          "question": "Where did Rachel move to after her recent relocation?",
+          "gold_answer": "the suburbs",
+          "predicted": "I'm also thinking about visiting my friend Rachel who recently moved to a new apartment in the city. Do you know what the weather is like in the city this time of year?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 171.692
+        },
+        {
+          "id": "89941a94",
+          "category": "knowledge-update",
+          "question": "Before I purchased the gravel bike, do I have other bikes in addition to my mountain bike and my commuter bike?",
+          "gold_answer": "Yes. (You have a road bike too.)",
+          "predicted": "That sounds like an amazing itinerary! I'm really excited about the scenic routes and bike-friendly stops. Since I'll have four bikes with me, I'll make sure to book the accommodations with bike storage in advance to ensure they can accommodate all my bikes. By the way, speaking of bikes, I just got a new one recently, so I'll actually have four bikes with me on this trip - my road bike, mountain bike, commuter bike, and a new hybrid bike I just purchased.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 344.809
+        },
+        {
+          "id": "6a27ffc2",
+          "category": "knowledge-update",
+          "question": "How many videos of Corey Schafer's Python programming series have I completed so far?",
+          "gold_answer": "30",
+          "predicted": "I've completed 30 videos of Corey Schafer's Python series, and I'm excited to apply my Python skills to NLP tasks. I'm thinking of starting with a simple project like sentiment analysis using IMDB or Amazon reviews. Do you think it's a good idea to explore other NLP techniques, like named entity recognition or topic modeling, once I have a good grasp of sentiment analysis?",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 806.02
+        },
+        {
+          "id": "59524333",
+          "category": "knowledge-update",
+          "question": "What time do I usually go to the gym?",
+          "gold_answer": "6:00 pm",
+          "predicted": "I'm pretty flexible, but I do have a few commitments already. I usually go to the gym on Mondays, Wednesdays, and Fridays, so I'd prefer to avoid scheduling the meeting during those times. How about we focus on Tuesday or Thursday?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 450.122
+        },
+        {
+          "id": "cc5ded98",
+          "category": "knowledge-update",
+          "question": "How much time do I dedicate to coding exercises each day?",
+          "gold_answer": "about two hours",
+          "predicted": "That's really helpful. I'll definitely keep those tips in mind as I explore these new resources. I've been dedicating about two hours each day to coding exercises, and I'm excited to see progress in my skills over the next few weeks.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 986.955
+        },
+        {
+          "id": "gpt4_2d58bcd6",
+          "category": "temporal-reasoning",
+          "question": "Which book did I finish reading first, 'The Hate U Give' or 'The Nightingale'?",
+          "gold_answer": "'The Hate U Give'",
+          "predicted": "I'm glad you liked \"The Hate U Give\". I've been trying to read more diversely, and that book was a great choice for our book club. I actually finished reading three fiction novels last weekend - \"The Seven Husbands of Evelyn Hugo\", \"The Silent Patient\", and \"The Nightingale\". They were all so different, and I loved them. Do you think any of the authors or books you recommended would appeal to someone who enjoys a mix of genres and styles?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 881.449
         },
         {
           "id": "gpt4_61e13b3c",
@@ -353,7 +977,103 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 313.544
+          "latency_ms": 870.309
+        },
+        {
+          "id": "cc6d1ec1",
+          "category": "temporal-reasoning",
+          "question": "How long had I been bird watching when I attended the bird watching workshop?",
+          "gold_answer": "Two months",
+          "predicted": "I'm looking to set up a bird feeder in my backyard, can you recommend some good types of seed that would attract a variety of birds? By the way, I've been getting into bird watching for about three months now, and it's been really fascinating so far.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 581.278
+        },
+        {
+          "id": "gpt4_a2d1d1f6",
+          "category": "temporal-reasoning",
+          "question": "How many days ago did I harvest my first batch of fresh herbs from the herb garden kit?",
+          "gold_answer": "3 days ago. 4 days (including the last day) is also acceptable.",
+          "predicted": "I'm planning to make a salad for dinner tonight and I was wondering if you could give me some recipe suggestions that feature fresh herbs, like basil or thyme. I just harvested my first batch of fresh herbs from the herb garden kit today and I want to use them up!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 335.503
+        },
+        {
+          "id": "gpt4_d31cdae3",
+          "category": "temporal-reasoning",
+          "question": "Which trip did the narrator take first, the solo trip to Europe or the family road trip across the American Southwest?",
+          "gold_answer": "The family road trip across the American Southwest",
+          "predicted": "I'm trying to plan a trip to Arizona and I was wondering if you could recommend some must-see attractions and activities. By the way, I've been to the Grand Canyon before with my family on a road trip across the American Southwest a few years ago, but I'm looking to explore more of the state on my own this time.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 745.33
+        },
+        {
+          "id": "08f4fc43",
+          "category": "temporal-reasoning",
+          "question": "How many days had passed between the Sunday mass at St. Mary's Church and the Ash Wednesday service at the cathedral?",
+          "gold_answer": "30 days. 31 days (including the last day) is also acceptable.",
+          "predicted": "That's really helpful, thank you! I think I'll suggest to my Bible study group that we organize a food drive to support a local soup kitchen that I volunteered at recently. Since I attended the Ash Wednesday service at the cathedral on February 1st, I've been thinking a lot about the importance of giving back to the community, and this seems like a great way to put that into action.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1097.562
+        },
+        {
+          "id": "gpt4_8e165409",
+          "category": "temporal-reasoning",
+          "question": "How many days passed between the day I repotted the previous spider plant and the day I gave my neighbor, Mrs. Johnson, a few cuttings from my spider plant?",
+          "gold_answer": "14 days. 15 days (including the last day) is also acceptable.",
+          "predicted": "That's really helpful! I'll make sure to inspect my succulents carefully when they arrive. By the way, I gave my neighbor, Mrs. Johnson, a few cuttings from my spider plant today, and I'm thinking of getting her a small planter and some potting mix to help her get started with her indoor garden. Do you think that's a good idea?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 747.737
+        },
+        {
+          "id": "gpt4_f49edff3",
+          "category": "temporal-reasoning",
+          "question": "Which three events happened in the order from first to last: the day I helped my friend prepare the nursery, the day I helped my cousin pick out stuff for her baby shower, and the day I ordered a customized phone case for my friend's birthday?",
+          "gold_answer": "First, I helped my friend prepare the nursery, then I helped my cousin pick out stuff for her baby shower, and lastly, I ordered a customized phone case for my friend's birthday.",
+          "predicted": "I'm thinking of getting a baby gift for a coworker's new baby, and I was wondering if you could give me some recommendations for essential items that new parents usually need. By the way, I just helped my cousin pick out some stuff for her baby shower, and we ended up getting diapers, wipes, and a baby monitor at Target.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1153.906
+        },
+        {
+          "id": "982b5123",
+          "category": "temporal-reasoning",
+          "question": "How many months ago did I book the Airbnb in San Francisco?",
+          "gold_answer": "Five months ago",
+          "predicted": "I'm planning a trip to San Francisco and was wondering if you could recommend some good neighborhoods to stay in. By the way, I've had a great experience with Airbnb in the past, like when I stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 895.793
+        },
+        {
+          "id": "gpt4_7ddcf75f",
+          "category": "temporal-reasoning",
+          "question": "How many days ago did I go on a whitewater rafting trip in the Oregon mountains?",
+          "gold_answer": "3 days ago. 4 days (including the last day) is also acceptable.",
+          "predicted": "I'm looking for some recommendations on waterproof cameras for my next outdoor adventure. By the way, I just got back from an amazing whitewater rafting trip in the Oregon mountains with a group of coworkers today, and I wish I had a waterproof camera to capture some of the thrilling moments on the river.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 344.884
         },
         {
           "id": "gpt4_2487a7cb",
@@ -365,43 +1085,43 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 224.737
+          "latency_ms": 790.677
         },
         {
-          "id": "0db4c65d",
+          "id": "gpt4_0b2f1d21",
           "category": "temporal-reasoning",
-          "question": "How many days had passed since I finished reading 'The Seven Husbands of Evelyn Hugo' when I attended the book reading event at the local library, where the author of 'The Silent Patient' is discussing her latest thriller novel?",
-          "gold_answer": "18 days. 19 days (including the last day) is also acceptable.",
-          "predicted": "I'm looking for some book recommendations. I just finished a discussion on \"The Seven Husbands of EvelynAGO\" by Taylor Jenkins Reid in an online book club on Facebook, and I'm in the mood for something similar. Do you have any suggestions?",
+          "question": "Which event happened first, the purchase of the coffee maker or the malfunction of the stand mixer?",
+          "gold_answer": "The malfunction of the stand mixer",
+          "predicted": "I'm also thinking of organizing a dinner party soon, and I want to make sure I have all the necessary kitchen utensils and appliances in good condition. Do you have any tips on how to maintain my kitchen appliances to prevent any malfunctions, especially after my recent experience with my stand mixer?",
           "status": "current",
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 303.743
+          "latency_ms": 815.016
         },
         {
-          "id": "0bc8ad93",
+          "id": "gpt4_fa19884c",
           "category": "temporal-reasoning",
-          "question": "I mentioned visiting a museum two months ago. Did I visit with a friend or not?",
-          "gold_answer": "No, you did not visit with a friend.",
-          "predicted": "I'll definitely pass along those resources to my friend. Anyway, I was thinking about my recent visits to various museums in the past few months, and I realized that I've been trying to take advantage of the many museum events and exhibits in my area. It's been a great way to learn new things and have fun at the same time. Do you know if there are any other museums or science centers in my area that I might not know about?",
+          "question": "How many days passed between the day I started playing along to my favorite songs on my old keyboard and the day I discovered a bluegrass band?",
+          "gold_answer": "6 days. 7 days (including the last day) is also acceptable.",
+          "predicted": "I'll definitely consider your advice on buying a ukulele. By the way, I started playing along to my favorite songs on my old keyboard today, and it was a lot of fun! I've been listening to a lot of music featuring the piano, which inspired me to dust off my old keyboard and start playing again.",
           "status": "current",
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 376.815
+          "latency_ms": 1325.073
         },
         {
-          "id": "4dfccbf8",
+          "id": "8c18457d",
           "category": "temporal-reasoning",
-          "question": "What did I do with Rachel on the Wednesday two months ago?",
-          "gold_answer": "I started taking ukulele lessons with Rachel.",
-          "predicted": "My budget for the new keyboard is around $1,000. I mostly play classical and jazz, so I'm looking for a keyboard with a good piano sound. I've been thinking about a keyboard with weighted keys, but I'm not sure if it's necessary.",
+          "question": "How many days had passed between the day I bought a gift for my brother's graduation ceremony and the day I bought a birthday gift for my best friend?",
+          "gold_answer": "7 days. 8 days (including the last day) is also acceptable.",
+          "predicted": "I'm looking for some recommendations on gifts for a friend who's into music. I recently got a wireless headphone for my brother as a graduation gift on the 3/8, and it was a big hit.",
           "status": "current",
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 247.656
+          "latency_ms": 695.859
         },
         {
           "id": "b29f3365",
@@ -413,58 +1133,782 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 322.397
+          "latency_ms": 1108.022
         },
         {
-          "id": "b46e15ee",
+          "id": "gpt4_ec93e27f",
           "category": "temporal-reasoning",
-          "question": "What charity event did I participate in a month ago?",
-          "gold_answer": "the 'Walk for Hunger' charity event",
-          "predicted": "Hey, I'm looking for some healthy snack ideas that are easy to prepare. I just did the \"Walk for Hunger\" charity event today with my colleagues from work, walking 5 kilometers to raise money for the local food bank, and I want to refuel with something nutritious.",
+          "question": "Which mode of transport did I use most recently, a bus or a train?",
+          "gold_answer": "train",
+          "predicted": "I have been tracking my travel expenses and modes of transport, and I've noticed that I've reduced my carbon emissions by around 20% in the past quarter. I've been trying to reduce my carbon footprint, so I've been taking more trains and buses instead of driving or taking taxis.",
           "status": "current",
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 501.957
+          "latency_ms": 726.325
         },
         {
-          "id": "gpt4_483dd43c",
+          "id": "gpt4_e061b84f",
           "category": "temporal-reasoning",
-          "question": "Which show did I start watching first, 'The Crown' or 'Game of Thrones'?",
-          "gold_answer": "'Game of Thrones'",
-          "predicted": "I just finished binge-watching the third season of \"The Crown\" on Netflix, and I'm looking for some new shows to watch. I started it on a Sunday afternoon and finished the entire season in just 14 days, watching at least 2-3 episodes every day. Do you have any recommendations for shows similar to \"The Crown\"?",
+          "question": "What is the order of the three sports events I participated in during the past month, from earliest to latest?",
+          "gold_answer": "I first completed the Spring Sprint Triathlon, then took part in the Midsummer 5K Run, and finally participated in the company's annual charity soccer tournament.",
+          "predicted": "I'm looking for some tips on injury prevention and recovery strategies for soccer players. I participate in the company's annual charity soccer tournament today, and I want to make sure I'm taking care of myself.",
           "status": "current",
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 202.623
+          "latency_ms": 835.782
+        },
+        {
+          "id": "6613b389",
+          "category": "temporal-reasoning",
+          "question": "How many months before my anniversary did Rachel get engaged?",
+          "gold_answer": "2",
+          "predicted": "I'm looking for some gift ideas for my sister-in-law's sister, who got married last December. I finally got around to buying a kitchen appliance from their registry, but I want to add a more personal touch to the gift. Do you have any suggestions? By the way, speaking of weddings and engagements, my close friend Rachel got engaged last month on May 15th, and we're already planning her bachelorette party!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1203.998
+        },
+        {
+          "id": "4dfccbf8",
+          "category": "temporal-reasoning",
+          "question": "What did I do with Rachel on the Wednesday two months ago?",
+          "gold_answer": "I started taking ukulele lessons with Rachel.",
+          "predicted": "My budget for the new keyboard is around $1,000. I mostly play classical and jazz, so I'm looking for a keyboard with a good piano sound. I've been thinking about a keyboard with weighted keys, but I'm not sure if it's necessary.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 882.161
+        },
+        {
+          "id": "gpt4_1d80365e",
+          "category": "temporal-reasoning",
+          "question": "How many days did I spend on my solo camping trip to Yosemite National Park?",
+          "gold_answer": "2 days. 3 days (including the last day) is also acceptable.",
+          "predicted": "I'm planning a trip to the Eastern Sierra in July or August and was wondering if you could recommend some scenic hiking trails in the area. By the way, I just started my solo camping trip to Yosemite National Park today and I'm really excited to explore the park.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1064.292
+        },
+        {
+          "id": "5e1b23de",
+          "category": "temporal-reasoning",
+          "question": "How many months ago did I attend the photography workshop?",
+          "gold_answer": "3",
+          "predicted": "That's really helpful, thank you!  I went to a 3-day photography workshop in a nearby city today where I learned about different techniques and styles of photography. I'm curious about dark frames and bias frames. Can you explain what they are and how they help in image stacking? Also, I've been thinking of getting a new camera lens, do you have any recommendations for a good wide-angle lens for astrophotography?",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 339.083
+        },
+        {
+          "id": "gpt4_1916e0ea",
+          "category": "temporal-reasoning",
+          "question": "How many days passed between the day I cancelled my FarmFresh subscription and the day I did my online grocery shopping from Instacart?",
+          "gold_answer": "54 days. 55 days (including the last day) is also acceptable.",
+          "predicted": "I've been meaning to organize my pantry and kitchen cabinets for a while now, and your suggestions are super helpful. I'm excited to get started this weekend. By the way, I'm glad I cancelled my monthly grocery delivery subscription from FarmFresh, which I wasn't using frequently enough, and saved $100 per month. It's great to be more mindful of my spending and plan my meals more efficiently.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 707.741
+        },
+        {
+          "id": "gpt4_18c2b244",
+          "category": "temporal-reasoning",
+          "question": "What is the order of the three events: 'I signed up for the rewards program at ShopRite', 'I used a Buy One Get One Free coupon on Luvs diapers at Walmart', and 'I redeemed $12 cashback for a $10 Amazon gift card from Ibotta'?",
+          "gold_answer": "First, I used a Buy One Get One Free coupon on Luvs diapers at Walmart. Then, I redeemed $12 cashback for a $10 Amazon gift card from Ibotta. Finally, I signed up for the rewards program at ShopRite.",
+          "predicted": "I'm trying to plan my grocery shopping trip for this week. Can you help me find any good deals or sales on diapers and formula at ShopRite? By the way, I signed up for their rewards program today, so I'm hoping to maximize my points and savings.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1421.183
+        },
+        {
+          "id": "gpt4_68e94287",
+          "category": "temporal-reasoning",
+          "question": "Which event happened first, my participation in the #PlankChallenge or my post about vegan chili recipe?",
+          "gold_answer": "You posted a recipe for vegan chili on Instagram using the hashtag #FoodieAdventures first.",
+          "predicted": "I'm trying to stay consistent with my fitness goals and I was wondering if you could suggest some new workout routines I could try at home. By the way, I participated in a social media challenge called #PlankChallenge today, and it was a great way to stay motivated!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 688.366
+        },
+        {
+          "id": "c8090214",
+          "category": "temporal-reasoning",
+          "question": "How many days before I bought the iPhone 13 Pro did I attend the Holiday Market?",
+          "gold_answer": "7 days. 8 days (including the last day) is also acceptable.",
+          "predicted": "I'm looking to upgrade my phone case and screen protector. Can you show me some options for iPhone 13 Pro cases and screen protectors? By the way, I got my iPhone 13 Pro at a discounted price of $800 from Best Buy on Black Friday, which was a great deal considering the regular price was $1,000.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 947.88
+        }
+      ]
+    },
+    {
+      "system": "strong_rag",
+      "dataset": "longmemeval_public_subset",
+      "total_questions": 50,
+      "qa_correct": 16,
+      "qa_accuracy": 0.32,
+      "abstention_rate": 0.0,
+      "by_category": {
+        "knowledge-update": {
+          "total": 25,
+          "correct": 15,
+          "abstained": 0,
+          "accuracy": 0.6
+        },
+        "temporal-reasoning": {
+          "total": 25,
+          "correct": 1,
+          "abstained": 0,
+          "accuracy": 0.04
+        }
+      },
+      "latency": {
+        "median_ms": 380.5,
+        "p95_ms": 1121.88
+      },
+      "rows": [
+        {
+          "id": "2133c1b5",
+          "category": "knowledge-update",
+          "question": "How long have I been living in my current apartment in Harajuku?",
+          "gold_answer": "3 months",
+          "predicted": "I'll definitely check out Minato Mirai 21 and the Red Brick Warehouse. I've heard great things about the harbor views. By the way, I've been living in Harajuku for 3 months now, and I'm still discovering new hidden gems in the neighborhood.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1499.011
+        },
+        {
+          "id": "07741c44",
+          "category": "knowledge-update",
+          "question": "Where do I initially keep my old sneakers?",
+          "gold_answer": "under my bed",
+          "predicted": "I'm thinking of getting a new pair of sandals with better quality straps. Can you recommend some good brands or stores that offer durable sandals? By the way, I need to organize my closet this weekend, and I'm looking forward to storing my old sneakers in a shoe rack, they're currently taking up space.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 574.846
+        },
+        {
+          "id": "6aeb4375",
+          "category": "knowledge-update",
+          "question": "How many Korean restaurants have I tried in my city?",
+          "gold_answer": "four",
+          "predicted": "I think I'll go with kimchi and bokkeumbap. By the way, have you tried any good Korean restaurants in my city lately? I've tried four different ones so far, and I'm always looking for new recommendations.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 549.429
+        },
+        {
+          "id": "618f13b2",
+          "category": "knowledge-update",
+          "question": "How many times have I worn my new black Converse Chuck Taylor All Star sneakers?",
+          "gold_answer": "six",
+          "predicted": "I'm glad I could help with the cleaning tips. I think I'll also sort my shoes by type and color, it'll make it easier to find what I need. And, I'm happy to report that I've worn my new black Converse Chuck Taylor All Star sneakers four times already, including to my friend's birthday party last Saturday. They're so comfortable and I love how they go with my jeans and dresses.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 719.579
+        },
+        {
+          "id": "5c40ec5b",
+          "category": "knowledge-update",
+          "question": "How many times have I met up with Alex from Germany?",
+          "gold_answer": "We've met up twice.",
+          "predicted": "I'm also planning to meet up with my friend Alex from Germany while I'm in Berlin, we've met up twice before and it'll be great to catch up with him again. Do you know any good cafes or bars in Kreuzberg where we could grab a drink and chat?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 630.652
+        },
+        {
+          "id": "26bdc477",
+          "category": "knowledge-update",
+          "question": "How many trips have I taken my Canon EOS 80D camera on?",
+          "gold_answer": "five",
+          "predicted": "I'm planning a trip to Zion National Park and want to capture some great landscape shots. Can you recommend any tips for shooting in bright sunlight and high contrast environments? By the way, I've had my Canon EOS 80D with me on five trips now, and it's been a beast!",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 674.278
+        },
+        {
+          "id": "1cea1afa",
+          "category": "knowledge-update",
+          "question": "How many Instagram followers do I currently have?",
+          "gold_answer": "600",
+          "predicted": "I'm trying to increase my social media presence. Can you help me come up with some ideas for more engaging promotional content on Instagram? By the way, I just checked and I'm now at 600 followers, which is a nice milestone!",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1050.171
+        },
+        {
+          "id": "184da446",
+          "category": "knowledge-update",
+          "question": "How many pages of 'A Short History of Nearly Everything' have I read so far?",
+          "gold_answer": "220",
+          "predicted": "I'm interested in learning more about renewable energy, can you recommend some online resources or documentaries that I can check out? By the way, I just finished reading about the discovery of DNA structure in \"A Short History of Nearly Everything\" - I'm now on page 220, and it's amazing how much I've learned so far!",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1477.494
+        },
+        {
+          "id": "ba61f0b9",
+          "category": "knowledge-update",
+          "question": "How many women are on the team led by my former manager Rachel?",
+          "gold_answer": "6",
+          "predicted": "I'm looking for some information on companies that are doing a good job of promoting gender diversity in the workplace. Do you have any examples or resources you can share? By the way, it's interesting to think about this in the context of my own experiences - for instance, my former manager Rachel's team is a great example of a diverse team, with 6 women out of 10 people.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 661.755
+        },
+        {
+          "id": "06db6396",
+          "category": "knowledge-update",
+          "question": "How many projects have I completed since starting painting classes?",
+          "gold_answer": "5",
+          "predicted": "I'm looking for some inspiration for my next painting project. I've been stuck on what to paint next and was wondering if you could suggest some ideas or themes. By the way, I just finished my 5th project since starting painting classes, and I'm feeling pretty accomplished!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 757.228
+        },
+        {
+          "id": "031748ae",
+          "category": "knowledge-update",
+          "question": "How many engineers do I lead when I just started my new role as Senior Software Engineer? How many engineers do I lead now?",
+          "gold_answer": "When you just started your new role as Senior Software Engineer, you led 4 engineers. Now, you lead 5 engineers",
+          "predicted": "That's a great list! I think I'll go with the group hike option. Do you know if there are any nearby parks or nature reserves that are suitable for a 6-person group? And by the way, I've been enjoying my role as Senior Software Engineer for a while, especially the part where I now lead a team of five engineers - it's been a great experience so far, and I'm excited to see how they'll grow under my guidance.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 849.995
+        },
+        {
+          "id": "08e075c7",
+          "category": "knowledge-update",
+          "question": "How long have I been using my Fitbit Charge 3?",
+          "gold_answer": "9 months",
+          "predicted": "I've already been working on establishing a consistent bedtime routine and creating a sleep-conducive environment, but I think I need to focus on limiting stimulating activities before bed. I've been watching TV shows before bed, and I think that might be affecting my sleep. By the way, speaking of tracking my health, I just realized I've been using my Fitbit Charge 3 for 9 months now - it's crazy how time flies!",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 1121.875
+        },
+        {
+          "id": "e493bb7c",
+          "category": "knowledge-update",
+          "question": "Where is the painting 'Ethereal Dreams' by Emma Taylor currently hanging?",
+          "gold_answer": "in my bedroom",
+          "predicted": "I'm actually planning to work on a piece that incorporates a figure in a dreamlike environment. I've been inspired by the \"Moonlit Ocean\" print in my bedroom, and I think I can use some of the techniques you mentioned to create a sense of atmosphere and mood. By the way, speaking of my bedroom, I recently moved the \"Ethereal Dreams\" painting by Emma Taylor above my bed, and it adds a nice touch to the space.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 719.398
+        },
+        {
+          "id": "f9e8c073",
+          "category": "knowledge-update",
+          "question": "How many sessions of the bereavement support group did I attend?",
+          "gold_answer": "five",
+          "predicted": "I think I'll start with \"Wild: From Lost to Found on the Pacific Crest Trail\" by Cheryl Strayed. I've heard great things about it and I've always been interested in memoirs. I'm also curious about the self-help books you mentioned, especially \"Daring Greatly\" by Bren\u00e9 Brown. I've heard her TED talks and found them really inspiring. I'll probably check out her book as well. By the way, I was thinking about the bereavement support group I attended last year. I remember attending five sessions and finding it really helpful in processing my emotions.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 515.76
+        },
+        {
+          "id": "69fee5aa",
+          "category": "knowledge-update",
+          "question": "How many pre-1920 American coins do I have in my collection?",
+          "gold_answer": "38",
+          "predicted": "I'm looking to learn more about error coins, specifically ones with misprinted dates. Can you tell me about some notable examples, and how I can identify them? By the way, I just added a new coin to my collection of pre-1920 American coins - a 1915-S Barber quarter.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 204.139
+        },
+        {
+          "id": "7401057b",
+          "category": "knowledge-update",
+          "question": "How many free night's stays can I redeem at any Hilton property with my accumulated points?",
+          "gold_answer": "Two",
+          "predicted": "I'm planning a trip to Europe in November and considering hotels in Paris with an Eiffel Tower view. Can you help me find some options within my budget? By the way, I've accumulated enough points for two free night's stays at any Hilton property, so I might use that for a separate trip to Las Vegas.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 208.036
+        },
+        {
+          "id": "d7c942c3",
+          "category": "knowledge-update",
+          "question": "Is my mom using the same grocery list method as me?",
+          "gold_answer": "Yes.",
+          "predicted": "By the way, I was just thinking, my mom is actually using the same grocery list app as me now, so we can easily share lists and keep track of what we need. Anyway, thanks for the fajita tips, I think I'm all set for tonight's dinner!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 233.226
+        },
+        {
+          "id": "ed4ddc30",
+          "category": "knowledge-update",
+          "question": "How many dozen eggs do we currently have stocked up in our refrigerator?",
+          "gold_answer": "20",
+          "predicted": "I think I'll try the spinach and feta variation, sounds delicious. By the way, I was thinking of using some of our fresh eggs from the coop - we've got 20 dozen stocked up in the fridge right now. Do you have any tips on how to store eggs properly to keep them fresh for a longer period?",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 222.083
+        },
+        {
+          "id": "18bc8abd",
+          "category": "knowledge-update",
+          "question": "What brand of BBQ sauce am I currently obsessed with?",
+          "gold_answer": "Kansas City Masterpiece",
+          "predicted": "I'm thinking of hosting another backyard BBQ soon and I want to try out some new recipes. Can you give me some tips on how to make smoked brisket? By the way, I've been loving my new Weber gas grill for quick weeknight dinners, and I'm currently obsessed with Kansas City Masterpiece BBQ sauce on my ribs.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 204.653
+        },
+        {
+          "id": "8fb83627",
+          "category": "knowledge-update",
+          "question": "How many issues of National Geographic have I finished reading?",
+          "gold_answer": "Five",
+          "predicted": "That's really helpful, thanks for the suggestions! I've actually been reading a lot about the Amazon rainforest lately, especially in National Geographic - I've finished five issues so far and they've all had great articles on the region. Do you have any recommendations for documentaries or films about the Amazon that I can watch to supplement my reading?",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 182.837
+        },
+        {
+          "id": "830ce83f",
+          "category": "knowledge-update",
+          "question": "Where did Rachel move to after her recent relocation?",
+          "gold_answer": "the suburbs",
+          "predicted": "I'm also thinking about visiting my friend Rachel who recently moved to a new apartment in the city. Do you know what the weather is like in the city this time of year?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 142.902
+        },
+        {
+          "id": "89941a94",
+          "category": "knowledge-update",
+          "question": "Before I purchased the gravel bike, do I have other bikes in addition to my mountain bike and my commuter bike?",
+          "gold_answer": "Yes. (You have a road bike too.)",
+          "predicted": "That sounds like an amazing itinerary! I'm really excited about the scenic routes and bike-friendly stops. Since I'll have four bikes with me, I'll make sure to book the accommodations with bike storage in advance to ensure they can accommodate all my bikes. By the way, speaking of bikes, I just got a new one recently, so I'll actually have four bikes with me on this trip - my road bike, mountain bike, commuter bike, and a new hybrid bike I just purchased.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 307.045
+        },
+        {
+          "id": "6a27ffc2",
+          "category": "knowledge-update",
+          "question": "How many videos of Corey Schafer's Python programming series have I completed so far?",
+          "gold_answer": "30",
+          "predicted": "I've completed 30 videos of Corey Schafer's Python series, and I'm excited to apply my Python skills to NLP tasks. I'm thinking of starting with a simple project like sentiment analysis using IMDB or Amazon reviews. Do you think it's a good idea to explore other NLP techniques, like named entity recognition or topic modeling, once I have a good grasp of sentiment analysis?",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 517.622
+        },
+        {
+          "id": "59524333",
+          "category": "knowledge-update",
+          "question": "What time do I usually go to the gym?",
+          "gold_answer": "6:00 pm",
+          "predicted": "I'm pretty flexible, but I do have a few commitments already. I usually go to the gym on Mondays, Wednesdays, and Fridays, so I'd prefer to avoid scheduling the meeting during those times. How about we focus on Tuesday or Thursday?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 401.531
+        },
+        {
+          "id": "cc5ded98",
+          "category": "knowledge-update",
+          "question": "How much time do I dedicate to coding exercises each day?",
+          "gold_answer": "about two hours",
+          "predicted": "That's really helpful. I'll definitely keep those tips in mind as I explore these new resources. I've been dedicating about two hours each day to coding exercises, and I'm excited to see progress in my skills over the next few weeks.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 970.916
+        },
+        {
+          "id": "gpt4_2d58bcd6",
+          "category": "temporal-reasoning",
+          "question": "Which book did I finish reading first, 'The Hate U Give' or 'The Nightingale'?",
+          "gold_answer": "'The Hate U Give'",
+          "predicted": "I'm glad you liked \"The Hate U Give\". I've been trying to read more diversely, and that book was a great choice for our book club. I actually finished reading three fiction novels last weekend - \"The Seven Husbands of Evelyn Hugo\", \"The Silent Patient\", and \"The Nightingale\". They were all so different, and I loved them. Do you think any of the authors or books you recommended would appeal to someone who enjoys a mix of genres and styles?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 3209.202
+        },
+        {
+          "id": "gpt4_61e13b3c",
+          "category": "temporal-reasoning",
+          "question": "How many weeks passed between the time I sold homemade baked goods at the Farmers' Market for the last time and the time I participated in the Spring Fling Market?",
+          "gold_answer": "3 weeks",
+          "predicted": "I'm looking for some advice on how to price my baked goods for an upcoming event. By the way, today I sold homemade baked goods like muffins, scones, and cookies at the Farmers' Market, and I'm thinking of increasing my prices slightly for the next event.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 961.965
+        },
+        {
+          "id": "cc6d1ec1",
+          "category": "temporal-reasoning",
+          "question": "How long had I been bird watching when I attended the bird watching workshop?",
+          "gold_answer": "Two months",
+          "predicted": "I'm looking to set up a bird feeder in my backyard, can you recommend some good types of seed that would attract a variety of birds? By the way, I've been getting into bird watching for about three months now, and it's been really fascinating so far.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 372.554
+        },
+        {
+          "id": "gpt4_a2d1d1f6",
+          "category": "temporal-reasoning",
+          "question": "How many days ago did I harvest my first batch of fresh herbs from the herb garden kit?",
+          "gold_answer": "3 days ago. 4 days (including the last day) is also acceptable.",
+          "predicted": "I'm planning to make a salad for dinner tonight and I was wondering if you could give me some recipe suggestions that feature fresh herbs, like basil or thyme. I just harvested my first batch of fresh herbs from the herb garden kit today and I want to use them up!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 226.229
+        },
+        {
+          "id": "gpt4_d31cdae3",
+          "category": "temporal-reasoning",
+          "question": "Which trip did the narrator take first, the solo trip to Europe or the family road trip across the American Southwest?",
+          "gold_answer": "The family road trip across the American Southwest",
+          "predicted": "I'm trying to plan a trip to Arizona and I was wondering if you could recommend some must-see attractions and activities. By the way, I've been to the Grand Canyon before with my family on a road trip across the American Southwest a few years ago, but I'm looking to explore more of the state on my own this time.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 374.641
+        },
+        {
+          "id": "08f4fc43",
+          "category": "temporal-reasoning",
+          "question": "How many days had passed between the Sunday mass at St. Mary's Church and the Ash Wednesday service at the cathedral?",
+          "gold_answer": "30 days. 31 days (including the last day) is also acceptable.",
+          "predicted": "That's really helpful, thank you! I think I'll suggest to my Bible study group that we organize a food drive to support a local soup kitchen that I volunteered at recently. Since I attended the Ash Wednesday service at the cathedral on February 1st, I've been thinking a lot about the importance of giving back to the community, and this seems like a great way to put that into action.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 386.352
+        },
+        {
+          "id": "gpt4_8e165409",
+          "category": "temporal-reasoning",
+          "question": "How many days passed between the day I repotted the previous spider plant and the day I gave my neighbor, Mrs. Johnson, a few cuttings from my spider plant?",
+          "gold_answer": "14 days. 15 days (including the last day) is also acceptable.",
+          "predicted": "That's really helpful! I'll make sure to inspect my succulents carefully when they arrive. By the way, I gave my neighbor, Mrs. Johnson, a few cuttings from my spider plant today, and I'm thinking of getting her a small planter and some potting mix to help her get started with her indoor garden. Do you think that's a good idea?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 291.564
+        },
+        {
+          "id": "gpt4_f49edff3",
+          "category": "temporal-reasoning",
+          "question": "Which three events happened in the order from first to last: the day I helped my friend prepare the nursery, the day I helped my cousin pick out stuff for her baby shower, and the day I ordered a customized phone case for my friend's birthday?",
+          "gold_answer": "First, I helped my friend prepare the nursery, then I helped my cousin pick out stuff for her baby shower, and lastly, I ordered a customized phone case for my friend's birthday.",
+          "predicted": "I'm thinking of getting a baby gift for a coworker's new baby, and I was wondering if you could give me some recommendations for essential items that new parents usually need. By the way, I just helped my cousin pick out some stuff for her baby shower, and we ended up getting diapers, wipes, and a baby monitor at Target.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 418.613
+        },
+        {
+          "id": "982b5123",
+          "category": "temporal-reasoning",
+          "question": "How many months ago did I book the Airbnb in San Francisco?",
+          "gold_answer": "Five months ago",
+          "predicted": "I'm planning a trip to San Francisco and was wondering if you could recommend some good neighborhoods to stay in. By the way, I've had a great experience with Airbnb in the past, like when I stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 360.736
+        },
+        {
+          "id": "gpt4_7ddcf75f",
+          "category": "temporal-reasoning",
+          "question": "How many days ago did I go on a whitewater rafting trip in the Oregon mountains?",
+          "gold_answer": "3 days ago. 4 days (including the last day) is also acceptable.",
+          "predicted": "I'm looking for some recommendations on waterproof cameras for my next outdoor adventure. By the way, I just got back from an amazing whitewater rafting trip in the Oregon mountains with a group of coworkers today, and I wish I had a waterproof camera to capture some of the thrilling moments on the river.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 189.824
+        },
+        {
+          "id": "gpt4_2487a7cb",
+          "category": "temporal-reasoning",
+          "question": "Which event did I attend first, the 'Effective Time Management' workshop or the 'Data Analysis using Python' webinar?",
+          "gold_answer": "'Data Analysis using Python' webinar",
+          "predicted": "I've been thinking about my goals and priorities lately, and I realized that I want to focus more on learning new skills and expanding my knowledge in different areas. I've been attending various workshops and lectures, like the workshop on \"Effective Time Management\" at the local community center last Saturday, and I'm finding them really helpful. Do you have any suggestions for online resources or courses that could help me learn new skills or expand my knowledge?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 320.183
+        },
+        {
+          "id": "gpt4_0b2f1d21",
+          "category": "temporal-reasoning",
+          "question": "Which event happened first, the purchase of the coffee maker or the malfunction of the stand mixer?",
+          "gold_answer": "The malfunction of the stand mixer",
+          "predicted": "I'm also thinking of organizing a dinner party soon, and I want to make sure I have all the necessary kitchen utensils and appliances in good condition. Do you have any tips on how to maintain my kitchen appliances to prevent any malfunctions, especially after my recent experience with my stand mixer?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 317.499
+        },
+        {
+          "id": "gpt4_fa19884c",
+          "category": "temporal-reasoning",
+          "question": "How many days passed between the day I started playing along to my favorite songs on my old keyboard and the day I discovered a bluegrass band?",
+          "gold_answer": "6 days. 7 days (including the last day) is also acceptable.",
+          "predicted": "I'll definitely consider your advice on buying a ukulele. By the way, I started playing along to my favorite songs on my old keyboard today, and it was a lot of fun! I've been listening to a lot of music featuring the piano, which inspired me to dust off my old keyboard and start playing again.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 499.753
+        },
+        {
+          "id": "8c18457d",
+          "category": "temporal-reasoning",
+          "question": "How many days had passed between the day I bought a gift for my brother's graduation ceremony and the day I bought a birthday gift for my best friend?",
+          "gold_answer": "7 days. 8 days (including the last day) is also acceptable.",
+          "predicted": "I'm looking for some recommendations on gifts for a friend who's into music. I recently got a wireless headphone for my brother as a graduation gift on the 3/8, and it was a big hit.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 251.671
+        },
+        {
+          "id": "b29f3365",
+          "category": "temporal-reasoning",
+          "question": "How long had I been taking guitar lessons when I bought the new guitar amp?",
+          "gold_answer": "Four weeks",
+          "predicted": "I've been using a metronome to help with my timing, but I'm not sure if I'm using it to its full potential. By the way, I recently bought a new guitar amp two weeks ago, which has made a huge difference in the sound quality.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 413.968
+        },
+        {
+          "id": "gpt4_ec93e27f",
+          "category": "temporal-reasoning",
+          "question": "Which mode of transport did I use most recently, a bus or a train?",
+          "gold_answer": "train",
+          "predicted": "I have been tracking my travel expenses and modes of transport, and I've noticed that I've reduced my carbon emissions by around 20% in the past quarter. I've been trying to reduce my carbon footprint, so I've been taking more trains and buses instead of driving or taking taxis.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 235.497
+        },
+        {
+          "id": "gpt4_e061b84f",
+          "category": "temporal-reasoning",
+          "question": "What is the order of the three sports events I participated in during the past month, from earliest to latest?",
+          "gold_answer": "I first completed the Spring Sprint Triathlon, then took part in the Midsummer 5K Run, and finally participated in the company's annual charity soccer tournament.",
+          "predicted": "I'm looking for some tips on injury prevention and recovery strategies for soccer players. I participate in the company's annual charity soccer tournament today, and I want to make sure I'm taking care of myself.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 303.545
+        },
+        {
+          "id": "6613b389",
+          "category": "temporal-reasoning",
+          "question": "How many months before my anniversary did Rachel get engaged?",
+          "gold_answer": "2",
+          "predicted": "I'm looking for some gift ideas for my sister-in-law's sister, who got married last December. I finally got around to buying a kitchen appliance from their registry, but I want to add a more personal touch to the gift. Do you have any suggestions? By the way, speaking of weddings and engagements, my close friend Rachel got engaged last month on May 15th, and we're already planning her bachelorette party!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 455.295
+        },
+        {
+          "id": "4dfccbf8",
+          "category": "temporal-reasoning",
+          "question": "What did I do with Rachel on the Wednesday two months ago?",
+          "gold_answer": "I started taking ukulele lessons with Rachel.",
+          "predicted": "My budget for the new keyboard is around $1,000. I mostly play classical and jazz, so I'm looking for a keyboard with a good piano sound. I've been thinking about a keyboard with weighted keys, but I'm not sure if it's necessary.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 300.053
+        },
+        {
+          "id": "gpt4_1d80365e",
+          "category": "temporal-reasoning",
+          "question": "How many days did I spend on my solo camping trip to Yosemite National Park?",
+          "gold_answer": "2 days. 3 days (including the last day) is also acceptable.",
+          "predicted": "I'm planning a trip to the Eastern Sierra in July or August and was wondering if you could recommend some scenic hiking trails in the area. By the way, I just started my solo camping trip to Yosemite National Park today and I'm really excited to explore the park.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 244.17
+        },
+        {
+          "id": "5e1b23de",
+          "category": "temporal-reasoning",
+          "question": "How many months ago did I attend the photography workshop?",
+          "gold_answer": "3",
+          "predicted": "That's really helpful, thank you!  I went to a 3-day photography workshop in a nearby city today where I learned about different techniques and styles of photography. I'm curious about dark frames and bias frames. Can you explain what they are and how they help in image stacking? Also, I've been thinking of getting a new camera lens, do you have any recommendations for a good wide-angle lens for astrophotography?",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 115.888
+        },
+        {
+          "id": "gpt4_1916e0ea",
+          "category": "temporal-reasoning",
+          "question": "How many days passed between the day I cancelled my FarmFresh subscription and the day I did my online grocery shopping from Instacart?",
+          "gold_answer": "54 days. 55 days (including the last day) is also acceptable.",
+          "predicted": "I've been meaning to organize my pantry and kitchen cabinets for a while now, and your suggestions are super helpful. I'm excited to get started this weekend. By the way, I'm glad I cancelled my monthly grocery delivery subscription from FarmFresh, which I wasn't using frequently enough, and saved $100 per month. It's great to be more mindful of my spending and plan my meals more efficiently.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 247.617
+        },
+        {
+          "id": "gpt4_18c2b244",
+          "category": "temporal-reasoning",
+          "question": "What is the order of the three events: 'I signed up for the rewards program at ShopRite', 'I used a Buy One Get One Free coupon on Luvs diapers at Walmart', and 'I redeemed $12 cashback for a $10 Amazon gift card from Ibotta'?",
+          "gold_answer": "First, I used a Buy One Get One Free coupon on Luvs diapers at Walmart. Then, I redeemed $12 cashback for a $10 Amazon gift card from Ibotta. Finally, I signed up for the rewards program at ShopRite.",
+          "predicted": "I'm trying to plan my grocery shopping trip for this week. Can you help me find any good deals or sales on diapers and formula at ShopRite? By the way, I signed up for their rewards program today, so I'm hoping to maximize my points and savings.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 532.324
+        },
+        {
+          "id": "gpt4_68e94287",
+          "category": "temporal-reasoning",
+          "question": "Which event happened first, my participation in the #PlankChallenge or my post about vegan chili recipe?",
+          "gold_answer": "You posted a recipe for vegan chili on Instagram using the hashtag #FoodieAdventures first.",
+          "predicted": "I'm trying to stay consistent with my fitness goals and I was wondering if you could suggest some new workout routines I could try at home. By the way, I participated in a social media challenge called #PlankChallenge today, and it was a great way to stay motivated!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 234.38
+        },
+        {
+          "id": "c8090214",
+          "category": "temporal-reasoning",
+          "question": "How many days before I bought the iPhone 13 Pro did I attend the Holiday Market?",
+          "gold_answer": "7 days. 8 days (including the last day) is also acceptable.",
+          "predicted": "I'm looking to upgrade my phone case and screen protector. Can you show me some options for iPhone 13 Pro cases and screen protectors? By the way, I got my iPhone 13 Pro at a discounted price of $800 from Best Buy on Black Friday, which was a great deal considering the regular price was $1,000.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 311.835
         }
       ]
     },
     {
       "system": "naive_rag",
       "dataset": "longmemeval_public_subset",
-      "total_questions": 16,
-      "qa_correct": 3,
-      "qa_accuracy": 0.1875,
+      "total_questions": 50,
+      "qa_correct": 9,
+      "qa_accuracy": 0.18,
       "abstention_rate": 0.0,
       "by_category": {
         "knowledge-update": {
-          "total": 8,
-          "correct": 3,
+          "total": 25,
+          "correct": 8,
           "abstained": 0,
-          "accuracy": 0.375
+          "accuracy": 0.32
         },
         "temporal-reasoning": {
-          "total": 8,
-          "correct": 0,
+          "total": 25,
+          "correct": 1,
           "abstained": 0,
-          "accuracy": 0.0
+          "accuracy": 0.04
         }
       },
       "latency": {
-        "median_ms": 248.48,
-        "p95_ms": 406.24
+        "median_ms": 308.73,
+        "p95_ms": 498.28
       },
       "rows": [
         {
@@ -477,7 +1921,7 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 406.239
+          "latency_ms": 606.045
         },
         {
           "id": "07741c44",
@@ -489,7 +1933,7 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 198.731
+          "latency_ms": 245.238
         },
         {
           "id": "6aeb4375",
@@ -501,7 +1945,7 @@
           "correct": true,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 217.298
+          "latency_ms": 245.71
         },
         {
           "id": "618f13b2",
@@ -513,7 +1957,7 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 433.024
+          "latency_ms": 271.019
         },
         {
           "id": "5c40ec5b",
@@ -525,7 +1969,7 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 182.069
+          "latency_ms": 220.789
         },
         {
           "id": "26bdc477",
@@ -537,7 +1981,7 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 212.962
+          "latency_ms": 318.906
         },
         {
           "id": "1cea1afa",
@@ -549,7 +1993,7 @@
           "correct": true,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 246.918
+          "latency_ms": 309.703
         },
         {
           "id": "184da446",
@@ -561,7 +2005,223 @@
           "correct": true,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 261.837
+          "latency_ms": 309.048
+        },
+        {
+          "id": "ba61f0b9",
+          "category": "knowledge-update",
+          "question": "How many women are on the team led by my former manager Rachel?",
+          "gold_answer": "6",
+          "predicted": "That's really valuable information. Going back to my former manager Rachel's team, I'm curious to know more about the women on her team. Are there any specific roles or areas where the women are concentrated?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 238.799
+        },
+        {
+          "id": "06db6396",
+          "category": "knowledge-update",
+          "question": "How many projects have I completed since starting painting classes?",
+          "gold_answer": "5",
+          "predicted": "I'm looking for some inspiration for my next painting project. I've been stuck on what to paint next and was wondering if you could suggest some ideas or themes. By the way, I just finished my 5th project since starting painting classes, and I'm feeling pretty accomplished!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 289.243
+        },
+        {
+          "id": "031748ae",
+          "category": "knowledge-update",
+          "question": "How many engineers do I lead when I just started my new role as Senior Software Engineer? How many engineers do I lead now?",
+          "gold_answer": "When you just started your new role as Senior Software Engineer, you led 4 engineers. Now, you lead 5 engineers",
+          "predicted": "I'll reach out to Samantha and ask about the Corporate Team Building Package for 6 people. I'll also consider the format and agenda for the team outing, and possibly plan for some structured activities to encourage teamwork and collaboration. By the way, how many engineers do I lead in my new role as Senior Software Engineer?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 340.506
+        },
+        {
+          "id": "08e075c7",
+          "category": "knowledge-update",
+          "question": "How long have I been using my Fitbit Charge 3?",
+          "gold_answer": "9 months",
+          "predicted": "Cool, thanks for the suggestions! I'll definitely check them out. By the way, I've been using my Fitbit Charge 3 for 6 months now, and it's been helping me stay on track with my daily steps - speaking of which, do you have any tips on how to stay motivated to reach my daily step goal on lazy Sundays?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 296.194
+        },
+        {
+          "id": "e493bb7c",
+          "category": "knowledge-update",
+          "question": "Where is the painting 'Ethereal Dreams' by Emma Taylor currently hanging?",
+          "gold_answer": "in my bedroom",
+          "predicted": "I'm looking for some inspiration for my next art project. Can you suggest some contemporary artists or styles that might spark some creativity? By the way, I just rearranged my bedroom and I'm really loving how the \"Moonlit Ocean\" print looks on my wall, and I just moved the \"Ethereal Dreams\" painting to my bedroom, it adds a nice touch to the space.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 341.853
+        },
+        {
+          "id": "f9e8c073",
+          "category": "knowledge-update",
+          "question": "How many sessions of the bereavement support group did I attend?",
+          "gold_answer": "five",
+          "predicted": "I was also going through a tough time and attended a bereavement support group. Do you have any information on how to cope with grief or loss?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 323.487
+        },
+        {
+          "id": "69fee5aa",
+          "category": "knowledge-update",
+          "question": "How many pre-1920 American coins do I have in my collection?",
+          "gold_answer": "38",
+          "predicted": "By the way, I was thinking of organizing my pre-1920 American coins by denomination and mint mark. I have a total of 37 coins in that collection, and I think it would be cool to see them all displayed together. Do you have any tips on how to properly store and display them?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 232.232
+        },
+        {
+          "id": "7401057b",
+          "category": "knowledge-update",
+          "question": "How many free night's stays can I redeem at any Hilton property with my accumulated points?",
+          "gold_answer": "Two",
+          "predicted": "I'm considering redeeming my Hilton points for this stay. Can you help me understand how many free night's stays I can redeem at any Hilton property with my accumulated points?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 247.958
+        },
+        {
+          "id": "d7c942c3",
+          "category": "knowledge-update",
+          "question": "Is my mom using the same grocery list method as me?",
+          "gold_answer": "Yes.",
+          "predicted": "By the way, I was just thinking, my mom is actually using the same grocery list app as me now, so we can easily share lists and keep track of what we need. Anyway, thanks for the fajita tips, I think I'm all set for tonight's dinner!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 274.701
+        },
+        {
+          "id": "ed4ddc30",
+          "category": "knowledge-update",
+          "question": "How many dozen eggs do we currently have stocked up in our refrigerator?",
+          "gold_answer": "20",
+          "predicted": "I think I'll try the spinach and feta variation, sounds delicious. By the way, I was thinking of using some of our fresh eggs from the coop - we've got 20 dozen stocked up in the fridge right now. Do you have any tips on how to store eggs properly to keep them fresh for a longer period?",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 259.827
+        },
+        {
+          "id": "18bc8abd",
+          "category": "knowledge-update",
+          "question": "What brand of BBQ sauce am I currently obsessed with?",
+          "gold_answer": "Kansas City Masterpiece",
+          "predicted": "I'm thinking of serving my BBQ pulled pork on a bun with some coleslaw and pickles. Do you have any recommendations for a good BBQ sauce to serve with it? Currently, my favourite is Kansas City Masterpiece BBQ sauce, but I'm open to trying other options.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 250.757
+        },
+        {
+          "id": "8fb83627",
+          "category": "knowledge-update",
+          "question": "How many issues of National Geographic have I finished reading?",
+          "gold_answer": "Five",
+          "predicted": "Can you help me fill in the National Geographic section of the spreadsheet? I remember finishing three issues and I'm currently on my fourth.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 240.152
+        },
+        {
+          "id": "830ce83f",
+          "category": "knowledge-update",
+          "question": "Where did Rachel move to after her recent relocation?",
+          "gold_answer": "the suburbs",
+          "predicted": "I'll ask Rachel which neighborhood she's living in, and then I can narrow down the options for accommodations. Thanks for the suggestions!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 255.525
+        },
+        {
+          "id": "89941a94",
+          "category": "knowledge-update",
+          "question": "Before I purchased the gravel bike, do I have other bikes in addition to my mountain bike and my commuter bike?",
+          "gold_answer": "Yes. (You have a road bike too.)",
+          "predicted": "That sounds like an amazing itinerary! I'm really excited about the scenic routes and bike-friendly stops. Since I'll have four bikes with me, I'll make sure to book the accommodations with bike storage in advance to ensure they can accommodate all my bikes. By the way, speaking of bikes, I just got a new one recently, so I'll actually have four bikes with me on this trip - my road bike, mountain bike, commuter bike, and a new hybrid bike I just purchased.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 325.904
+        },
+        {
+          "id": "6a27ffc2",
+          "category": "knowledge-update",
+          "question": "How many videos of Corey Schafer's Python programming series have I completed so far?",
+          "gold_answer": "30",
+          "predicted": "I've completed 30 videos so far for Corey's series and I'll start with the DataCamp course, it seems like a good starting point. Can you help me with setting up a project environment for NLP tasks, including installing necessary libraries and tools?",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 271.256
+        },
+        {
+          "id": "59524333",
+          "category": "knowledge-update",
+          "question": "What time do I usually go to the gym?",
+          "gold_answer": "6:00 pm",
+          "predicted": "I think Tuesday afternoon at 2:00 pm could work well. I need to make sure I'm done with the meeting before I head to the gym, which is usually at 6:00 pm.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 231.555
+        },
+        {
+          "id": "cc5ded98",
+          "category": "knowledge-update",
+          "question": "How much time do I dedicate to coding exercises each day?",
+          "gold_answer": "about two hours",
+          "predicted": "That's really helpful. I'll definitely keep those tips in mind as I explore these new resources. I've been dedicating about two hours each day to coding exercises, and I'm excited to see progress in my skills over the next few weeks.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 290.232
+        },
+        {
+          "id": "gpt4_2d58bcd6",
+          "category": "temporal-reasoning",
+          "question": "Which book did I finish reading first, 'The Hate U Give' or 'The Nightingale'?",
+          "gold_answer": "'The Hate U Give'",
+          "predicted": "I'm glad you liked \"The Hate U Give\". I've been trying to read more diversely, and that book was a great choice for our book club. I actually finished reading three fiction novels last weekend - \"The Seven Husbands of Evelyn Hugo\", \"The Silent Patient\", and \"The Nightingale\". They were all so different, and I loved them. Do you think any of the authors or books you recommended would appeal to someone who enjoys a mix of genres and styles?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 601.696
         },
         {
           "id": "gpt4_61e13b3c",
@@ -573,7 +2233,103 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 232.434
+          "latency_ms": 512.439
+        },
+        {
+          "id": "cc6d1ec1",
+          "category": "temporal-reasoning",
+          "question": "How long had I been bird watching when I attended the bird watching workshop?",
+          "gold_answer": "Two months",
+          "predicted": "I'm looking forward to the meetup and learning more about the local bird species. I've been trying to get out more to spot some birds, and this guided walk will be a great opportunity to see some new species.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 475.883
+        },
+        {
+          "id": "gpt4_a2d1d1f6",
+          "category": "temporal-reasoning",
+          "question": "How many days ago did I harvest my first batch of fresh herbs from the herb garden kit?",
+          "gold_answer": "3 days ago. 4 days (including the last day) is also acceptable.",
+          "predicted": "I'm planning to make a salad for dinner tonight and I was wondering if you could give me some recipe suggestions that feature fresh herbs, like basil or thyme. I just harvested my first batch of fresh herbs from the herb garden kit today and I want to use them up!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 242.17
+        },
+        {
+          "id": "gpt4_d31cdae3",
+          "category": "temporal-reasoning",
+          "question": "Which trip did the narrator take first, the solo trip to Europe or the family road trip across the American Southwest?",
+          "gold_answer": "The family road trip across the American Southwest",
+          "predicted": "I'm trying to plan a trip to Arizona and I was wondering if you could recommend some must-see attractions and activities. By the way, I've been to the Grand Canyon before with my family on a road trip across the American Southwest a few years ago, but I'm looking to explore more of the state on my own this time.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 444.628
+        },
+        {
+          "id": "08f4fc43",
+          "category": "temporal-reasoning",
+          "question": "How many days had passed between the Sunday mass at St. Mary's Church and the Ash Wednesday service at the cathedral?",
+          "gold_answer": "30 days. 31 days (including the last day) is also acceptable.",
+          "predicted": "That's really helpful, thank you! I think I'll suggest to my Bible study group that we organize a food drive to support a local soup kitchen that I volunteered at recently. Since I attended the Ash Wednesday service at the cathedral on February 1st, I've been thinking a lot about the importance of giving back to the community, and this seems like a great way to put that into action.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 395.313
+        },
+        {
+          "id": "gpt4_8e165409",
+          "category": "temporal-reasoning",
+          "question": "How many days passed between the day I repotted the previous spider plant and the day I gave my neighbor, Mrs. Johnson, a few cuttings from my spider plant?",
+          "gold_answer": "14 days. 15 days (including the last day) is also acceptable.",
+          "predicted": "That's really helpful! I'll make sure to inspect my succulents carefully when they arrive. By the way, I gave my neighbor, Mrs. Johnson, a few cuttings from my spider plant today, and I'm thinking of getting her a small planter and some potting mix to help her get started with her indoor garden. Do you think that's a good idea?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 345.961
+        },
+        {
+          "id": "gpt4_f49edff3",
+          "category": "temporal-reasoning",
+          "question": "Which three events happened in the order from first to last: the day I helped my friend prepare the nursery, the day I helped my cousin pick out stuff for her baby shower, and the day I ordered a customized phone case for my friend's birthday?",
+          "gold_answer": "First, I helped my friend prepare the nursery, then I helped my cousin pick out stuff for her baby shower, and lastly, I ordered a customized phone case for my friend's birthday.",
+          "predicted": "I'm looking for some gift ideas for my siblings. Do you have any suggestions? By the way, I just ordered a customized phone case for my friend's birthday today, which she really loves.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 367.885
+        },
+        {
+          "id": "982b5123",
+          "category": "temporal-reasoning",
+          "question": "How many months ago did I book the Airbnb in San Francisco?",
+          "gold_answer": "Five months ago",
+          "predicted": "I'm planning a trip to San Francisco and was wondering if you could recommend some good neighborhoods to stay in. By the way, I've had a great experience with Airbnb in the past, like when I stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 395.392
+        },
+        {
+          "id": "gpt4_7ddcf75f",
+          "category": "temporal-reasoning",
+          "question": "How many days ago did I go on a whitewater rafting trip in the Oregon mountains?",
+          "gold_answer": "3 days ago. 4 days (including the last day) is also acceptable.",
+          "predicted": "I'm looking for some recommendations on waterproof cameras for my next outdoor adventure. By the way, I just got back from an amazing whitewater rafting trip in the Oregon mountains with a group of coworkers today, and I wish I had a waterproof camera to capture some of the thrilling moments on the river.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 167.095
         },
         {
           "id": "gpt4_2487a7cb",
@@ -585,43 +2341,43 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 208.913
+          "latency_ms": 308.409
         },
         {
-          "id": "0db4c65d",
+          "id": "gpt4_0b2f1d21",
           "category": "temporal-reasoning",
-          "question": "How many days had passed since I finished reading 'The Seven Husbands of Evelyn Hugo' when I attended the book reading event at the local library, where the author of 'The Silent Patient' is discussing her latest thriller novel?",
-          "gold_answer": "18 days. 19 days (including the last day) is also acceptable.",
-          "predicted": "I'm looking for some book recommendations. I just attended a book reading event at the local library today, where the author of \"The Silent Patient\" was discussing her latest thriller novel. It got me thinking about other thrillers I might enjoy. Can you suggest some similar authors or books?",
+          "question": "Which event happened first, the purchase of the coffee maker or the malfunction of the stand mixer?",
+          "gold_answer": "The malfunction of the stand mixer",
+          "predicted": "I'm having some issues with my coffee maker's performance lately. I bought it about three weeks ago, it's a black and stainless steel machine from a well-known brand, and I've been using it every morning since then. Do you have any cleaning or maintenance tips to keep it running smoothly?",
           "status": "current",
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 250.033
+          "latency_ms": 294.343
         },
         {
-          "id": "0bc8ad93",
+          "id": "gpt4_fa19884c",
           "category": "temporal-reasoning",
-          "question": "I mentioned visiting a museum two months ago. Did I visit with a friend or not?",
-          "gold_answer": "No, you did not visit with a friend.",
-          "predicted": "I'll definitely pass along those resources to my friend. Anyway, I was thinking about my recent visits to various museums in the past few months, and I realized that I've been trying to take advantage of the many museum events and exhibits in my area. It's been a great way to learn new things and have fun at the same time. Do you know if there are any other museums or science centers in my area that I might not know about?",
+          "question": "How many days passed between the day I started playing along to my favorite songs on my old keyboard and the day I discovered a bluegrass band?",
+          "gold_answer": "6 days. 7 days (including the last day) is also acceptable.",
+          "predicted": "I'm thinking of exploring bluegrass music more, and I recently discovered a bluegrass band that features a banjo player and started enjoying their music today. Can you recommend some popular bluegrass artists or bands I should check out?",
           "status": "current",
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 321.104
+          "latency_ms": 372.506
         },
         {
-          "id": "4dfccbf8",
+          "id": "8c18457d",
           "category": "temporal-reasoning",
-          "question": "What did I do with Rachel on the Wednesday two months ago?",
-          "gold_answer": "I started taking ukulele lessons with Rachel.",
-          "predicted": "I've been really enjoying the lessons, and I feel like I'm making good progress. One thing I've been struggling with is fingerpicking - my fingers get all tangled up and it's hard for me to get a smooth sound. Rachel's been giving me some exercises to practice, but I was wondering if you had any additional tips or advice on how to improve my fingerpicking technique.",
+          "question": "How many days had passed between the day I bought a gift for my brother's graduation ceremony and the day I bought a birthday gift for my best friend?",
+          "gold_answer": "7 days. 8 days (including the last day) is also acceptable.",
+          "predicted": "I'm looking for some recommendations on gifts for a friend who's into music. I recently got a wireless headphone for my brother as a graduation gift on the 3/8, and it was a big hit.",
           "status": "current",
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 221.659
+          "latency_ms": 244.528
         },
         {
           "id": "b29f3365",
@@ -633,31 +2389,127 @@
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 264.068
+          "latency_ms": 350.866
         },
         {
-          "id": "b46e15ee",
+          "id": "gpt4_ec93e27f",
           "category": "temporal-reasoning",
-          "question": "What charity event did I participate in a month ago?",
-          "gold_answer": "the 'Walk for Hunger' charity event",
-          "predicted": "That's a great idea! I'll definitely consider those options. By the way, do you have any tips on how to stay organized and manage my time effectively when volunteering for multiple charity events? I've been participating in a lot of events lately, and it can get overwhelming at times.",
+          "question": "Which mode of transport did I use most recently, a bus or a train?",
+          "gold_answer": "train",
+          "predicted": "I've actually been taking a lot of trains lately, especially for shorter distances. In fact, I took a train ride to visit my family in the countryside just recently, on March 3rd, and it was a nice 2-hour journey.",
+          "status": "current",
+          "correct": true,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 354.953
+        },
+        {
+          "id": "gpt4_e061b84f",
+          "category": "temporal-reasoning",
+          "question": "What is the order of the three sports events I participated in during the past month, from earliest to latest?",
+          "gold_answer": "I first completed the Spring Sprint Triathlon, then took part in the Midsummer 5K Run, and finally participated in the company's annual charity soccer tournament.",
+          "predicted": "I was thinking of exploring the waterfront path on Thursday evening, after my volleyball league game.",
           "status": "current",
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 402.295
+          "latency_ms": 431.908
         },
         {
-          "id": "gpt4_483dd43c",
+          "id": "6613b389",
           "category": "temporal-reasoning",
-          "question": "Which show did I start watching first, 'The Crown' or 'Game of Thrones'?",
-          "gold_answer": "'Game of Thrones'",
-          "predicted": "I just finished binge-watching the third season of \"The Crown\" on Netflix, and I'm looking for some new shows to watch. I started it on a Sunday afternoon and finished the entire season in just 14 days, watching at least 2-3 episodes every day. Do you have any recommendations for shows similar to \"The Crown\"?",
+          "question": "How many months before my anniversary did Rachel get engaged?",
+          "gold_answer": "2",
+          "predicted": "I'm also thinking of getting a small gift for Rachel to commemorate her engagement. Do you have any ideas for a thoughtful and personalized engagement gift?",
           "status": "current",
           "correct": false,
           "abstention_correct": true,
           "stale": false,
-          "latency_ms": 256.83
+          "latency_ms": 462.751
+        },
+        {
+          "id": "4dfccbf8",
+          "category": "temporal-reasoning",
+          "question": "What did I do with Rachel on the Wednesday two months ago?",
+          "gold_answer": "I started taking ukulele lessons with Rachel.",
+          "predicted": "I've been really enjoying the lessons, and I feel like I'm making good progress. One thing I've been struggling with is fingerpicking - my fingers get all tangled up and it's hard for me to get a smooth sound. Rachel's been giving me some exercises to practice, but I was wondering if you had any additional tips or advice on how to improve my fingerpicking technique.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 361.664
+        },
+        {
+          "id": "gpt4_1d80365e",
+          "category": "temporal-reasoning",
+          "question": "How many days did I spend on my solo camping trip to Yosemite National Park?",
+          "gold_answer": "2 days. 3 days (including the last day) is also acceptable.",
+          "predicted": "I'm thinking of planning a trip to the Eastern Sierra in July or August and I was wondering if you could recommend some good camping spots and hiking trails in the area. By the way, I just got back from an amazing solo camping trip to Yosemite National Park today, and I'm already itching to get back out into the mountains.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 363.777
+        },
+        {
+          "id": "5e1b23de",
+          "category": "temporal-reasoning",
+          "question": "How many months ago did I attend the photography workshop?",
+          "gold_answer": "3",
+          "predicted": "I'm looking for some photography inspiration and tips. Can you suggest some online resources or tutorials on night photography?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 146.503
+        },
+        {
+          "id": "gpt4_1916e0ea",
+          "category": "temporal-reasoning",
+          "question": "How many days passed between the day I cancelled my FarmFresh subscription and the day I did my online grocery shopping from Instacart?",
+          "gold_answer": "54 days. 55 days (including the last day) is also acceptable.",
+          "predicted": "I like the suggestion of planning my meals and making a grocery list. I usually end up buying a lot of random items when I go to the store. And I often find myself forgetting what I already have at home. I'm hoping to make more intentional purchases going forward. Do you have any tips on how to keep track of my pantry and fridge inventory?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 298.26
+        },
+        {
+          "id": "gpt4_18c2b244",
+          "category": "temporal-reasoning",
+          "question": "What is the order of the three events: 'I signed up for the rewards program at ShopRite', 'I used a Buy One Get One Free coupon on Luvs diapers at Walmart', and 'I redeemed $12 cashback for a $10 Amazon gift card from Ibotta'?",
+          "gold_answer": "First, I used a Buy One Get One Free coupon on Luvs diapers at Walmart. Then, I redeemed $12 cashback for a $10 Amazon gift card from Ibotta. Finally, I signed up for the rewards program at ShopRite.",
+          "predicted": "I'm planning a shopping trip to Target this weekend and I'm wondering if you have any info on their current sales and promotions. By the way, I just redeemed $12 cashback for a $10 Amazon gift card from Ibotta today, so I'm feeling pretty good about my savings so far!",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 498.284
+        },
+        {
+          "id": "gpt4_68e94287",
+          "category": "temporal-reasoning",
+          "question": "Which event happened first, my participation in the #PlankChallenge or my post about vegan chili recipe?",
+          "gold_answer": "You posted a recipe for vegan chili on Instagram using the hashtag #FoodieAdventures first.",
+          "predicted": "I'm looking for some healthy meal prep ideas for my fitness journey. I've been posting about my progress on Instagram using #MyFitnessJourney, and I shared a recipe for vegan chili using #FoodieAdventures yesterday that got a lot of attention. Do you have any suggestions for high-protein meals that are easy to prepare?",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 247.406
+        },
+        {
+          "id": "c8090214",
+          "category": "temporal-reasoning",
+          "question": "How many days before I bought the iPhone 13 Pro did I attend the Holiday Market?",
+          "gold_answer": "7 days. 8 days (including the last day) is also acceptable.",
+          "predicted": "I'm looking to upgrade my phone case and screen protector. Can you show me some options for iPhone 13 Pro cases and screen protectors? By the way, I got my iPhone 13 Pro at a discounted price of $800 from Best Buy on Black Friday, which was a great deal considering the regular price was $1,000.",
+          "status": "current",
+          "correct": false,
+          "abstention_correct": true,
+          "stale": false,
+          "latency_ms": 362.748
         }
       ]
     }
