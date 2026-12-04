@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050608;
+  --surface: #0b0d13;
+  --surface-2: #10131c;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-cyan: rgba(56, 189, 248, 0.35);
+  --ink: #f8fafc;
+  --ink-muted: #94a3b8;
+  --ink-dim: #64748b;
+  --cyan: #38bdf8;
+  --emerald: #10b981;
+  --violet: #a78bfa;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.v-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.v-card-inner {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.stage-glow-cyan {
+  background: radial-gradient(120% 70% at 50% 100%, rgba(56, 189, 248, 0.16), transparent 65%);
+}
+
+.stage-glow-violet {
+  background: radial-gradient(120% 70% at 50% 100%, rgba(167, 139, 250, 0.16), transparent 65%);
+}
+
+.stage-glow-amber {
+  background: radial-gradient(120% 70% at 50% 100%, rgba(245, 158, 11, 0.15), transparent 65%);
+}
