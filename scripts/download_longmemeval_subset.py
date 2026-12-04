@@ -11,7 +11,7 @@ ORACLE_URL = "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/res
 OUT_DIR = Path(__file__).resolve().parent.parent / "eval" / "datasets" / "public_subset"
 
 
-def main(seed: int = 42, per_category: int = 8) -> None:
+def main(seed: int = 42, per_category: int = 25) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     raw_full = OUT_DIR / ".tmp_longmemeval_oracle.json"
     if not raw_full.exists():
