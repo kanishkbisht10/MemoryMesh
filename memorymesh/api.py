@@ -3,8 +3,14 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
+import shutil
+import time
+from collections import defaultdict, deque
+from contextlib import asynccontextmanager
 from pathlib import Path
+from threading import Lock
 from typing import Any, Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
@@ -13,8 +19,34 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from memorymesh.config import BASE_DIR, CACHE_PATH, DB_PATH
+from memorymesh.config import BASE_DIR, get_runtime_settings
 from memorymesh.service import MemoryService
+
+
+class _JsonLogFormatter(logging.Formatter):
+    def format(self, record: logging.LogRecord) -> str:
+        payload: dict[str, Any] = {
+            "ts": self.formatTime(record, "%Y-%m-%dT%H:%M:%S"),
+            "level": record.levelname,
+            "logger": record.name,
+            "msg": record.getMessage(),
+        }
+        for key in ("event", "method", "path", "status", "latency_ms", "client_ip"):
+            val = getattr(record, key, None)
+            if val is not None:
+                payload[key] = val
+        return json.dumps(payload)
+
+
+def _get_api_logger() -> logging.Logger:
+    logger = logging.getLogger("memorymesh.api")
+    if not logger.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(_JsonLogFormatter())
+        logger.addHandler(handler)
+        logger.setLevel(logging.INFO)
+        logger.propagate = False
+    return logger
 
 
 class IngestRequest(BaseModel):
@@ -117,32 +149,132 @@ class HealthResponse(BaseModel):
     memories_count: int
     open_review_items: int
     open_constraint_alerts: int
+    models_loaded: dict[str, bool] = Field(default_factory=dict)
+    db_writable: bool = True
+    demo_mode: bool = False
+    lite_mode: bool = False
 
 
 def _verify_api_key(x_api_key: Optional[str] = Header(default=None)) -> None:
-    expected = os.getenv("MEMORYMESH_API_KEY", "").strip()
+    expected = get_runtime_settings()["api_key"]
     if expected and x_api_key != expected:
         raise HTTPException(status_code=401, detail="Invalid or missing X-API-Key")
 
 
+def _verify_write_access(x_api_key: Optional[str] = Header(default=None)) -> None:
+    cfg = get_runtime_settings()
+    expected = cfg["api_key"]
+    if expected:
+        if x_api_key != expected:
+            raise HTTPException(status_code=401, detail="Invalid or missing X-API-Key")
+        return
+    if cfg["demo_mode"]:
+        raise HTTPException(status_code=403, detail="Public demo mode is read-only")
+
+
+def _reset_demo_db_if_needed(logger: logging.Logger) -> None:
+    cfg = get_runtime_settings()
+    if not cfg["demo_mode"]:
+        return
+    demo_src: Path = cfg["demo_db_path"]
+    db_dst: Path = cfg["db_path"]
+    if demo_src.exists():
+        db_dst.parent.mkdir(parents=True, exist_ok=True)
+        for suffix in ("", "-wal", "-shm"):
+            p = Path(f"{db_dst}{suffix}")
+            if p.exists():
+                p.unlink()
+        shutil.copy2(demo_src, db_dst)
+        logger.info(
+            f"Demo database reset from {demo_src} -> {db_dst}",
+            extra={"event": "demo_db_reset"},
+        )
+
+
 def create_app(service: Optional[MemoryService] = None) -> FastAPI:
+    cfg = get_runtime_settings()
+    logger = _get_api_logger()
+    rate_buckets: dict[str, deque[float]] = defaultdict(deque)
+    rate_lock = Lock()
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        if _app.state.service is None:
+            _reset_demo_db_if_needed(logger)
+        logger.info(
+            "MemoryMesh API initialized",
+            extra={"event": "startup"},
+        )
+        yield
+
     app = FastAPI(
         title="MemoryMesh API",
         version="3.1.0",
         description="Conflict-aware long-term AI memory service.",
+        lifespan=lifespan,
     )
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
+        allow_origins=cfg["allowed_origins"],
         allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
     )
     app.state.service = service
 
+    @app.middleware("http")
+    async def guard_and_log_requests(request: Request, call_next):
+        runtime = get_runtime_settings()
+        t0 = time.perf_counter()
+        client_ip = request.client.host if request.client else "unknown"
+        path = request.url.path
+
+        # Request payload size guard
+        content_len = request.headers.get("content-length")
+        if content_len and content_len.isdigit() and int(content_len) > runtime["max_request_bytes"]:
+            return JSONResponse(status_code=413, content={"detail": "Request payload too large"})
+
+        body = await request.body()
+        if len(body) > runtime["max_request_bytes"]:
+            return JSONResponse(status_code=413, content={"detail": "Request payload too large"})
+
+        # Per-IP rate limit in demo mode (or whenever RATE_LIMIT_RPM > 0 and path != /health)
+        if runtime["demo_mode"] and runtime["rate_limit_rpm"] > 0 and path != "/health":
+            now = time.monotonic()
+            with rate_lock:
+                q = rate_buckets[client_ip]
+                while q and now - q[0] >= 60.0:
+                    q.popleft()
+                if len(q) >= runtime["rate_limit_rpm"]:
+                    logger.warning(
+                        "Rate limit exceeded",
+                        extra={"event": "rate_limit", "method": request.method, "path": path, "status": 429, "client_ip": client_ip},
+                    )
+                    return JSONResponse(status_code=429, content={"detail": "Rate limit exceeded. Try again shortly."})
+                q.append(now)
+
+        response = await call_next(request)
+        latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        logger.info(
+            f"{request.method} {path} -> {response.status_code}",
+            extra={
+                "event": "http_request",
+                "method": request.method,
+                "path": path,
+                "status": response.status_code,
+                "latency_ms": latency_ms,
+                "client_ip": client_ip,
+            },
+        )
+        return response
+
     def get_svc() -> MemoryService:
         if app.state.service is None:
-            app.state.service = MemoryService(db_path=DB_PATH, cache_path=CACHE_PATH)
+            runtime = get_runtime_settings()
+            app.state.service = MemoryService(
+                db_path=runtime["db_path"],
+                cache_path=runtime["cache_path"],
+            )
         return app.state.service
 
     @app.exception_handler(ValueError)
@@ -151,20 +283,40 @@ def create_app(service: Optional[MemoryService] = None) -> FastAPI:
 
     @app.exception_handler(Exception)
     async def generic_error_handler(_request: Request, _exc: Exception) -> JSONResponse:
+        logger.error("Unhandled request error", extra={"event": "unhandled_error", "status": 500})
         return JSONResponse(status_code=500, content={"detail": "Internal server error"})
 
     @app.get("/health", response_model=HealthResponse)
     def health(svc: MemoryService = Depends(get_svc)) -> HealthResponse:
+        runtime = get_runtime_settings()
         alerts = svc.get_review_alerts()
+        db_writable = False
+        try:
+            with svc.store._lock:
+                svc.store.conn.execute("CREATE TEMP TABLE IF NOT EXISTS _health_probe (x INTEGER)")
+                svc.store.conn.execute("DROP TABLE IF EXISTS _health_probe")
+                db_writable = True
+        except Exception:
+            db_writable = False
+
+        models_loaded = {
+            "embedder": svc.pipeline.normalizer.embedding_store._model is not None,
+            "reranker": svc.retriever.hybrid_core.reranker._model is not None,
+            "nli": svc.pipeline.classifier._nli is not None,
+        }
         return HealthResponse(
-            status="ok",
+            status="ok" if db_writable else "degraded",
             schema_version=svc.get_schema_version(),
             memories_count=len(svc.list_memories()),
             open_review_items=len(alerts["review_items"]),
             open_constraint_alerts=len(alerts["constraint_alerts"]),
+            models_loaded=models_loaded,
+            db_writable=db_writable,
+            demo_mode=runtime["demo_mode"],
+            lite_mode=runtime["lite_mode"],
         )
 
-    @app.post("/ingest", response_model=IngestResponse, dependencies=[Depends(_verify_api_key)])
+    @app.post("/ingest", response_model=IngestResponse, dependencies=[Depends(_verify_write_access)])
     def ingest(req: IngestRequest, svc: MemoryService = Depends(get_svc)) -> IngestResponse:
         text = req.text
         if req.context and req.context.lower() not in text.lower():
@@ -177,7 +329,7 @@ def create_app(service: Optional[MemoryService] = None) -> FastAPI:
         )
         return IngestResponse(decisions=[DecisionOut(**r.to_dict()) for r in recs])
 
-    @app.post("/ingest/batch", response_model=IngestResponse, dependencies=[Depends(_verify_api_key)])
+    @app.post("/ingest/batch", response_model=IngestResponse, dependencies=[Depends(_verify_write_access)])
     def ingest_batch(req: BatchIngestRequest, svc: MemoryService = Depends(get_svc)) -> IngestResponse:
         all_recs: list[DecisionOut] = []
         for item in req.items:
@@ -238,7 +390,7 @@ def create_app(service: Optional[MemoryService] = None) -> FastAPI:
     def review_alerts(svc: MemoryService = Depends(get_svc)) -> dict[str, Any]:
         return svc.get_review_alerts()
 
-    @app.post("/review/resolve", response_model=DecisionOut, dependencies=[Depends(_verify_api_key)])
+    @app.post("/review/resolve", response_model=DecisionOut, dependencies=[Depends(_verify_write_access)])
     def resolve_dispute(
         req: ResolveDisputeRequest,
         svc: MemoryService = Depends(get_svc),
@@ -342,7 +494,7 @@ def create_app(service: Optional[MemoryService] = None) -> FastAPI:
     def decisions(svc: MemoryService = Depends(get_svc)) -> dict[str, Any]:
         return {"decisions": [d.to_dict() for d in svc.list_decisions()]}
 
-    @app.post("/review/verify", response_model=DecisionOut, dependencies=[Depends(_verify_api_key)])
+    @app.post("/review/verify", response_model=DecisionOut, dependencies=[Depends(_verify_write_access)])
     def verify_node(req: VerifyNodeRequest, svc: MemoryService = Depends(get_svc)) -> DecisionOut:
         rec = svc.verify_node(
             node_id=req.node_id,
@@ -359,7 +511,7 @@ def create_app(service: Optional[MemoryService] = None) -> FastAPI:
             "alerts": [a.to_dict() for a in svc.list_constraint_alerts(status=None)],
         }
 
-    @app.post("/constraints", dependencies=[Depends(_verify_api_key)])
+    @app.post("/constraints", dependencies=[Depends(_verify_write_access)])
     def add_constraint(req: ConstraintCreateRequest, svc: MemoryService = Depends(get_svc)) -> dict[str, Any]:
         rule = svc.add_constraint(req.model_dump())
         return {"constraint": rule.to_dict()}
@@ -412,7 +564,9 @@ app = create_app()
 def run_api() -> None:
     import uvicorn
 
-    uvicorn.run("memorymesh.api:app", host="127.0.0.1", port=8000, reload=False)
+    host = os.getenv("HOST", "127.0.0.1")
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run("memorymesh.api:app", host=host, port=port, reload=False)
 
 
 if __name__ == "__main__":
