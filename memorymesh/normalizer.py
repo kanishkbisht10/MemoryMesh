@@ -10,12 +10,16 @@ from rapidfuzz import fuzz
 
 from memorymesh.config import (
     ATTRIBUTE_SIMILARITY_THRESHOLD,
+    BORDERLINE_ENTITY_HIGH,
+    BORDERLINE_ENTITY_LOW,
     EMBEDDING_MODEL,
+    ENABLE_ENTITY_LLM_ADJUDICATION,
     ENTITY_GUARD,
     ENTITY_QUALIFIER_TOKENS,
     ENTITY_SIMILARITY_THRESHOLD,
     FUZZY_MATCH_THRESHOLD,
 )
+from memorymesh.llm_router import FreeLLMRouter
 from memorymesh.retrieval.embedding_store import PersistentEmbeddingStore
 from memorymesh.schema import MemoryStore
 
@@ -64,6 +68,7 @@ DEFAULT_ATTRIBUTE_ALIASES = {
     "dependency_pkg": "sdk_dependency",
     "supported_runtime": "supported_python",
     "signing_algo": "signing_algorithm",
+    "endpoint_region": "region",
     "broker_retention": "retention_policy",
     "retention": "retention_policy",
 }
@@ -126,10 +131,14 @@ class EntityNormalizer:
         store: MemoryStore,
         model_name: str = EMBEDDING_MODEL,
         entity_guard: str = ENTITY_GUARD,
+        llm_router: Optional[FreeLLMRouter] = None,
+        enable_llm_adjudication: bool = ENABLE_ENTITY_LLM_ADJUDICATION,
     ):
         self.store = store
         self.model_name = model_name
         self.entity_guard = entity_guard
+        self.llm_router = llm_router
+        self.enable_llm_adjudication = enable_llm_adjudication
         self.embedding_store = PersistentEmbeddingStore(store.conn, store._lock, model_name=model_name)
 
     def embed(self, text: str) -> Optional[np.ndarray]:
@@ -186,7 +195,25 @@ class EntityNormalizer:
             )
             if fuzzy_score >= FUZZY_MATCH_THRESHOLD or embed_score >= ENTITY_SIMILARITY_THRESHOLD:
                 combined = max(fuzzy_score / 100.0, embed_score)
+                if (
+                    self.enable_llm_adjudication
+                    and self.llm_router is not None
+                    and BORDERLINE_ENTITY_LOW <= combined <= BORDERLINE_ENTITY_HIGH
+                ):
+                    verdict = self.llm_router.adjudicate_entity_merge(cleaned, cand)
+                    if verdict is False:
+                        continue
                 if combined > best_score:
+                    best_score = combined
+                    best_cand = cand
+            elif (
+                self.enable_llm_adjudication
+                and self.llm_router is not None
+                and max(fuzzy_score / 100.0, embed_score) >= BORDERLINE_ENTITY_LOW
+            ):
+                combined = max(fuzzy_score / 100.0, embed_score)
+                verdict = self.llm_router.adjudicate_entity_merge(cleaned, cand)
+                if verdict is True and combined > best_score:
                     best_score = combined
                     best_cand = cand
 
