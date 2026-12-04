@@ -11,12 +11,15 @@ __pycache__/
 # Secrets & env
 .env
 .env.*
+!.env.example
+!frontend/.env.example
 
-# Runtime SQLite binaries (rebuilt via scripts/build_demo.py)
+# Runtime SQLite binaries (keep committed seeded demo.db)
 *.db
 *.db-shm
 *.db-wal
 data/memorymesh.db*
+!data/demo.db
 
 # Local planning handoff PDFs/specs
 MemoryMesh 5-Day Solo Build Plan.pdf
@@ -25,6 +28,7 @@ MemoryMesh v3 Accuracy and Credibility Upgrade Plan (Antigravity Handoff).md
 MemoryMesh v3 Accuracy and Credibility Upgrade Plan (Antigravity Handoff).pdf
 MemoryMesh v3.1 Results Review and Accuracy Plan.md
 MemoryMesh v3.1 Results Review and Accuracy Plan.pdf
+MemoryMesh Deployment Plan and Antigravity Brief.md
 
 # Frontend dependencies & build output
 frontend/node_modules/
