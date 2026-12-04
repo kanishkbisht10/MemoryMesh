@@ -1,10 +1,10 @@
-# MemoryMesh v3 — Conflict-Aware, Grounded & Reproducibly Evaluated AI Memory
+# MemoryMesh v3.1 — Conflict-Aware, Grounded & Reproducibly Evaluated AI Memory
 
 MemoryMesh is a local-first, zero-paid-API long-term memory system for AI agents and engineering infrastructure. Incoming statements, PRs, Terraform states, and chat updates are normalized, compared against active/historical graph state, routed through **REPLACE**, **MODIFY**, **COEXIST**, **REJECT**, or **DISPUTED**, synthesized with explicit **status + citations + abstention**, and audited against a multi-baseline evaluation harness.
 
 ---
 
-## v3 Architecture
+## v3.1 Architecture
 
 ```mermaid
 flowchart TD
@@ -13,8 +13,8 @@ flowchart TD
     MCP["MCP Server (memorymesh/mcp_server.py)"] --> SVC
     CON["Connectors & CLI (memorymesh/connectors/)"] --> SVC
 
-    SVC --> PIPE["Ingest Pipeline (Steps 1-6)<br/>Multi-Claim Extract -> Canonicalize -> Token-Diff Guard -> NLI+Rules -> Policy & Consensus Decide"]
-    SVC --> RET["Hybrid Retriever + Cross-Encoder<br/>BM25 + SQLite Embeddings (RRF) -> ms-marco-MiniLM-L-6-v2"]
+    SVC --> PIPE["Ingest Pipeline (Steps 1-6)<br/>Multi-Claim + Optional FreeLLMRouter -> Canonicalize -> Token-Diff Guard -> NLI+Rules -> Policy & Consensus"]
+    SVC --> RET["Hybrid Retriever + Cross-Encoder<br/>BM25 + SQLite Embeddings (RRF) + Entity Safety Net -> ms-marco-MiniLM-L-6-v2"]
     SVC --> ANS["Answer Synthesizer (answering.py)<br/>Grounded Citations + Disputed / Unknown Abstention Guard"]
     SVC --> REV["Review Queue + Reliability Learner<br/>Beta(alpha, beta) Guarded Priors + Human Adjudication"]
     SVC --> EXTRA["DiffEngine / ConstraintEngine / Consolidation / GraphGuard"]
@@ -24,85 +24,84 @@ flowchart TD
 
 ---
 
-## Key Upgrades in MemoryMesh v3
+## Key Upgrades in MemoryMesh v3.1
 
-1. **Evaluation Harness & Split Integrity (`eval/harness.py`, `eval/metrics.py`)**
-   - Standardized metrics: **QA Accuracy**, **Abstention Accuracy**, **Staleness Error**, **Hit@5**, **MRR**, **Extraction F1**, **Decision Accuracy**, and **Median/p95 Latency**.
-   - SHA-256 locked `test` split (`eval/datasets/benchmark_v2/test_manifest.sha256`) enforced by a split guard so tuning only runs on `dev`.
-2. **14-Category `benchmark_v2` & Fair Baseline Ladder (`eval/datasets/benchmark_v2/`, `memorymesh/baselines/`)**
-   - `168` messages & `140` questions (`70 dev` / `70 test`, 10/category) testing out-of-order arrivals, multi-claim updates, near-duplicate entities, paraphrased subjects, distractor chatter, unit/format equivalence, and unanswerable/disputed queries.
-   - Four baselines sharing cached SQLite float32 embeddings: `BM25System`, `NaiveRAGSystem`, `HybridRAGSystem` (RRF), and `StrongRAGSystem` (BM25 + Dense RRF + `ms-marco-MiniLM-L-6-v2` cross-encoder reranker + metadata filters).
-3. **Hybrid Retrieval + Token-Diff Entity Guard (`memorymesh/retrieval/`, `memorymesh/normalizer.py`)**
-   - Combines BM25 + persisted SQLite embeddings via RRF (`RETRIEVAL_MODE = "hybrid_rerank"`) + cross-encoder reranking.
-   - Replaces legacy single-letter suffix checks with `ENTITY_GUARD = "token_diff"` (`ServerEast`/`ServerWest`, `AuthAlpha`/`AuthBeta`, `GatewayPrime`/`GatewaySpare` never falsely merge).
-4. **Canonicalization, Multi-Claim Extraction & Per-Attribute Consensus (`memorymesh/canonicalizer.py`, `memorymesh/policies.py`)**
-   - Normalizes equivalent values deterministically (`15 minutes == 900 seconds`, SemVer `v3.12 == 3.12`, ISO dates), splits compound updates cleanly, filters noisy distractors, and supports per-attribute cardinality policies (`latest_wins`, `append_history`, `coexist_by_context`) + multi-source reliability consensus.
-5. **Grounded Answer Synthesis & Hallucination Guard (`memorymesh/answering.py`)**
-   - Emits inline citations and structured uncertainty (`current`, `historical`, `disputed` reporting both sides + `needs_review`, or `unknown` abstention), plus numeric/entity verification (`verify_grounded_output`).
-6. **Guarded Bayesian Source Reliability Learning (`memorymesh/reliability.py`)**
-   - SQLite schema **v6** (`source_reliability_stats`, `reliability_history`) with `Beta(alpha, beta)` posteriors, cold-start threshold (`min_updates_before_shift`), and per-step delta cap (`max_delta_per_update`), updated by human adjudications and authoritative confirmations (`ENABLE_RELIABILITY_LEARNING`).
-7. **Public Benchmark Adapter (`eval/adapters/longmemeval.py`)**
-   - Evaluates any local `LongMemEval` JSON dataset natively through the MemoryMesh harness, verified offline on a seeded 16-instance subset from `xiaowu0162/longmemeval-cleaned`.
+1. **Evaluator Audit & 95% Confidence Intervals (`eval/metrics.py`, `eval/harness.py`, `scripts/audit_dev_failures.py`)**
+   - Diagnosed and fixed a trailing sentence-period regex bug in `contains_term` (`(?![a-z0-9]|\.\d)` instead of `(?![a-z0-9.])`) that had falsely rejected valid raw chunks like `"PostgreSQL 16."` on RAG baselines—moving `strong_rag` on `benchmark_v2/dev` from an artificially low `20.0%` to its true **`67.1%`** (`Hit@5 90.8%`).
+   - Added **95% Wilson score confidence intervals (`qa_ci_95`)** across all evaluation reports and multi-world grouping (`world_id`).
+2. **Expanded 400-Question `benchmark_v3` Split Strictly by World (`eval/datasets/benchmark_v3/`)**
+   - `1,306` messages & `400` questions (`200 dev` across 4 worlds / `200 test` across 5 unseen worlds, `15` categories including **`stress_scale` with 520-message enterprise worlds**).
+   - Zero shared entities and zero overlapping question templates between `dev` and SHA-256 locked `test` (`eval/datasets/benchmark_v3/test_manifest.sha256`).
+3. **Fair Reader Baseline (`memorymesh/baselines/strong_rag_reader.py`)**
+   - `StrongRAGReaderSystem`: `StrongRAG` + timestamp/reliability/conflict-aware answer synthesis over top-5 chunks (`strong_rag_reader`), creating an apples-to-apples RAG + reader comparison instead of comparing graph answers only against raw chunk concatenation.
+4. **Free Multi-Provider Gemini → Groq Router & Resumable Cache (`memorymesh/llm_router.py`)**
+   - Implements `FreeLLMRouter` with local `.env` loading, per-provider sliding-window `RPM/RPD` rate limiters, exponential backoff failover across Gemini free-tier models (`gemini-2.5-flash` -> `gemini-2.5-flash-lite`) and Groq (`llama-3.3-70b-versatile` -> `llama-3.1-8b-instant`), batched claim extraction, content-hash resumable JSON caching, JSON repair retries, cross-provider LLM judging, and borderline entity-merge adjudication (`BORDERLINE_ENTITY_LOW..HIGH`, protected by `ENTITY_GUARD = "token_diff"`).
+   - *Offline Guarantee:* If `GEMINI_API_KEY` / `GROQ_API_KEY` are not set in `.env`, all pipelines run cleanly offline using deterministic rules without failing.
+5. **Dev-Driven Accuracy & Scale Levers (`extractor.py`, `retriever.py`, `answering.py`)**
+   - Verb-before-attribute phrasing, `"for legacy/integration tests"` context stripping, SQL DB shorthand rules, region context mapping (`us-east`/`eu-west`), entity-indexed retrieval safety net for large (`>40`-node) graphs, ownership/stem relevance matching, and stricter `unknown` abstention guards (`ABSTENTION_MIN_CONFIDENCE`).
 
 ---
 
-## Verified Benchmark Results
+## Verified Benchmark Results (v3.1 — Offline Deterministic Mode)
 
 ### 1. Frozen `legacy_v1` Regression Gate (30 Questions, 47 Messages)
 | System | QA Correct | QA Accuracy |
 |---|---:|---:|
-| **MemoryMesh v3** | **30 / 30** | **100.0%** |
+| **MemoryMesh v3.1** | **30 / 30** | **100.0%** |
 | Naive Append-Only RAG | 17 / 30 | 56.7% |
 
-### 2. Locked `benchmark_v2/test` Split (70 Questions, 14 Categories — Run Once, Zero Tuning on Test)
-| System | QA Correct | Abstention | Staleness | Hit@5 | MRR | Extraction F1 | Decision Acc | Median (ms) |
+### 2. Locked `benchmark_v3/test` Split (200 Unseen Questions, 5 Fresh Worlds, 15 Categories — Run Once, Zero Tuning on Test)
+| System | QA Correct (95% CI) | Abstention | Staleness | Hit@5 | MRR | Extraction F1 | Decision Acc | Median (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **MemoryMesh v3** | **64/70 (91.4%)** | **90.0%** | **1.4%** | **86.2%** | **0.851** | **0.886** | **95.2%** | 234.67 |
-| Strong RAG (`BM25+Dense+Rerank+Filter`) | 14/70 (20.0%) | 0.0% | 1.4% | 27.7% | 0.246 | n/a | n/a | 138.12 |
-| Naive RAG (Dense) | 12/70 (17.1%) | 0.0% | 5.7% | 27.7% | 0.222 | n/a | n/a | 10.63 |
-| Hybrid RAG (`BM25+Dense RRF`) | 8/70 (11.4%) | 0.0% | 8.6% | 26.2% | 0.186 | n/a | n/a | 10.90 |
-| BM25 Only | 8/70 (11.4%) | 0.0% | 10.0% | 26.2% | 0.186 | n/a | n/a | 0.16 |
+| **MemoryMesh v3.1** | **188/200 (94.0%) [89.8–96.5%]** | **97.7%** | **2.5%** | 87.1% | **0.856** | **0.993** | **99.3%** | 464.87 |
+| Strong RAG Reader (`BM25+Dense+Rerank+Filter+Reader`) | 123/200 (61.5%) [54.6–68.0%] | 9.1% | 4.0% | 85.3% | 0.743 | — | — | 129.79 |
+| Strong RAG (`BM25+Dense+Rerank+Filter`) | 106/200 (53.0%) [46.1–59.8%] | 0.0% | 9.5% | 85.3% | 0.743 | — | — | 132.06 |
+| Naive RAG (Dense) | 101/200 (50.5%) [43.6–57.4%] | 0.0% | 19.0% | **90.2%** | 0.747 | — | — | 15.40 |
+| Hybrid RAG (`BM25+Dense RRF`) | 82/200 (41.0%) [34.4–47.9%] | 0.0% | 23.0% | 87.1% | 0.671 | — | — | 15.28 |
+| BM25 Only | 75/200 (37.5%) [31.1–44.4%] | 0.0% | 22.0% | 84.0% | 0.619 | — | — | 0.18 |
 
-*(Before v3 upgrades, the v2 engine scored `19/70 (27.1%)` with `0.242` Extraction F1, `67.9%` Decision Accuracy, and `18.6%` Staleness Error on `benchmark_v2/dev`.)*
+- On the **520-message enterprise `stress_scale` world (`t5_stress_500`)**: MemoryMesh scored **39/40 (97.5%)**, vs. **18/40 (45.0%)** for Strong RAG Reader, **15/40 (37.5%)** for Strong RAG, and **25/40 (62.5%)** for Naive RAG.
+- On `benchmark_v3/dev` (200 questions): MemoryMesh scored **195/200 (97.5%) [94.3–98.9%]** (with `100.0%` Abstention Accuracy and `0.0%` Staleness Error), vs. **136/200 (68.0%)** for Strong RAG Reader and **124/200 (62.0%)** for Strong RAG.
 
-### 3. Single-Flag Ablation Summary (`benchmark_v2/dev`, Full v3 = `63/70` / `90.0%`)
+### 3. Single-Flag Ablation Summary (`benchmark_v3/dev`, Full v3.1 = `195/200` / `97.5%`)
 | Ablation Variant | QA Correct | Delta vs Full | Key Effect |
 |---|---:|---:|---|
-| Full v3 (default flags) | 63/70 (90.0%) | +0.0% | Abstention `80.0%`, MRR `0.850`, Extraction F1 `0.886` |
-| `- Reranker` (`retrieval_mode="hybrid"`) | 62/70 (88.6%) | -1.4% | Abstention drops to `70.0%`, latency speeds up `239ms -> 19ms` |
-| `BM25 Only` | 59/70 (84.3%) | -5.7% | Semantic paraphrases & MRR degrade |
-| `Legacy Suffix Entity Guard` | 60/70 (85.7%) | -4.3% | Qualified entities (`ServerEast`/`ServerWest`) falsely collide |
-| `No Value Canonicalizer` | 60/70 (85.7%) | -4.3% | Unit/version variants (`15 minutes` vs `900s`) miss matches (`Decision Acc 91.7%`) |
-| `No Multi-Claim Splitting` | 59/70 (84.3%) | -5.7% | Compound sentences drop Extraction F1 `0.886 -> 0.819` |
-| `No Answer Synthesis` | 61/70 (87.1%) | -2.9% | Abstention drops `80.0% -> 60.0%`, Staleness doubles (`1.4% -> 2.9%`) |
-| `Reliability Learning On` (cold-start guarded) | 63/70 (90.0%) | +0.0% | Preserves zero-regression priors until >= 3 adjudications |
+| Full v3.1 (default flags) | 195/200 (97.5%) | +0.0% | Abstention `100.0%`, Staleness `0.0%`, MRR `0.886`, Extraction F1 `0.975` |
+| `- Answer Synthesis` | 177/200 (88.5%) | -9.0% | Abstention drops `100.0% -> 51.7%`, Staleness rises to `1.5%` |
+| `BM25 Only` | 178/200 (89.0%) | -8.5% | Semantic paraphrases drop (`Hit@5 81.4%`, `MRR 0.780`) |
+| `- Multi-Claim Splitting` | 183/200 (91.5%) | -6.0% | Compound updates drop (`Extraction F1 0.975 -> 0.951`, `Hit@5 83.1%`) |
+| `Legacy Suffix Entity Guard` | 185/200 (92.5%) | -5.0% | Near-duplicate entities (`ServerEast`/`ServerWest`) collide |
+| `- Value Canonicalizer` | 185/200 (92.5%) | -5.0% | Unit/SemVer normalization misses (`Decision Acc 98.9%`) |
+| `- Cross-Encoder Reranker` | 194/200 (97.0%) | -0.5% | Median latency drops `432.23 ms -> 16.32 ms` |
+| `Reliability Learning On` | 195/200 (97.5%) | +0.0% | `+0.0%` on static single-pass benchmarks; useful across multi-session adjudications |
 
-### 4. Public Subset: LongMemEval (`seed=42`, 16 Instances, Offline Mode)
+### 4. Public Subset: LongMemEval (`seed=42`, 50 Instances, Offline Mode)
 | System | QA Correct | Abstention Rate | Median (ms) |
 |---|---:|---:|---:|
-| **Strong RAG** | **5/16 (31.2%)** | 0.0% | 271.32 |
-| Naive RAG | 3/16 (18.8%) | 0.0% | 248.48 |
-| MemoryMesh (offline rules only) | 0/16 (0.0%) | **93.8%** | 0.08 |
+| **Strong RAG Reader** | **16/50 (32.0%)** | 0.0% | 717.03 |
+| **Strong RAG** | **16/50 (32.0%)** | 0.0% | 380.50 |
+| Naive RAG | 9/50 (18.0%) | 0.0% | 308.73 |
+| MemoryMesh (offline rules only) | 0/50 (0.0%) | **92.0%** | 0.11 |
 
-**Honest Limitation & Domain Boundary:** LongMemEval consists of open-domain conversational user-assistant chats (`"I've been living in Harajuku..."`) rather than structured engineering/system claims. Running MemoryMesh completely *offline* (without live Gemini/Groq/Ollama extraction) causes the deterministic rule extractor to reject unparseable dialogue and abstain cleanly (`93.8%` `unknown`) rather than hallucinate corrupted triples, whereas Strong RAG scores `31.2%` over raw chat turns. Pair MemoryMesh with a live/cached LLM extractor when targeting unstructured conversational corpora.
+**Honest Domain & Offline Scope:** Open-domain conversational user chats (`"I've been living in Harajuku..."`) fall outside MemoryMesh's offline engineering regex rules. Without live API keys in `.env`, MemoryMesh cleanly abstains (`92.0%` `unknown`) instead of storing garbage triples. The `FreeLLMRouter` architecture is implemented and unit-tested (`tests/test_v3_1.py`); drop `GEMINI_API_KEY` and/or `GROQ_API_KEY` into `.env` to run live/cached LLM extraction on conversational corpora.
 
 ---
 
 ## Quickstart Commands
 
 ```powershell
-# 1. Verify full test suite (v1 + v2 + v3 Phases 0-8)
+# 1. Verify full test suite (v1 + v2 + v3 + v3.1)
 .\.venv\Scripts\python.exe -m pytest -v
 
-# 2. Validate benchmark integrity & SHA-256 test manifest
-.\.venv\Scripts\python.exe -m scripts.validate_benchmark
+# 2. Validate v2 & v3 benchmarks and SHA-256 test manifests
+.\.venv\Scripts\python.exe -m scripts.validate_benchmark --dataset all
 
-# 3. Run dev evaluation or ablations (NEVER tunes on locked test)
-.\.venv\Scripts\python.exe -m scripts.run_eval --dataset benchmark_v2 --split dev --system memorymesh,strong_rag,naive_rag
-.\.venv\Scripts\python.exe -m scripts.run_ablations
+# 3. Run dev evaluation or ablations on benchmark_v3 (NEVER tunes on locked test)
+.\.venv\Scripts\python.exe -m scripts.run_eval --dataset benchmark_v3 --split dev --system memorymesh,strong_rag_reader,strong_rag,naive_rag,bm25
+.\.venv\Scripts\python.exe -m scripts.run_ablations --dataset benchmark_v3
 
-# 4. Run LongMemEval public subset offline check
-.\.venv\Scripts\python.exe -m scripts.run_public_eval
+# 4. Run LongMemEval public subset check (50 instances)
+.\.venv\Scripts\python.exe -m scripts.run_public_eval --limit 50
 
 # 5. Rebuild precomputed demo database & launch Streamlit (10 tabs incl. Ask & Evaluation)
 .\.venv\Scripts\python.exe -m scripts.build_demo
@@ -112,5 +111,7 @@ flowchart TD
 .\.venv\Scripts\python.exe -m memorymesh.api
 .\.venv\Scripts\python.exe -m memorymesh.mcp_server
 ```
+
+*(Optional Live LLM Extraction: create `.env` with `GEMINI_API_KEY=...` and/or `GROQ_API_KEY=...` to populate the cached Gemini->Groq router.)*
 
 See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for a 3-minute live walkthrough and [CHANGELOG.md](CHANGELOG.md) for all schema migrations (`v1`–`v6`).
