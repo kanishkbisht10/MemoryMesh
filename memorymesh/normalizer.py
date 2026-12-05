@@ -12,7 +12,6 @@ from memorymesh.config import (
     ATTRIBUTE_SIMILARITY_THRESHOLD,
     BORDERLINE_ENTITY_HIGH,
     BORDERLINE_ENTITY_LOW,
-    EMBEDDING_MODEL,
     ENABLE_ENTITY_LLM_ADJUDICATION,
     ENTITY_GUARD,
     ENTITY_QUALIFIER_TOKENS,
@@ -129,7 +128,7 @@ class EntityNormalizer:
     def __init__(
         self,
         store: MemoryStore,
-        model_name: str = EMBEDDING_MODEL,
+        model_name: str = "jina-embeddings-v3",
         entity_guard: str = ENTITY_GUARD,
         llm_router: Optional[FreeLLMRouter] = None,
         enable_llm_adjudication: bool = ENABLE_ENTITY_LLM_ADJUDICATION,

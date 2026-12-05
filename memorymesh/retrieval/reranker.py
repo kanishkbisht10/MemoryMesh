@@ -1,43 +1,38 @@
-"""Phase 3: Local cross-encoder reranker (ms-marco-MiniLM-L-6-v2)."""
+"""Hosted Jina reranker with a deterministic neutral fallback."""
 
 from __future__ import annotations
 
-import math
 from typing import Sequence
 
-from memorymesh.config import RERANKER_MODEL
+import os
+
+import httpx
 
 
 class CrossEncoderReranker:
     """Reranks (query, text) candidate pairs locally using ms-marco-MiniLM-L-6-v2."""
 
-    def __init__(self, model_name: str = RERANKER_MODEL):
-        self.model_name = model_name
-        self._model = None
-        self._failed = False
-
-    def _get_model(self):
-        if self._model is None and not self._failed:
-            try:
-                from sentence_transformers import CrossEncoder
-
-                try:
-                    self._model = CrossEncoder(self.model_name, local_files_only=True)
-                except Exception:
-                    self._model = CrossEncoder(self.model_name)
-            except Exception:
-                self._failed = True
-        return self._model
-
-    @staticmethod
-    def _sigmoid(x: float) -> float:
-        return 1.0 / (1.0 + math.exp(-max(-20.0, min(20.0, x))))
+    def __init__(self):
+        self._model = None  # No local cross-encoder in the API-only build.
+        self.model_name = os.getenv("JINA_RERANK_MODEL", "jina-reranker-v2-base-multilingual").strip()
 
     def score_pairs(self, query: str, texts: Sequence[str]) -> list[float]:
         if not texts:
             return []
-        model = self._get_model()
-        if model is None:
+        key = os.getenv("JINA_API_KEY", "").strip()
+        if not key:
             return [0.5 for _ in texts]
-        raw = model.predict([(query, t) for t in texts])
-        return [self._sigmoid(float(s)) for s in raw]
+        try:
+            response = httpx.post(
+                "https://api.jina.ai/v1/rerank",
+                headers={"Authorization": f"Bearer {key}"},
+                json={"model": self.model_name, "query": query, "documents": list(texts), "top_n": len(texts)},
+                timeout=20.0,
+            )
+            response.raise_for_status()
+            scores = [0.0] * len(texts)
+            for item in response.json().get("results", []):
+                scores[int(item["index"])] = float(item["relevance_score"])
+            return scores
+        except (httpx.HTTPError, KeyError, TypeError, ValueError, IndexError):
+            return [0.5 for _ in texts]

@@ -1,40 +1,40 @@
-"""Persisted SQLite embedding store + shared local SentenceTransformer encoder."""
+"""Persisted SQLite cache backed by Jina's hosted embedding API."""
 
 from __future__ import annotations
 
 import hashlib
+import os
 import sqlite3
 from pathlib import Path
 from typing import Optional
 
 import numpy as np
-
-from memorymesh.config import EMBEDDING_MODEL
-
+import httpx
 
 class PersistentEmbeddingStore:
     """Caches normalized float32 embeddings in SQLite keyed by text hash."""
 
-    def __init__(self, conn: sqlite3.Connection, lock, model_name: str = EMBEDDING_MODEL):
+    def __init__(self, conn: sqlite3.Connection, lock, model_name: str = "jina-embeddings-v3"):
         self.conn = conn
         self._lock = lock
-        self.model_name = model_name
-        self._model = None
-        self._model_failed = False
+        self.model_name = os.getenv("JINA_EMBEDDING_MODEL", "jina-embeddings-v3").strip()
+        self._model = None  # Compatibility marker: local models are never loaded.
         self._mem_cache: dict[str, np.ndarray] = {}
 
-    def _get_model(self):
-        if self._model is None and not self._model_failed:
-            try:
-                from sentence_transformers import SentenceTransformer
-
-                try:
-                    self._model = SentenceTransformer(self.model_name, local_files_only=True)
-                except Exception:
-                    self._model = SentenceTransformer(self.model_name)
-            except Exception:
-                self._model_failed = True
-        return self._model
+    def _embed_remote(self, texts: list[str]) -> list[Optional[np.ndarray]]:
+        key = os.getenv("JINA_API_KEY", "").strip()
+        if not key:
+            return [None] * len(texts)
+        payload = {"model": self.model_name, "input": texts, "task": "retrieval.passage"}
+        try:
+            response = httpx.post(
+                "https://api.jina.ai/v1/embeddings",
+                headers={"Authorization": f"Bearer {key}"}, json=payload, timeout=20.0,
+            )
+            response.raise_for_status()
+            return [np.asarray(item["embedding"], dtype=np.float32) for item in response.json().get("data", [])]
+        except Exception:
+            return [None] * len(texts)
 
     @staticmethod
     def _hash_text(text: str) -> str:
@@ -56,11 +56,9 @@ class PersistentEmbeddingStore:
                 self._mem_cache[cache_key] = arr
                 return arr
 
-        model = self._get_model()
-        if model is None:
+        vec = self._embed_remote([text])[0]
+        if vec is None:
             return None
-
-        vec = np.asarray(model.encode(text, normalize_embeddings=True), dtype=np.float32)
         with self._lock:
             self.conn.execute(
                 "INSERT OR REPLACE INTO embeddings_cache (key, text_hash, dim, vector) VALUES (?, ?, ?, ?)",
@@ -93,14 +91,16 @@ class PersistentEmbeddingStore:
             missing.append((key, text, th))
 
         if missing:
-            model = self._get_model()
-            if model is None:
+            vecs = self._embed_remote([text for _, text, _ in missing])
+            if not any(vec is not None for vec in vecs):
                 for key, _, _ in missing:
                     out[key] = None
             else:
-                vecs = model.encode([t for _, t, _ in missing], normalize_embeddings=True)
                 with self._lock:
                     for (key, _, th), raw_v in zip(missing, vecs):
+                        if raw_v is None:
+                            out[key] = None
+                            continue
                         arr = np.asarray(raw_v, dtype=np.float32)
                         self.conn.execute(
                             "INSERT OR REPLACE INTO embeddings_cache (key, text_hash, dim, vector) VALUES (?, ?, ?, ?)",

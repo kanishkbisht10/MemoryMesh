@@ -20,11 +20,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 ARTIFACTS_DIR = BASE_DIR / "artifacts"
 
-MODEL_CACHE_DIR = os.getenv("MODEL_CACHE_DIR", "").strip()
-if MODEL_CACHE_DIR:
-    os.environ.setdefault("HF_HOME", MODEL_CACHE_DIR)
-    os.environ.setdefault("SENTENCE_TRANSFORMERS_HOME", MODEL_CACHE_DIR)
-
 DB_PATH = Path(os.getenv("DB_PATH", str(DATA_DIR / "memorymesh.db")))
 DEMO_DB_PATH = Path(os.getenv("DEMO_DB_PATH", str(DATA_DIR / "demo.db")))
 CACHE_PATH = Path(os.getenv("CACHE_PATH", str(DATA_DIR / "extraction_cache.json")))
@@ -33,9 +28,6 @@ QUESTIONS_PATH = DATA_DIR / "test_questions.json"
 EVAL_RESULTS_PATH = DATA_DIR / "eval_results.json"
 CONSTRAINTS_PATH = DATA_DIR / "constraints.json"
 
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-NLI_MODEL = "cross-encoder/nli-deberta-v3-base"
-RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 # Deployment & operational flags
 LITE_MODE = env_bool("LITE_MODE", False)
@@ -75,7 +67,6 @@ def get_runtime_settings() -> dict:
         "cache_path": Path(os.getenv("CACHE_PATH", str(CACHE_PATH))),
         "rate_limit_rpm": int(os.getenv("RATE_LIMIT_RPM", str(RATE_LIMIT_RPM))),
         "max_request_bytes": int(os.getenv("MAX_REQUEST_BYTES", str(MAX_REQUEST_BYTES))),
-        "model_cache_dir": os.getenv("MODEL_CACHE_DIR", MODEL_CACHE_DIR).strip(),
     }
 
 # v3 Ablation & Feature Flags
