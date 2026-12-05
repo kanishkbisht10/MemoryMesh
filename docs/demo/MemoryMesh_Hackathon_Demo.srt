@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:06,000
+Most RAG systems retrieve similar text—even when facts are outdated, conflicting, or unverified.
+
+2
+00:00:06,000 --> 00:00:13,000
+MemoryMesh is deployed live on Vercel and Render, turning changing updates into grounded memory.
+
+3
+00:00:13,000 --> 00:00:21,000
+Query current infrastructure state and get Python 3.12 on Ubuntu 24.04 with verified source citations.
+
+4
+00:00:21,000 --> 00:00:29,000
+Rewind to January 20: As-Of retrieval answers with historical Python 3.10 and its exact validity window.
+
+5
+00:00:29,000 --> 00:00:36,000
+When no verified memory matches QuantumProxy, MemoryMesh abstains cleanly instead of guessing.
+
+6
+00:00:36,000 --> 00:00:43,000
+New claims run a 6-step pipeline—guarded on public demo deployments with read-only & rate protections.
+
+7
+00:00:43,000 --> 00:00:51,000
+Compare any two dates to audit upgrades, new dependencies, and prod versus staging state changes.
+
+8
+00:00:51,000 --> 00:00:58,000
+Multi-claim splitting, unit equivalence, and token-diff entity isolation prevent silent collisions.
+
+9
+00:00:58,000 --> 00:01:05,500
+Every claim flows through extraction, normalization, retrieval, conflict NLI, and policy synthesis.
+
+10
+00:01:05,500 --> 00:01:13,000
+Prod and staging coexist cleanly, while equal-reliability contradictions escalate as DISPUTED.
+
+11
+00:01:13,000 --> 00:01:21,000
+Inspect the live provenance graph to trace dependencies, historical transitions, and source metadata.
+
+12
+00:01:21,000 --> 00:01:28,500
+Contested facts and impacted dependents wait in the Review Queue for human audit and resolution.
+
+13
+00:01:28,500 --> 00:01:37,000
+Verified on locked multi-world benchmarks: 94.0% accuracy vs 61.5% StrongRAGReader and 50.5% Naive RAG.
+
+14
+00:01:37,000 --> 00:01:44,000
+Explore the live app on Vercel or inspect the open-source code and 56 tests on GitHub.
