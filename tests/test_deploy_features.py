@@ -77,3 +77,20 @@ def test_demo_mode_resets_db_guards_writes_and_reports_health(tmp_path: Path, mo
 
     if getattr(app.state, "service", None) is not None:
         app.state.service.close()
+
+
+def test_no_ml_mode_uses_bm25_without_loading_models(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("DEMO_MODE", "true")
+    monkeypatch.setenv("NO_ML_MODE", "true")
+    monkeypatch.setenv("DB_PATH", str(tmp_path / "runtime.db"))
+    monkeypatch.setenv("DEMO_DB_PATH", str(Path("data/demo.db")))
+
+    app = create_app()
+    with TestClient(app) as client:
+        response = client.get("/ask", params={"question": "What Python version does ServerA use?"})
+        assert response.status_code == 200
+        assert "3.12" in response.json()["answer"]
+        models = client.get("/health").json()["models_loaded"]
+
+    assert models == {"embedder": False, "reranker": False, "nli": False}
+    app.state.service.close()

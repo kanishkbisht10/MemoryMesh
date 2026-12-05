@@ -133,18 +133,24 @@ class EntityNormalizer:
         entity_guard: str = ENTITY_GUARD,
         llm_router: Optional[FreeLLMRouter] = None,
         enable_llm_adjudication: bool = ENABLE_ENTITY_LLM_ADJUDICATION,
+        enable_embeddings: bool = True,
     ):
         self.store = store
         self.model_name = model_name
         self.entity_guard = entity_guard
         self.llm_router = llm_router
         self.enable_llm_adjudication = enable_llm_adjudication
+        self.enable_embeddings = enable_embeddings
         self.embedding_store = PersistentEmbeddingStore(store.conn, store._lock, model_name=model_name)
 
     def embed(self, text: str) -> Optional[np.ndarray]:
+        if not self.enable_embeddings:
+            return None
         return self.embedding_store.encode(text)
 
     def cosine_similarity(self, a: str, b: str) -> float:
+        if not self.enable_embeddings:
+            return 0.0
         sim = self.embedding_store.cosine_similarity(a, b)
         if sim is None:
             return fuzz.ratio(a.lower(), b.lower()) / 100.0
