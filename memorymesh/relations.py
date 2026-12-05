@@ -1,4 +1,4 @@
-"""Day 2: Hybrid Rule + Local NLI (cross-encoder/nli-deberta-v3-base) relation classifier."""
+"""Day 2: Hybrid rules + hosted Gemini/Groq NLI relation classifier."""
 
 from __future__ import annotations
 
@@ -10,9 +10,9 @@ from memorymesh.canonicalizer import canonicalize_value
 from memorymesh.config import (
     DEFAULT_SOURCE_RELIABILITY,
     ENABLE_CANONICALIZER,
-    NLI_MODEL,
     SOURCE_RELIABILITY,
 )
+from memorymesh.llm_router import FreeLLMRouter
 from memorymesh.schema import ExtractedClaim, MemoryNode, parse_iso
 
 # Labels: same | update | contradiction | refinement | unrelated
@@ -30,50 +30,30 @@ class RelationClassifier:
 
     def __init__(
         self,
-        model_name: str = NLI_MODEL,
         enable_nli: bool = True,
         enable_canonicalizer: bool = ENABLE_CANONICALIZER,
     ):
-        self.model_name = model_name
         self.enable_nli = enable_nli
         self.enable_canonicalizer = enable_canonicalizer
-        self._nli = None
-        self._nli_failed = False
-
-    def _get_nli(self):
-        if not self.enable_nli:
-            return None
-        if self._nli is None and not self._nli_failed:
-            try:
-                from sentence_transformers import CrossEncoder
-
-                try:
-                    self._nli = CrossEncoder(self.model_name, local_files_only=True)
-                except Exception:
-                    self._nli = CrossEncoder(self.model_name)
-            except Exception:
-                self._nli_failed = True
-        return self._nli
+        self._nli = None  # Compatibility marker; no local NLI model is loaded.
+        self.router = FreeLLMRouter()
 
     def predict_nli(self, premise: str, hypothesis: str) -> Optional[dict[str, float]]:
-        model = self._get_nli()
-        if model is None:
+        if not self.enable_nli:
             return None
-        scores = model.predict([(premise, hypothesis)], apply_softmax=True)[0]
-        # cross-encoder/nli-deberta-v3-base label order: 0=contradiction, 1=entailment, 2=neutral
-        id2label = getattr(getattr(model, "model", None), "config", None)
-        if id2label and hasattr(id2label, "id2label"):
-            mapping = {str(v).lower(): float(scores[int(k)]) for k, v in id2label.id2label.items()}
-            return {
-                "contradiction": mapping.get("contradiction", 0.0),
-                "entailment": mapping.get("entailment", 0.0),
-                "neutral": mapping.get("neutral", 0.0),
-            }
-        return {
-            "contradiction": float(scores[0]),
-            "entailment": float(scores[1]),
-            "neutral": float(scores[2]),
-        }
+        prompt = (
+            "Classify whether the hypothesis is entailed by, contradicts, or is neutral to the premise. "
+            "Return ONLY JSON: {\"entailment\": number, \"contradiction\": number, \"neutral\": number}; values sum to 1.\n"
+            f"Premise: {premise}\nHypothesis: {hypothesis}"
+        )
+        result = self.router.complete_json(prompt, task="nli")
+        data = result.get("data") if result.get("ok") else None
+        if not isinstance(data, dict):
+            return None
+        try:
+            return {key: max(0.0, min(1.0, float(data.get(key, 0.0)))) for key in ("entailment", "contradiction", "neutral")}
+        except (TypeError, ValueError):
+            return None
 
     @staticmethod
     def _norm_val(val: str) -> str:

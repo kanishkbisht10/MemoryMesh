@@ -9,9 +9,10 @@ from typing import Any, Optional
 
 from memorymesh.baselines.hybrid import HybridRAGSystem
 from memorymesh.config import SOURCE_RELIABILITY, DEFAULT_SOURCE_RELIABILITY
+from memorymesh.retrieval.reranker import CrossEncoderReranker
 from memorymesh.schema import parse_iso
 
-RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+RERANKER_MODEL = "jina-reranker-v2-base-multilingual"
 
 
 class StrongRAGSystem(HybridRAGSystem):
@@ -28,21 +29,10 @@ class StrongRAGSystem(HybridRAGSystem):
         self.reranker_model = reranker_model
         self.candidate_pool = candidate_pool
         self.recency_weight = recency_weight
-        self._reranker = None
-        self._reranker_failed = False
+        self._reranker = CrossEncoderReranker()
         self._max_dt = None
 
     def _get_reranker(self):
-        if self._reranker is None and not self._reranker_failed:
-            try:
-                from sentence_transformers import CrossEncoder
-
-                try:
-                    self._reranker = CrossEncoder(self.reranker_model, local_files_only=True)
-                except Exception:
-                    self._reranker = CrossEncoder(self.reranker_model)
-            except Exception:
-                self._reranker_failed = True
         return self._reranker
 
     def ingest(
@@ -72,9 +62,7 @@ class StrongRAGSystem(HybridRAGSystem):
 
         reranker = self._get_reranker()
         if reranker is not None:
-            pairs = [(query, d["text"]) for d in pool]
-            raw_scores = reranker.predict(pairs)
-            ce_probs = [self._sigmoid(float(s)) for s in raw_scores]
+            ce_probs = reranker.score_pairs(query, [d["text"] for d in pool])
         else:
             ce_probs = [min(1.0, d["score"] * 20.0) for d in pool]
 
