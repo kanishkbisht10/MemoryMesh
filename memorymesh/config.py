@@ -11,6 +11,11 @@ def env_bool(name: str, default: bool = False) -> bool:
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
+def parse_allowed_origins(raw: str) -> list[str]:
+    """Split comma-separated origins and normalize their optional trailing slash."""
+    return [origin.strip().rstrip("/") for origin in raw.split(",") if origin.strip().rstrip("/")]
+
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 ARTIFACTS_DIR = BASE_DIR / "artifacts"
@@ -34,35 +39,37 @@ RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 # Deployment & operational flags
 LITE_MODE = env_bool("LITE_MODE", False)
+NO_ML_MODE = env_bool("NO_ML_MODE", False)
 DEMO_MODE = env_bool("DEMO_MODE", False)
 RATE_LIMIT_RPM = int(os.getenv("RATE_LIMIT_RPM", "60"))
 MAX_REQUEST_BYTES = int(os.getenv("MAX_REQUEST_BYTES", str(1024 * 1024)))
-ALLOWED_ORIGINS = [
-    o.strip()
-    for o in os.getenv(
+ALLOWED_ORIGINS = parse_allowed_origins(
+    os.getenv(
         "ALLOWED_ORIGINS",
         "http://localhost:5173,http://127.0.0.1:5173,http://127.0.0.1:8000,http://localhost:8000",
-    ).split(",")
-    if o.strip()
-]
+    )
+)
 
 
 def get_runtime_settings() -> dict:
     """Resolve deployment settings dynamically from environment variables."""
     lite = env_bool("LITE_MODE", LITE_MODE)
+    no_ml = env_bool("NO_ML_MODE", NO_ML_MODE)
     demo = env_bool("DEMO_MODE", DEMO_MODE)
     api_key = (os.getenv("API_KEY") or os.getenv("MEMORYMESH_API_KEY") or "").strip()
     raw_origins = os.getenv("ALLOWED_ORIGINS")
     origins = (
-        [o.strip() for o in raw_origins.split(",") if o.strip()]
+        parse_allowed_origins(raw_origins)
         if raw_origins is not None
         else list(ALLOWED_ORIGINS)
     )
     return {
         "lite_mode": lite,
+        "no_ml_mode": no_ml,
         "demo_mode": demo,
         "api_key": api_key,
         "allowed_origins": origins or ["http://127.0.0.1:8000"],
+        "allowed_origin_regex": os.getenv("ALLOWED_ORIGIN_REGEX", "").strip() or None,
         "db_path": Path(os.getenv("DB_PATH", str(DB_PATH))),
         "demo_db_path": Path(os.getenv("DEMO_DB_PATH", str(DEMO_DB_PATH))),
         "cache_path": Path(os.getenv("CACHE_PATH", str(CACHE_PATH))),

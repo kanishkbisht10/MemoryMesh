@@ -38,11 +38,14 @@ class MemoryMeshPipeline:
         enable_per_attribute_policy: bool = ENABLE_PER_ATTRIBUTE_POLICY,
         enable_consensus: bool = ENABLE_CONSENSUS,
         enable_reliability_learning: bool = ENABLE_RELIABILITY_LEARNING,
+        enable_embeddings: bool = True,
     ):
         self.store = MemoryStore(db_path)
         self.reliability_learner = SourceReliabilityLearner(self.store)
         self.extractor = ClaimExtractor(cache_path, enable_multi_claim=enable_multi_claim)
-        self.normalizer = EntityNormalizer(self.store, entity_guard=entity_guard)
+        self.normalizer = EntityNormalizer(
+            self.store, entity_guard=entity_guard, enable_embeddings=enable_embeddings
+        )
         self.classifier = RelationClassifier(
             enable_nli=enable_nli,
             enable_canonicalizer=enable_canonicalizer,

@@ -54,9 +54,9 @@ class MemoryService:
         cfg = get_runtime_settings()
         resolved_db = Path(db_path) if db_path is not None else cfg["db_path"]
         resolved_cache = Path(cache_path) if cache_path is not None else cfg["cache_path"]
-        resolved_nli = (not cfg["lite_mode"]) if enable_nli is None else enable_nli
+        resolved_nli = (not cfg["lite_mode"] and not cfg["no_ml_mode"]) if enable_nli is None else enable_nli
         resolved_mode = (
-            ("hybrid" if cfg["lite_mode"] else RETRIEVAL_MODE)
+            ("bm25" if cfg["no_ml_mode"] else "hybrid" if cfg["lite_mode"] else RETRIEVAL_MODE)
             if retrieval_mode is None
             else retrieval_mode
         )
@@ -72,6 +72,7 @@ class MemoryService:
             enable_per_attribute_policy=enable_per_attribute_policy,
             enable_consensus=enable_consensus,
             enable_reliability_learning=enable_reliability_learning,
+            enable_embeddings=not cfg["no_ml_mode"],
         )
         self.store: MemoryStore = self.pipeline.store
         self.reliability_learner = self.pipeline.reliability_learner
