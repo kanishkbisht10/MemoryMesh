@@ -64,26 +64,36 @@ export function App() {
     try {
       await api.health()
       setApiOnline(true)
-      const [memRes, revRes, conRes, relRes, repRes] = await Promise.all([
+      const [memRes, revRes, conRes, relRes, repRes] = await Promise.allSettled([
         api.memories(),
         api.reviewAlerts(),
         api.constraints(),
         api.reliability(),
         api.evalReports(),
       ])
-      setMemories(memRes.memories)
-      setEdges(memRes.edges)
-      setReviewItems(revRes.review_items)
-      setAlerts(conRes.alerts)
-      setReliability(relRes.stats)
-      if (Array.isArray(repRes.benchmark_v3_test)) {
-        setEvalTestRows(repRes.benchmark_v3_test as EvalSystemRow[])
+      if (memRes.status === 'fulfilled') {
+        setMemories(memRes.value.memories)
+        setEdges(memRes.value.edges)
       }
-      if (Array.isArray(repRes.ablations_v3_dev)) {
-        setAblationRows(repRes.ablations_v3_dev as AblationRow[])
+      if (revRes.status === 'fulfilled') {
+        setReviewItems(revRes.value.review_items)
       }
-      if (repRes.longmemeval && Array.isArray(repRes.longmemeval.reports)) {
-        setLongmemRows(repRes.longmemeval.reports)
+      if (conRes.status === 'fulfilled') {
+        setAlerts(conRes.value.alerts)
+      }
+      if (relRes.status === 'fulfilled') {
+        setReliability(relRes.value.stats)
+      }
+      if (repRes.status === 'fulfilled') {
+        if (Array.isArray(repRes.value.benchmark_v3_test)) {
+          setEvalTestRows(repRes.value.benchmark_v3_test as EvalSystemRow[])
+        }
+        if (Array.isArray(repRes.value.ablations_v3_dev)) {
+          setAblationRows(repRes.value.ablations_v3_dev as AblationRow[])
+        }
+        if (repRes.value.longmemeval && Array.isArray(repRes.value.longmemeval.reports)) {
+          setLongmemRows(repRes.value.longmemeval.reports)
+        }
       }
     } catch {
       setApiOnline(false)
